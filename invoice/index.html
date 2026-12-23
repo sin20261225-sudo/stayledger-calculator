@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Invoice Generator &amp; Quarterly Tax Estimator for Freelancers</title>
+<meta name="description" content="Free invoice generator and quarterly tax estimator for freelancers. Make a printable invoice PDF and estimate your quarterly tax set-aside. No sign-up, no upload.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/invoice/">
+<meta name="theme-color" content="#0e2036">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Freelance Invoice &amp; Tax Estimator">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/invoice/">
+<meta property="og:title" content="Free Freelance Invoice Generator &amp; Quarterly Tax Estimator">
+<meta property="og:description" content="Create a clean printable invoice and estimate your quarterly tax set-aside in minutes. Free, no account, and nothing you type leaves your browser.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Freelance Invoice Generator &amp; Quarterly Tax Estimator">
+<meta name="twitter:description" content="Create a clean printable invoice and estimate your quarterly tax set-aside in minutes. Free, no account, and nothing you type leaves your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Crect x='11' y='7' width='18' height='26' rx='3' fill='none' stroke='%23e9c46a' stroke-width='2.4'/%3E%3Cpath d='M15 14h10M15 19h10M15 24h5' stroke='%23e9c46a' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='27' cy='28' r='5' fill='%232a9d8f'/%3E%3Cpath d='M24.6 28.2l1.7 1.7 3.1-3.4' stroke='%23ffffff' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Freelance Invoice & Tax Estimator",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A free browser-based invoice generator and quarterly tax estimator for freelancers and self-employed people. Create a printable invoice, preview it live, and estimate annual tax, a quarterly set-aside and a monthly savings amount. All calculations run locally in your browser; entries are not uploaded or stored.",
+  "featureList": [
+    "Printable invoice generator with live preview",
+    "Line items with quantity, rate and automatic amounts",
+    "Subtotal, discount and tax calculations",
+    "Print / Save as PDF output",
+    "Quarterly self-employed tax estimate",
+    "Monthly tax savings set-aside estimate",
+    "Runs in the browser with no account or sign-up"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do I create a free invoice PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fill in your business details, client details and line items in the invoice generator. The live preview updates as you type. When the invoice looks right, press Print / Save as PDF and choose the Save as PDF destination in your browser's print dialog. Everything is generated in your browser — there is no sign-up and no watermark."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my invoice data uploaded or stored anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The whole tool runs as local JavaScript in your browser. Your client names, amounts and tax estimates are calculated on your device and are never sent to a server, stored by this site or shared with anyone. There are no accounts, cookies or analytics scripts. Refreshing or closing the page clears your entries, so save your PDF first."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should a freelance invoice include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A clear invoice usually includes a sequential invoice number, issue date, due date, your name or business name and contact details, the client's name and details, an itemized list of work with quantity and rate, subtotal, any discount, applicable tax, the total due, and payment instructions. Keep a copy of every invoice you issue so your records match the income you report."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the quarterly tax estimator work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the revenue and business expenses you expect for the year and the effective tax rate you expect to pay. The estimator subtracts expenses from revenue to get net profit, multiplies net profit by your rate to get an estimated annual tax, divides that by four for a quarterly set-aside and by twelve for a monthly amount to park in savings. It is a flat-rate estimate and does not calculate tax brackets, credits, deductions or self-employment contributions automatically."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tool a substitute for a tax professional?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Educational tool only. Not tax, legal, accounting, or financial advice. Tax rules, rates and payment deadlines depend on your country, state or region and your personal situation. Use the numbers as a planning starting point and confirm your actual estimated payments with a qualified tax preparer or accountant."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which currencies can I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The invoice generator and tax estimator display amounts in USD, EUR, GBP, CAD, AUD or INR. Currency selection only changes how amounts are formatted; the tool does not convert between currencies or look up exchange rates."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden] { display: none !important; }
+  img, svg { max-width: 100%; }
+  button, input, select, textarea { font: inherit; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #b7791f; outline-offset: 2px; border-radius: 4px; }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; flex-wrap: wrap;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); min-width: 0; }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 21px; letter-spacing: -0.01em; line-height: 1.05; white-space: nowrap; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; flex: none; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff;
+    padding: 50px 24px 94px;
+  }
+  .hero-inner { max-width: var(--max); margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(32px, 4.8vw, 54px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px; max-width: 940px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; max-width: 760px; margin: 0 0 20px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 13px 16px; max-width: 880px;
+    color: #f6edd8; font-size: 14px; line-height: 1.5;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+  .pill {
+    display: inline-block; flex: none; margin-top: 2px;
+    padding: 3px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; line-height: 1.4;
+    background: var(--gold); color: var(--navy);
+  }
+  .hero-disclaimer {
+    display: inline-block; margin: 14px 0 0; padding: 8px 12px; border-radius: 10px;
+    background: rgba(255, 255, 255, .07); border: 1px dashed rgba(233, 196, 106, .55);
+    color: #f6edd8; font-size: 12.5px; font-weight: 700; line-height: 1.45;
+  }
+
+  /* ---------- Tool shell ---------- */
+  .tool-wrap { max-width: var(--max); margin: -46px auto 0; padding: 0 24px; position: relative; z-index: 2; }
+  .tool-panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  .tabbar {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    padding: 14px 18px; background: #fbfcfe; border-bottom: 1px solid var(--line);
+  }
+  .tab {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    min-height: 44px; padding: 9px 16px; border-radius: 12px; cursor: pointer;
+    border: 1px solid var(--line); background: #ffffff; color: var(--navy-muted);
+    font-size: 14.5px; font-weight: 800; line-height: 1.2;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .tab:hover:not([aria-selected="true"]) { background: #f1f5f9; border-color: #b9c6d6; }
+  .tab[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: #ffffff; box-shadow: 0 6px 16px rgba(14, 32, 54, .2); }
+  .tab-num {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 24px; height: 24px; border-radius: 999px;
+    background: #e9eef5; color: var(--muted); font-size: 12px; font-weight: 800;
+  }
+  .tab[aria-selected="true"] .tab-num { background: var(--gold); color: var(--navy); }
+  .tab-panel { padding: 24px; }
+  .tab-disclaimer {
+    margin: 20px 0 0; padding: 10px 14px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: var(--gold-soft); color: var(--gold-ink);
+    font-size: 12.5px; font-weight: 600; line-height: 1.5;
+  }
+
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .panel-title {
+    display: flex; align-items: center; gap: 10px; margin: 0;
+    font-family: var(--font-display); font-size: 24px; line-height: 1.15;
+    color: var(--navy); letter-spacing: -0.01em;
+  }
+  .panel-sub { margin: 6px 0 0; font-size: 12.5px; color: var(--muted); }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 36px; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+    font-size: 13px; font-weight: 800; line-height: 1.2; text-decoration: none;
+    border: 1px solid var(--line); background: #ffffff; color: var(--navy);
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .btn:hover { background: #f3f6f9; border-color: #b9c6d6; }
+  .btn:active { transform: translateY(1px); }
+
+  /* ---------- Forms ---------- */
+  .group-title {
+    display: flex; align-items: center; gap: 10px; margin: 20px 0 2px;
+    font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal-ink);
+  }
+  .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 12px; margin-top: 12px; }
+  .form-grid .span-2 { grid-column: 1 / -1; }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .input {
+    width: 100%; min-height: 42px; padding: 9px 11px;
+    border: 1px solid #cfdae7; border-radius: 10px; background: #f5f8fb;
+    color: var(--navy); font-size: 14.5px; font-weight: 600;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .input::placeholder { color: #8a99ac; font-weight: 500; }
+  .input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); background: #ffffff; }
+  textarea.input { resize: vertical; min-height: 68px; line-height: 1.45; }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  .hint { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+  /* ---------- Invoice editor: line items ---------- */
+  .items-head, .item-row {
+    display: grid; grid-template-columns: minmax(0, 1fr) 64px 94px 90px 30px;
+    gap: 6px; align-items: center;
+  }
+  .items-head {
+    margin-top: 12px; padding: 0 0 5px;
+    font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--line);
+  }
+  .items-head span:nth-child(2), .items-head span:nth-child(3), .items-head span:nth-child(4) { text-align: right; }
+  .items-list { margin-top: 6px; }
+  .item-row { padding: 5px 0; }
+  .cell { min-width: 0; }
+  .cell-label { display: none; }
+  .cell input {
+    width: 100%; min-width: 0; min-height: 38px; padding: 7px 8px;
+    border: 1px solid #cfdae7; border-radius: 9px; background: #f5f8fb;
+    color: var(--navy); font-size: 14px; font-weight: 700;
+  }
+  .cell input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); background: #ffffff; }
+  .cell.desc input { text-align: left; font-weight: 600; }
+  .cell.qty input, .cell.rate input { text-align: right; font-variant-numeric: tabular-nums; }
+  .cell.amt { text-align: right; font-size: 13.5px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .remove-item {
+    width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: #ffffff; color: var(--muted);
+    font-size: 18px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .remove-item:hover { color: var(--red-ink); border-color: #e3b3aa; background: var(--red-soft); }
+  .add-item { margin-top: 10px; }
+
+  .print-row { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+  .btn-print {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+    width: 100%; min-height: 48px; padding: 12px 16px; border-radius: 12px; cursor: pointer;
+    border: 1px solid var(--navy); background: var(--navy); color: #ffffff;
+    font-size: 15px; font-weight: 800; line-height: 1.25;
+    transition: background .15s ease, transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-print:hover { background: var(--navy-soft); border-color: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .btn-print:active { transform: translateY(1px); }
+  .btn-print svg { flex: none; display: block; }
+
+  /* ---------- Invoice preview ---------- */
+  .invoice-layout { display: grid; grid-template-columns: minmax(0, 0.98fr) minmax(0, 1.02fr); gap: 26px; align-items: start; }
+  .editor { min-width: 0; }
+  .preview-wrap {
+    background: #eef2f7; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px; min-width: 0;
+  }
+  .preview-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 10px; }
+  .preview-title { margin: 0; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .preview-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; color: var(--teal-ink); }
+  .preview-live::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); }
+  .invoice-paper {
+    background: #ffffff; border: 1px solid #d7e0ea; border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(14, 32, 54, .10);
+    padding: 26px 26px 20px; color: var(--navy); font-size: 13.5px; line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  .paper-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; padding-bottom: 13px; border-bottom: 2px solid var(--navy); }
+  .paper-kicker { margin: 0 0 4px; font-size: 10.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--teal-ink); }
+  .paper-number { margin: 0; font-family: var(--font-display); font-size: 26px; line-height: 1.1; color: var(--navy); overflow-wrap: anywhere; }
+  .paper-dates { text-align: right; display: flex; flex-direction: column; gap: 5px; flex: none; }
+  .paper-dates p { margin: 0; font-size: 12px; line-height: 1.35; }
+  .paper-dates span { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+  .paper-dates strong { font-weight: 700; color: var(--navy); }
+  .paper-parties { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 15px 0 4px; }
+  .paper-label { margin: 0 0 4px; font-size: 9.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .paper-name { margin: 0 0 2px; font-size: 14.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .paper-line { margin: 0; font-size: 12.5px; color: var(--text); white-space: pre-line; }
+  .is-placeholder { color: #8a99ac !important; font-style: italic; font-weight: 500 !important; }
+  .paper-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 12px; font-size: 12.5px; }
+  .paper-table th {
+    padding: 8px 5px; text-align: left; font-size: 9.5px; font-weight: 800;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .paper-table td { padding: 9px 5px; border-bottom: 1px solid #e4eaf2; vertical-align: top; }
+  .paper-table th:nth-child(1), .paper-table td:nth-child(1) { width: 46%; }
+  .paper-table th:nth-child(2), .paper-table td:nth-child(2) { width: 12%; text-align: right; }
+  .paper-table th:nth-child(3), .paper-table td:nth-child(3) { width: 21%; text-align: right; }
+  .paper-table th:nth-child(4), .paper-table td:nth-child(4) { width: 21%; text-align: right; font-weight: 800; }
+  .paper-table td.num { font-variant-numeric: tabular-nums; }
+  .paper-table td.empty-row { text-align: center; color: var(--muted); font-style: italic; padding: 16px 5px; }
+  .paper-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 0.8fr); gap: 18px; margin-top: 15px; align-items: start; }
+  .paper-notes .paper-text { margin: 0; font-size: 12px; white-space: pre-line; color: var(--text); }
+  .paper-totals { margin: 0; border-top: 1px solid #e4eaf2; padding-top: 7px; }
+  .paper-totals > div { display: flex; justify-content: space-between; gap: 10px; padding: 3.5px 0; font-size: 12.5px; }
+  .paper-totals dt { color: var(--text); }
+  .paper-totals dt span { color: var(--muted); font-size: 11px; }
+  .paper-totals dd { margin: 0; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .paper-totals .paper-total { margin-top: 6px; padding-top: 9px; border-top: 2px solid var(--navy); font-size: 15.5px; }
+  .paper-total dt, .paper-total dd { font-weight: 800; color: var(--navy); }
+  .paper-foot { margin-top: 18px; padding-top: 9px; border-top: 1px dashed #cfdae7; }
+  .paper-foot p { margin: 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+  .preview-note { margin: 10px 2px 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+
+  /* ---------- Tax estimator ---------- */
+  .tax-layout { display: grid; grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); gap: 26px; align-items: start; }
+  .sample-callout {
+    display: flex; align-items: flex-start; gap: 10px; margin: 12px 0 0; padding: 11px 13px;
+    background: var(--gold-soft); border: 1px solid #ecdcb2; border-radius: 12px;
+    color: #5e4a1c; font-size: 12.5px; line-height: 1.5;
+  }
+  .sample-callout .pill { background: var(--navy); color: var(--gold); }
+  .sample-callout p { margin: 0; }
+  .sample-callout strong { color: var(--gold-ink); }
+  .tax-fields { margin-top: 16px; }
+  .tax-field { padding: 11px 0 10px; border-bottom: 1px dashed #e6ecf3; }
+  .tax-field:last-of-type { border-bottom: 0; }
+  .tax-field-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .tax-field label { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+  .num-field {
+    display: inline-flex; align-items: center; flex: none; height: 42px;
+    background: #f5f8fb; border: 1px solid #cfdae7; border-radius: 10px; padding: 0 10px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .num-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); background: #ffffff; }
+  .num-field .affix { color: var(--muted); font-size: 13px; font-weight: 800; user-select: none; }
+  .num-field .affix.suffix { margin-left: 3px; }
+  .num-field input {
+    width: 116px; min-width: 0; border: 0; background: transparent; text-align: right;
+    padding: 4px 2px; font-size: 15px; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums;
+  }
+  .num-field.kind-pct input { width: 72px; }
+  .num-field input:focus { outline: none; }
+
+  .results-tray { background: #f6f9fc; border: 1px solid var(--line); border-radius: 16px; padding: 20px; min-width: 0; }
+  .results-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .results-head h2 { margin: 0; font-family: var(--font-display); font-size: 24px; line-height: 1.15; color: var(--navy); letter-spacing: -0.01em; }
+  .results-sub { margin: 5px 0 0; font-size: 12.5px; color: var(--muted); }
+  .status { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 14px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+  .status.complete { color: var(--teal-ink); font-weight: 700; }
+  .status.warn { color: var(--gold-ink); font-weight: 700; }
+  .status.bad { color: var(--red-ink); font-weight: 700; }
+  .live-dot { flex: none; width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); }
+  .status.warn .live-dot { background: var(--gold); box-shadow: 0 0 0 3px rgba(233, 196, 106, .22); }
+  .status.bad .live-dot { background: var(--red); box-shadow: 0 0 0 3px rgba(179, 64, 47, .18); }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kpi {
+    --tone: var(--navy);
+    position: relative; overflow: hidden; min-width: 0;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 15px 13px 12px;
+  }
+  .kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--tone); }
+  .kpi[data-tone="neutral"] { --tone: var(--navy); background: #f8fafc; border-color: var(--line); }
+  .kpi[data-tone="good"] { --tone: var(--teal); background: #f3faf8; border-color: #bfe0da; }
+  .kpi[data-tone="watch"] { --tone: var(--gold); background: #fdf8ec; border-color: #ecdcb2; }
+  .kpi[data-tone="bad"] { --tone: var(--red); background: #fdf5f3; border-color: #ecc4bd; }
+  .kpi-label { margin: 3px 0 5px; font-size: 10.5px; font-weight: 800; line-height: 1.3; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .kpi-value {
+    margin: 0 0 6px; font-size: clamp(19px, 2vw, 27px); font-weight: 800;
+    line-height: 1.12; letter-spacing: -0.02em; color: var(--navy);
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
+  .kpi-value.negative { color: var(--red-ink); }
+  .badge {
+    display: inline-block; max-width: 100%; margin: 0 0 5px; padding: 3px 8px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 800; line-height: 1.35;
+  }
+  .kpi[data-tone="neutral"] .badge { background: #eef2f7; color: var(--muted); }
+  .kpi[data-tone="good"] .badge { background: var(--teal-soft); color: var(--teal-ink); }
+  .kpi[data-tone="watch"] .badge { background: var(--gold-soft); color: var(--gold-ink); }
+  .kpi[data-tone="bad"] .badge { background: var(--red-soft); color: var(--red-ink); }
+  .kpi-note { margin: 0; font-size: 10.5px; line-height: 1.35; color: var(--muted); }
+
+  .tax-callout {
+    margin-top: 16px; padding: 12px 14px; border-radius: 12px;
+    background: var(--gold-soft); border: 1px solid #ecdcb2; color: #5e4a1c;
+    font-size: 12.5px; line-height: 1.55;
+  }
+  .tax-callout strong { color: var(--gold-ink); }
+  .tax-callout p { margin: 3px 0 0; }
+
+  .breakdown-card { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: #ffffff; overflow: hidden; }
+  .breakdown-card h3 {
+    margin: 0; padding: 11px 14px; background: #f5f8fb; border-bottom: 1px solid var(--line);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+  }
+  .table-wrap { overflow-x: auto; }
+  .breakdown-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .breakdown-table th, .breakdown-table td {
+    padding: 8px 12px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid #e9eef4; overflow-wrap: break-word;
+  }
+  .breakdown-table tr:last-child td { border-bottom: 0; }
+  .breakdown-table th { font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #fbfcfe; }
+  .breakdown-table td:nth-child(3), .breakdown-table th:nth-child(3) { text-align: right; white-space: nowrap; }
+  .breakdown-table td:nth-child(3) { font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .breakdown-table td.negative { color: var(--red-ink); }
+  .breakdown-table .row-strong td { font-weight: 800; color: var(--navy); background: #fbfcfe; }
+  .breakdown-table th:nth-child(1), .breakdown-table td:nth-child(1) { width: 36%; }
+  .breakdown-table th:nth-child(2), .breakdown-table td:nth-child(2) { width: 40%; }
+  .breakdown-table th:nth-child(3), .breakdown-table td:nth-child(3) { width: 24%; }
+
+  /* ---------- FAQ ---------- */
+  .faq-section { padding: 52px 24px 64px; }
+  .section-inner { max-width: var(--max); margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .faq-head { max-width: 760px; margin-bottom: 6px; }
+  .faq-head h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: clamp(26px, 3vw, 36px); line-height: 1.15; color: var(--navy); letter-spacing: -0.01em; }
+  .faq-head p { margin: 0; font-size: 15px; color: var(--muted); }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; max-width: 940px; }
+  .faq-item { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 16px 18px; cursor: pointer; list-style: none;
+    font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 18px 16px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 19px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1020px) {
+    .invoice-layout, .tax-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .kpi-value { font-size: 22px; }
+    .brand-sub { display: none; }
+  }
+  @media (max-width: 620px) {
+    .items-head { display: none; }
+    .items-list { margin-top: 10px; }
+    .item-row {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 30px;
+      padding: 10px 0; border-bottom: 1px dashed #e6ecf3;
+    }
+    .item-row .cell.desc { grid-column: 1 / 4; grid-row: 1; }
+    .item-row .remove-item { grid-column: 4; grid-row: 1; justify-self: end; }
+    .item-row .cell.qty { grid-column: 1; grid-row: 2; }
+    .item-row .cell.rate { grid-column: 2; grid-row: 2; }
+    .item-row .cell.amt { grid-column: 3; grid-row: 2; align-self: end; padding-bottom: 8px; }
+    .cell-label { display: block; margin: 0 0 3px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .cell.amt .cell-label { text-align: right; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 17px; }
+    .brand-sub { display: none; }
+    .site-nav { display: none; }
+    .hero { padding: 36px 16px 80px; }
+    .hero-lead { font-size: 16px; margin-bottom: 16px; }
+    .sample-notice { padding: 11px 12px; font-size: 13px; gap: 9px; }
+    .hero-disclaimer { font-size: 11.5px; }
+    .tool-wrap { padding: 0 12px; margin-top: -40px; }
+    .tabbar { padding: 10px 12px; gap: 6px; }
+    .tab { flex: 1 1 150px; padding: 8px 10px; font-size: 13px; min-height: 42px; }
+    .tab-num { width: 22px; height: 22px; font-size: 11px; }
+    .tab-panel { padding: 16px 14px; }
+    .panel-title { font-size: 21px; }
+    .form-grid { gap: 10px; }
+    .preview-wrap { padding: 10px; border-radius: 14px; }
+    .invoice-paper { padding: 18px 16px 14px; border-radius: 8px; }
+    .paper-number { font-size: 22px; }
+    .paper-parties { gap: 12px; }
+    .paper-bottom { grid-template-columns: 1fr; gap: 12px; }
+    .paper-table { font-size: 11.5px; }
+    .paper-table th { font-size: 8.5px; letter-spacing: .02em; padding-left: 3px; padding-right: 3px; white-space: nowrap; }
+    .paper-table td { padding-left: 3px; padding-right: 3px; }
+    .paper-table th:nth-child(1), .paper-table td:nth-child(1) { width: 40%; }
+    .paper-table th:nth-child(2), .paper-table td:nth-child(2) { width: 11%; }
+    .paper-table th:nth-child(3), .paper-table td:nth-child(3) { width: 22%; }
+    .paper-table th:nth-child(4), .paper-table td:nth-child(4) { width: 27%; }
+    .results-tray { padding: 14px 12px; }
+    .results-head h2 { font-size: 21px; }
+    .kpi { padding: 13px 11px 11px; }
+    .kpi-label { font-size: 10px; }
+    .kpi-value { font-size: 20px; }
+    .kpi-note { font-size: 10px; }
+    .tax-field label { font-size: 13px; }
+    .num-field input { width: 104px; }
+    .breakdown-table { font-size: 11px; }
+    .breakdown-table th, .breakdown-table td { padding: 7px 8px; }
+    .breakdown-table th:nth-child(2), .breakdown-table td:nth-child(2) { display: none; }
+    .breakdown-table th:nth-child(1), .breakdown-table td:nth-child(1) { width: 58%; }
+    .breakdown-table th:nth-child(3), .breakdown-table td:nth-child(3) { width: 42%; }
+    .faq-section { padding: 40px 16px 52px; }
+    .faq-item summary { padding: 14px 14px; font-size: 15px; }
+    .faq-a { padding: 0 14px 14px; }
+    .site-footer { padding: 28px 16px 34px; }
+  }
+  @media (max-width: 520px) {
+    .form-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 360px) {
+    .brand-name { font-size: 15.5px; }
+    .invoice-paper { padding: 15px 12px 12px; }
+    .paper-table { font-size: 10px; }
+    .paper-table th { font-size: 7.5px; }
+    .paper-table td { padding-left: 2px; padding-right: 2px; }
+    .paper-parties { grid-template-columns: 1fr; gap: 10px; }
+    .paper-top { gap: 8px; }
+    .kpi-value { font-size: 18px; }
+    .num-field input { width: 92px; }
+  }
+  @media (max-width: 330px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Print / Save as PDF ---------- */
+  @media print {
+    @page { margin: 12mm; }
+    html, body { background: #ffffff !important; color: #0e2036 !important; }
+    body { font-size: 10pt; }
+    .no-print, .site-header, .site-footer, .hero, .faq-section, .tabbar, .editor,
+    .preview-head, .preview-note, .tab-disclaimer, .skip-link { display: none !important; }
+    body[data-print="invoice"] #panel-tax { display: none !important; }
+    body[data-print="tax"] #panel-invoice { display: none !important; }
+    .tool-wrap { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    .tool-panel { border: 0 !important; box-shadow: none !important; padding: 0 !important; border-radius: 0 !important; background: #ffffff !important; overflow: visible !important; }
+    .tab-panel { padding: 0 !important; }
+    .invoice-layout, .tax-layout { display: block !important; }
+    .preview-wrap { background: #ffffff !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+    .invoice-paper {
+      border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+      padding: 0 !important; margin: 0 !important; font-size: 10pt !important; color: #0e2036 !important;
+    }
+    .paper-number { font-size: 20pt !important; }
+    .paper-kicker, .paper-label, .paper-dates span { font-size: 7.5pt !important; }
+    .paper-name { font-size: 10.5pt !important; }
+    .paper-line, .paper-dates p, .paper-totals > div, .paper-notes .paper-text { font-size: 9pt !important; }
+    .paper-table { font-size: 9pt !important; }
+    .paper-table th { font-size: 7.5pt !important; }
+    .paper-table td { padding: 5px 4px !important; }
+    .paper-total { font-size: 11.5pt !important; }
+    .paper-bottom { grid-template-columns: minmax(0, 1fr) 2.2in !important; gap: 16px !important; }
+    .paper-foot p { font-size: 7.5pt !important; color: #33475f !important; }
+    .results-tray { background: #ffffff !important; border: 0 !important; padding: 0 !important; }
+    .results-head h2 { font-size: 18pt !important; }
+    .status { font-size: 9pt !important; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px !important; }
+    .kpi { padding: 8px 9px 7px !important; break-inside: avoid; }
+    .kpi-label { font-size: 6.5pt !important; }
+    .kpi-value { font-size: 13pt !important; }
+    .badge { font-size: 6.5pt !important; }
+    .kpi-note { font-size: 6.5pt !important; }
+    .tax-callout { font-size: 8pt !important; break-inside: avoid; }
+    .breakdown-card { break-inside: avoid; }
+    .breakdown-table { font-size: 8pt !important; }
+    .breakdown-table th, .breakdown-table td { padding: 4px 6px !important; }
+    .breakdown-table th:nth-child(2), .breakdown-table td:nth-child(2) { display: table-cell !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body data-print="invoice">
+<a class="skip-link" href="#tool">Skip to the tool</a>
+
+<header class="site-header no-print">
+  <div class="inner">
+    <a class="brand" href="#top" aria-label="Invoice and Tax Estimator home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="Invoice and Tax Estimator mark">
+        <rect width="40" height="40" rx="10" fill="#0e2036"></rect>
+        <rect x="11" y="7" width="18" height="26" rx="3" fill="none" stroke="#e9c46a" stroke-width="2.4"></rect>
+        <path d="M15 14h10M15 19h10M15 24h5" stroke="#e9c46a" stroke-width="2.2" stroke-linecap="round"></path>
+        <circle cx="27" cy="28" r="5" fill="#2a9d8f"></circle>
+        <path d="M24.6 28.2l1.7 1.7 3.1-3.4" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <span class="brand-name">Invoice &amp; Tax Estimator</span>
+      <span class="brand-sub">For freelancers</span>
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#tool" data-tab-link="invoice">Invoice</a>
+      <a href="#tool" data-tab-link="tax">Tax estimator</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Free invoice generator + quarterly tax estimator</p>
+      <h1>Send a clean invoice. <span class="accent">Know what to set aside for taxes.</span></h1>
+      <p class="hero-lead">A free invoice maker and quarterly tax estimator for freelancers and solo business owners. No sign-up, no account — and nothing you type leaves this browser tab.</p>
+      <div class="sample-notice" role="note">
+        <span class="pill">Private</span>
+        <p><strong>Runs only in your browser.</strong> This page has no server, no accounts, no cookies and no trackers. Your client names, amounts and estimates are calculated on this device and are never uploaded or stored.</p>
+      </div>
+      <p class="hero-disclaimer">Educational tool only. Not tax, legal, accounting, or financial advice.</p>
+    </div>
+  </section>
+
+  <div class="tool-wrap">
+    <section class="tool-panel" id="tool" aria-label="Freelance invoice and tax tools">
+      <div class="tabbar no-print" role="tablist" aria-label="Choose a tool">
+        <button type="button" class="tab" id="tab-invoice" role="tab" aria-selected="true" aria-controls="panel-invoice" tabindex="0">
+          <span class="tab-num" aria-hidden="true">1</span>Invoice generator
+        </button>
+        <button type="button" class="tab" id="tab-tax" role="tab" aria-selected="false" aria-controls="panel-tax" tabindex="-1">
+          <span class="tab-num" aria-hidden="true">2</span>Quarterly tax estimator
+        </button>
+      </div>
+
+      <!-- ===================== TAB 1: INVOICE ===================== -->
+      <div class="tab-panel" id="panel-invoice" role="tabpanel" aria-labelledby="tab-invoice">
+        <div class="invoice-layout">
+          <section class="editor" aria-labelledby="invoice-editor-title">
+            <div class="panel-head">
+              <h2 class="panel-title" id="invoice-editor-title"><span class="tab-num" aria-hidden="true">1</span>Invoice details</h2>
+              <div class="actions no-print">
+                <button type="button" class="btn" id="btn-sample">Load sample</button>
+                <button type="button" class="btn" id="btn-clear">Clear form</button>
+              </div>
+            </div>
+            <p class="panel-sub">Start from a blank invoice or press <strong>Load sample</strong> to see a filled, fictional example. The preview updates as you type.</p>
+
+            <p class="group-title">Your business (from)</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="from-name">Business or your name</label>
+                <input class="input" id="from-name" type="text" autocomplete="off" placeholder="e.g. Rivera Design Studio">
+              </div>
+              <div class="field">
+                <label for="from-email">Email</label>
+                <input class="input" id="from-email" type="email" autocomplete="off" placeholder="you@example.com">
+              </div>
+              <div class="field">
+                <label for="from-phone">Phone or website (optional)</label>
+                <input class="input" id="from-phone" type="text" autocomplete="off" placeholder="Phone or website">
+              </div>
+              <div class="field span-2">
+                <label for="from-address">Address</label>
+                <textarea class="input" id="from-address" rows="2" autocomplete="off" placeholder="Street, city, postal code"></textarea>
+              </div>
+            </div>
+
+            <p class="group-title">Bill to (client)</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="to-name">Client or company name</label>
+                <input class="input" id="to-name" type="text" autocomplete="off" placeholder="e.g. Northwind Coffee Co.">
+              </div>
+              <div class="field span-2">
+                <label for="to-email">Client email</label>
+                <input class="input" id="to-email" type="email" autocomplete="off" placeholder="accounts@client.com">
+              </div>
+              <div class="field span-2">
+                <label for="to-address">Client address</label>
+                <textarea class="input" id="to-address" rows="2" autocomplete="off" placeholder="Street, city, postal code"></textarea>
+              </div>
+            </div>
+
+            <p class="group-title">Invoice info</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="invoice-number">Invoice number</label>
+                <input class="input" id="invoice-number" type="text" autocomplete="off" value="INV-0001">
+              </div>
+              <div class="field">
+                <label for="currency">Currency</label>
+                <select class="input" id="currency" aria-label="Invoice currency">
+                  <option value="USD" selected>USD — US dollar ($)</option>
+                  <option value="EUR">EUR — Euro (€)</option>
+                  <option value="GBP">GBP — British pound (£)</option>
+                  <option value="CAD">CAD — Canadian dollar</option>
+                  <option value="AUD">AUD — Australian dollar</option>
+                  <option value="INR">INR — Indian rupee</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="issue-date">Issue date</label>
+                <input class="input" id="issue-date" type="date">
+              </div>
+              <div class="field">
+                <label for="due-date">Due date</label>
+                <input class="input" id="due-date" type="date">
+              </div>
+            </div>
+
+            <p class="group-title">Line items</p>
+            <div class="items-head" aria-hidden="true">
+              <span>Description</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span>
+            </div>
+            <div class="items-list" id="items-list"></div>
+            <button type="button" class="btn add-item no-print" id="btn-add-item">+ Add item</button>
+
+            <p class="group-title">Discount &amp; tax</p>
+            <div class="form-grid">
+              <div class="field">
+                <label for="discount-type">Discount type</label>
+                <select class="input" id="discount-type" aria-label="Discount type">
+                  <option value="percent" selected>Percent (%)</option>
+                  <option value="fixed">Fixed amount</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="discount-value">Discount value</label>
+                <input class="input" id="discount-value" type="number" min="0" step="any" inputmode="decimal" value="0">
+              </div>
+              <div class="field">
+                <label for="tax-rate">Tax rate (%)</label>
+                <input class="input" id="tax-rate" type="number" min="0" max="100" step="any" inputmode="decimal" value="0">
+              </div>
+            </div>
+
+            <p class="group-title">Notes &amp; payment instructions</p>
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="invoice-notes">Notes shown on the invoice</label>
+                <textarea class="input" id="invoice-notes" rows="3" autocomplete="off" placeholder="e.g. Payment due within 14 days. Bank transfer details, reference number, or a thank-you note."></textarea>
+              </div>
+            </div>
+
+            <div class="print-row no-print">
+              <button type="button" class="btn-print" id="btn-print-invoice">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Print / Save as PDF
+              </button>
+              <p class="hint">In the print dialog, choose <strong>Save as PDF</strong> as the destination. Only the invoice is printed — the form, buttons and page text are left out.</p>
+            </div>
+          </section>
+
+          <section class="preview-wrap" aria-labelledby="preview-title">
+            <div class="preview-head no-print">
+              <p class="preview-title" id="preview-title">Live invoice preview</p>
+              <span class="preview-live">Updates as you type</span>
+            </div>
+
+            <article class="invoice-paper" id="invoice-print-area" aria-label="Invoice preview">
+              <header class="paper-top">
+                <div>
+                  <p class="paper-kicker">Invoice</p>
+                  <h3 class="paper-number" id="pv-number">INV-0001</h3>
+                </div>
+                <div class="paper-dates">
+                  <p><span>Issue date</span><strong id="pv-issue">—</strong></p>
+                  <p><span>Due date</span><strong id="pv-due">—</strong></p>
+                </div>
+              </header>
+
+              <div class="paper-parties">
+                <div>
+                  <p class="paper-label">From</p>
+                  <p class="paper-name" id="pv-from-name">Your business name</p>
+                  <p class="paper-line" id="pv-from-email"></p>
+                  <p class="paper-line" id="pv-from-phone"></p>
+                  <p class="paper-line" id="pv-from-address"></p>
+                </div>
+                <div>
+                  <p class="paper-label">Bill to</p>
+                  <p class="paper-name" id="pv-to-name">Client name</p>
+                  <p class="paper-line" id="pv-to-email"></p>
+                  <p class="paper-line" id="pv-to-address"></p>
+                </div>
+              </div>
+
+              <table class="paper-table" aria-label="Invoice line items">
+                <thead>
+                  <tr><th scope="col">Description</th><th scope="col">Qty</th><th scope="col">Rate</th><th scope="col">Amount</th></tr>
+                </thead>
+                <tbody id="pv-items"></tbody>
+              </table>
+
+              <div class="paper-bottom">
+                <div class="paper-notes">
+                  <p class="paper-label">Notes &amp; payment instructions</p>
+                  <p class="paper-text is-placeholder" id="pv-notes">Payment instructions or notes will appear here.</p>
+                </div>
+                <dl class="paper-totals">
+                  <div><dt>Subtotal</dt><dd id="pv-subtotal">$0.00</dd></div>
+                  <div><dt>Discount <span id="pv-discount-label"></span></dt><dd id="pv-discount">$0.00</dd></div>
+                  <div><dt>Tax <span id="pv-tax-label">(0%)</span></dt><dd id="pv-tax">$0.00</dd></div>
+                  <div class="paper-total"><dt>Total due</dt><dd id="pv-total">$0.00</dd></div>
+                </dl>
+              </div>
+
+              <footer class="paper-foot">
+                <p>Educational tool only. Not tax, legal, accounting, or financial advice.</p>
+              </footer>
+            </article>
+
+            <p class="preview-note no-print">Sample names, items and figures are fictional placeholders. Nothing on this page is saved or sent anywhere — save your PDF before closing the tab.</p>
+          </section>
+        </div>
+        <p class="tab-disclaimer">Educational tool only. Not tax, legal, accounting, or financial advice.</p>
+      </div>
+
+      <!-- ===================== TAB 2: TAX ESTIMATOR ===================== -->
+      <div class="tab-panel" id="panel-tax" role="tabpanel" aria-labelledby="tab-tax" hidden>
+        <div class="tax-layout">
+          <section class="editor" aria-labelledby="tax-editor-title">
+            <div class="panel-head">
+              <h2 class="panel-title" id="tax-editor-title"><span class="tab-num" aria-hidden="true">2</span>Yearly tax estimate</h2>
+              <div class="actions no-print">
+                <button type="button" class="btn" id="btn-tax-sample">Reset to sample</button>
+              </div>
+            </div>
+            <p class="panel-sub">Enter three numbers to estimate what to set aside for taxes each quarter and each month.</p>
+
+            <div class="sample-callout" role="note">
+              <span class="pill">Sample</span>
+              <p><strong>Fictional sample figures.</strong> The starting numbers are a made-up example, not a real person or business. Replace them with your own estimates — the results update as you type.</p>
+            </div>
+
+            <div class="tax-fields">
+              <div class="tax-field">
+                <div class="tax-field-top">
+                  <label for="tax-revenue">Expected annual revenue</label>
+                  <span class="num-field"><span class="affix" data-cur-symbol>$</span><input id="tax-revenue" type="number" min="0" step="any" inputmode="decimal" value="80000"></span>
+                </div>
+                <p class="hint">Total you expect to invoice this year, before expenses and tax.</p>
+              </div>
+              <div class="tax-field">
+                <div class="tax-field-top">
+                  <label for="tax-expenses">Business expenses (year)</label>
+                  <span class="num-field"><span class="affix" data-cur-symbol>$</span><input id="tax-expenses" type="number" min="0" step="any" inputmode="decimal" value="15000"></span>
+                </div>
+                <p class="hint">Deductible costs such as software, supplies, equipment, travel and marketing.</p>
+              </div>
+              <div class="tax-field">
+                <div class="tax-field-top">
+                  <label for="tax-rate-pct">Effective tax rate (%)</label>
+                  <span class="num-field kind-pct"><input id="tax-rate-pct" type="number" min="0" max="100" step="any" inputmode="decimal" value="25"><span class="affix suffix">%</span></span>
+                </div>
+                <p class="hint">One blended rate for the income tax and self-employment contributions you expect. Use your own estimate or ask a tax preparer.</p>
+              </div>
+              <div class="tax-field">
+                <div class="tax-field-top">
+                  <label for="tax-currency">Display currency</label>
+                  <span class="num-field"><select id="tax-currency" aria-label="Tax estimator display currency" style="border:0;background:transparent;font-size:13px;font-weight:800;color:#0e2036;padding:6px 2px;">
+                    <option value="USD" selected>USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
+                    <option value="INR">INR</option>
+                  </select></span>
+                </div>
+                <p class="hint">Display only — no currency conversion is applied. The invoice generator uses the same currency.</p>
+              </div>
+            </div>
+
+            <div class="print-row no-print">
+              <button type="button" class="btn-print" id="btn-print-tax">
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Print / Save estimate as PDF
+              </button>
+            </div>
+          </section>
+
+          <section class="results-tray" id="tax-print-area" aria-labelledby="results-title">
+            <div class="results-head">
+              <div>
+                <h2 id="results-title">Quarterly tax estimate</h2>
+                <p class="results-sub">A planning estimate based only on the three numbers you enter.</p>
+              </div>
+            </div>
+            <p class="status" id="tax-status" role="status" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span id="tax-status-text">Estimate ready — updates automatically as you type.</span></p>
+
+            <div class="kpi-grid">
+              <article class="kpi" data-tone="neutral" id="card-net-profit">
+                <p class="kpi-label">Net profit (annual)</p>
+                <p class="kpi-value" id="kpi-net-profit">$65,000.00</p>
+                <span class="badge">Revenue − expenses</span>
+                <p class="kpi-note">The amount the tax estimate is based on.</p>
+              </article>
+              <article class="kpi" data-tone="watch" id="card-annual-tax">
+                <p class="kpi-label">Estimated annual tax</p>
+                <p class="kpi-value" id="kpi-annual-tax">$16,250.00</p>
+                <span class="badge">Net profit × your rate</span>
+                <p class="kpi-note">Uses the effective rate you enter, not a bracket table.</p>
+              </article>
+              <article class="kpi" data-tone="watch" id="card-quarterly">
+                <p class="kpi-label">Quarterly set-aside</p>
+                <p class="kpi-value" id="kpi-quarterly">$4,062.50</p>
+                <span class="badge">Annual tax ÷ 4</span>
+                <p class="kpi-note">An equal amount to park each quarter.</p>
+              </article>
+              <article class="kpi" data-tone="watch" id="card-monthly">
+                <p class="kpi-label">Monthly set-aside</p>
+                <p class="kpi-value" id="kpi-monthly">$1,354.17</p>
+                <span class="badge">Annual tax ÷ 12</span>
+                <p class="kpi-note">An equal amount to move to savings each month.</p>
+              </article>
+              <article class="kpi" data-tone="good" id="card-take-home">
+                <p class="kpi-label">After-tax take-home</p>
+                <p class="kpi-value" id="kpi-take-home">$48,750.00</p>
+                <span class="badge">Net profit − estimated tax</span>
+                <p class="kpi-note">What remains from net profit after the estimate.</p>
+              </article>
+              <article class="kpi" data-tone="neutral" id="card-tax-share">
+                <p class="kpi-label">Tax as share of revenue</p>
+                <p class="kpi-value" id="kpi-tax-share">20.3%</p>
+                <span class="badge">Annual tax ÷ revenue</span>
+                <p class="kpi-note">A quick check on how much of each invoice goes to tax.</p>
+              </article>
+            </div>
+
+            <div class="tax-callout">
+              <strong>Educational estimate only — verify with a qualified tax preparer.</strong>
+              <p>Educational tool only. Not tax, legal, accounting, or financial advice. This estimate uses a flat rate you choose and does not apply tax brackets, credits, deductions, self-employment contributions or local rules. Payment deadlines vary by country and region.</p>
+            </div>
+
+            <div class="breakdown-card">
+              <h3>How the estimate is calculated</h3>
+              <div class="table-wrap">
+                <table class="breakdown-table">
+                  <thead>
+                    <tr><th scope="col">Line</th><th scope="col">Calculation</th><th scope="col">Amount</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Annual revenue</td><td>Your input</td><td id="bd-revenue">$80,000.00</td></tr>
+                    <tr><td>Business expenses</td><td>Your input</td><td class="negative" id="bd-expenses">−$15,000.00</td></tr>
+                    <tr class="row-strong"><td>Net profit</td><td>Revenue − expenses</td><td id="bd-net">$65,000.00</td></tr>
+                    <tr><td>Effective tax rate</td><td>Your input</td><td id="bd-rate">25%</td></tr>
+                    <tr class="row-strong"><td>Estimated annual tax</td><td id="bd-rate-formula">Net profit × 25%</td><td id="bd-annual-tax">$16,250.00</td></tr>
+                    <tr><td>Quarterly set-aside</td><td>Annual tax ÷ 4</td><td id="bd-quarterly">$4,062.50</td></tr>
+                    <tr><td>Monthly set-aside</td><td>Annual tax ÷ 12</td><td id="bd-monthly">$1,354.17</td></tr>
+                    <tr><td>After-tax take-home</td><td>Net profit − annual tax</td><td id="bd-take-home">$48,750.00</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+        <p class="tab-disclaimer">Educational tool only. Not tax, legal, accounting, or financial advice.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-inner">
+      <div class="faq-head">
+        <p class="section-eyebrow">Good to know</p>
+        <h2 id="faq-title">Freelance invoicing and tax math, answered.</h2>
+        <p>Six questions people ask before sending their first invoice and setting money aside for taxes.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I create a free invoice PDF?</summary>
+          <div class="faq-a">
+            <p>Fill in your business details, client details and line items in the invoice generator. The live preview updates as you type. When the invoice looks right, press <strong>Print / Save as PDF</strong> and choose the <strong>Save as PDF</strong> destination in your browser's print dialog. Everything is generated in your browser — there is no sign-up and no watermark.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Is my invoice data uploaded or stored anywhere?</summary>
+          <div class="faq-a">
+            <p>No. The whole tool runs as local JavaScript in your browser. Your client names, amounts and tax estimates are calculated on your device and are never sent to a server, stored by this site or shared with anyone. There are no accounts, cookies or analytics scripts.</p>
+            <p>Refreshing or closing the page clears your entries, so save your PDF first.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What should a freelance invoice include?</summary>
+          <div class="faq-a">
+            <p>A clear invoice usually includes a sequential invoice number, issue date, due date, your name or business name and contact details, the client's name and details, an itemized list of work with quantity and rate, subtotal, any discount, applicable tax, the total due, and payment instructions.</p>
+            <p>Keep a copy of every invoice you issue so your records match the income you report.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>How does the quarterly tax estimator work?</summary>
+          <div class="faq-a">
+            <p>Enter the revenue and business expenses you expect for the year and the effective tax rate you expect to pay. The estimator subtracts expenses from revenue to get net profit, multiplies net profit by your rate to get an estimated annual tax, divides that by four for a quarterly set-aside and by twelve for a monthly amount to park in savings.</p>
+            <p>It is a flat-rate estimate and does not calculate tax brackets, credits, deductions or self-employment contributions automatically.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Is this tool a substitute for a tax professional?</summary>
+          <div class="faq-a">
+            <p>No. Educational tool only. Not tax, legal, accounting, or financial advice. Tax rules, rates and payment deadlines depend on your country, state or region and your personal situation.</p>
+            <p>Use the numbers as a planning starting point and confirm your actual estimated payments with a qualified tax preparer or accountant.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Which currencies can I use?</summary>
+          <div class="faq-a">
+            <p>The invoice generator and tax estimator display amounts in USD, EUR, GBP, CAD, AUD or INR. Currency selection only changes how amounts are formatted; the tool does not convert between currencies or look up exchange rates.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#e9c46a"></rect>
+          <rect x="11" y="7" width="18" height="26" rx="3" fill="none" stroke="#0e2036" stroke-width="2.4"></rect>
+          <path d="M15 14h10M15 19h10M15 24h5" stroke="#0e2036" stroke-width="2.2" stroke-linecap="round"></path>
+          <circle cx="27" cy="28" r="5" fill="#2a9d8f"></circle>
+          <path d="M24.6 28.2l1.7 1.7 3.1-3.4" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        Invoice &amp; Tax Estimator
+      </span>
+      <nav class="footer-links" aria-label="Page sections">
+        <a href="#tool" data-tab-link="invoice">Invoice generator</a>
+        <a href="#tool" data-tab-link="tax">Tax estimator</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Educational tool only. Not tax, legal, accounting, or financial advice. Estimates and invoices depend solely on the values you enter; confirm tax figures with a qualified professional before acting on them.</p>
+    <div class="footer-meta">
+      <p>Runs entirely in your browser — no accounts, no cookies, no analytics, and no data is sent to any server.</p>
+      <p>© 2026 Invoice &amp; Tax Estimator. Free browser tool for freelancers.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var MAX_AMOUNT = 1e12;
+  var MAX_QTY = 1e9;
+  var state = { currency: 'USD' };
+  var formatterCache = {};
+
+  // CALC-CORE-START
+  function clamp(n, min, max) {
+    if (typeof n !== 'number' || !isFinite(n)) return min;
+    if (n < min) return min;
+    if (n > max) return max;
+    return n;
+  }
+
+  function toNum(v) {
+    if (typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v == null ? '' : v).replace(/,/g, '').trim();
+    if (!s) return 0;
+    var n = Number(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  function round2(n) {
+    if (typeof n !== 'number' || !isFinite(n)) return 0;
+    var abs = Math.abs(n);
+    if (abs >= 1e15) return n;
+    var shifted = Math.round(Number(abs.toFixed(6) + 'e2'));
+    return (n < 0 ? -1 : 1) * shifted / 100;
+  }
+
+  function computeInvoice(s) {
+    var lines = (s.items || []).map(function (it) {
+      var qty = clamp(toNum(it.qty), 0, MAX_QTY);
+      var rate = clamp(toNum(it.rate), 0, MAX_AMOUNT);
+      return { desc: String(it.desc == null ? '' : it.desc), qty: qty, rate: rate, amount: round2(qty * rate) };
+    });
+    var subtotal = round2(lines.reduce(function (sum, l) { return sum + l.amount; }, 0));
+    var dv = clamp(toNum(s.discountValue), 0, MAX_AMOUNT);
+    var dType = s.discountType === 'fixed' ? 'fixed' : 'percent';
+    var discount;
+    if (dType === 'percent') {
+      discount = round2(subtotal * clamp(dv, 0, 100) / 100);
+    } else {
+      discount = round2(Math.min(dv, subtotal));
+    }
+    discount = round2(clamp(discount, 0, subtotal));
+    var taxable = round2(subtotal - discount);
+    var taxRate = clamp(toNum(s.taxRate), 0, 100);
+    var tax = round2(taxable * taxRate / 100);
+    var total = round2(taxable + tax);
+    return {
+      lines: lines,
+      subtotal: subtotal,
+      discount: discount,
+      discountType: dType,
+      discountValue: dv,
+      taxable: taxable,
+      taxRate: taxRate,
+      tax: tax,
+      total: total
+    };
+  }
+
+  function computeTax(s) {
+    var revenue = clamp(toNum(s.revenue), 0, MAX_AMOUNT);
+    var expenses = clamp(toNum(s.expenses), 0, MAX_AMOUNT);
+    var rate = clamp(toNum(s.rate), 0, 100);
+    var netProfit = round2(revenue - expenses);
+    var taxable = Math.max(0, netProfit);
+    var annualTax = round2(taxable * rate / 100);
+    var quarterly = round2(annualTax / 4);
+    var monthly = round2(annualTax / 12);
+    var takeHome = round2(netProfit - annualTax);
+    var taxSharePct = revenue > 0 ? (annualTax / revenue) * 100 : 0;
+    var hasInput = revenue > 0 || expenses > 0;
+    return {
+      revenue: revenue,
+      expenses: expenses,
+      rate: rate,
+      netProfit: netProfit,
+      taxable: taxable,
+      annualTax: annualTax,
+      quarterly: quarterly,
+      monthly: monthly,
+      takeHome: takeHome,
+      taxSharePct: taxSharePct,
+      isLoss: netProfit < 0,
+      hasInput: hasInput
+    };
+  }
+  // CALC-CORE-END
+
+  function $(id) { return document.getElementById(id); }
+  function val(id) { var el = $(id); return el ? el.value : ''; }
+
+  function getFormatter(cur) {
+    if (!formatterCache[cur]) {
+      formatterCache[cur] = new Intl.NumberFormat('en-US', {
+        style: 'currency', currency: cur, minimumFractionDigits: 2, maximumFractionDigits: 2
+      });
+    }
+    return formatterCache[cur];
+  }
+  function money(n, cur) {
+    var v = (typeof n === 'number' && isFinite(n)) ? n : 0;
+    return getFormatter(cur || state.currency).format(v);
+  }
+  function currencySymbol(cur) {
+    try {
+      var parts = getFormatter(cur).formatToParts(0);
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'currency') return parts[i].value;
+      }
+    } catch (e) { /* ignore */ }
+    return '$';
+  }
+  function fmtQty(n) {
+    var v = clamp(toNum(n), 0, MAX_QTY);
+    return v.toLocaleString('en-US', { maximumFractionDigits: 4 });
+  }
+  function fmtPct(n) {
+    var v = clamp(toNum(n), 0, 100);
+    return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function setPreview(id, text, placeholder) {
+    var el = $(id);
+    if (!el) return;
+    var t = String(text == null ? '' : text).trim();
+    if (t) {
+      el.textContent = t;
+      el.classList.remove('is-placeholder');
+    } else if (placeholder != null) {
+      el.textContent = placeholder;
+      el.classList.add('is-placeholder');
+    } else {
+      el.textContent = '';
+      el.classList.add('is-placeholder');
+    }
+  }
+
+  function parseISODate(str) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || ''));
+    if (!m) return null;
+    var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+  function formatDate(str) {
+    var d = parseISODate(str);
+    if (!d) return '';
+    try {
+      return d.toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric' });
+    } catch (e) {
+      return d.toISOString().slice(0, 10);
+    }
+  }
+  function isoLocal(date) {
+    var y = date.getFullYear();
+    var m = String(date.getMonth() + 1).padStart(2, '0');
+    var d = String(date.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+
+  /* ---------- Invoice reading / rendering ---------- */
+  function readInvoice() {
+    var items = Array.prototype.slice.call(document.querySelectorAll('#items-list .item-row')).map(function (row) {
+      return {
+        desc: row.querySelector('.item-desc').value,
+        qty: row.querySelector('.item-qty').value,
+        rate: row.querySelector('.item-rate').value
+      };
+    });
+    return {
+      number: val('invoice-number'),
+      issue: val('issue-date'),
+      due: val('due-date'),
+      fromName: val('from-name'),
+      fromEmail: val('from-email'),
+      fromPhone: val('from-phone'),
+      fromAddress: val('from-address'),
+      toName: val('to-name'),
+      toEmail: val('to-email'),
+      toAddress: val('to-address'),
+      items: items,
+      discountType: val('discount-type'),
+      discountValue: val('discount-value'),
+      taxRate: val('tax-rate'),
+      notes: val('invoice-notes')
+    };
+  }
+
+  function updateInvoice() {
+    var s = readInvoice();
+    var r = computeInvoice(s);
+
+    // Per-row amounts in the editor
+    var rows = document.querySelectorAll('#items-list .item-row');
+    for (var i = 0; i < rows.length; i++) {
+      var line = r.lines[i] || { amount: 0 };
+      var amtEl = rows[i].querySelector('.item-amount');
+      if (amtEl) amtEl.textContent = money(line.amount);
+    }
+
+    setPreview('pv-number', s.number, 'INV-####');
+    var issueText = formatDate(s.issue);
+    var dueText = formatDate(s.due);
+    setPreview('pv-issue', issueText, '—');
+    setPreview('pv-due', dueText, '—');
+    setPreview('pv-from-name', s.fromName, 'Your business name');
+    setPreview('pv-from-email', s.fromEmail, '');
+    setPreview('pv-from-phone', s.fromPhone, '');
+    setPreview('pv-from-address', s.fromAddress, '');
+    setPreview('pv-to-name', s.toName, 'Client name');
+    setPreview('pv-to-email', s.toEmail, '');
+    setPreview('pv-to-address', s.toAddress, '');
+    setPreview('pv-notes', s.notes, 'Payment instructions or notes will appear here.');
+
+    // Line items table in the preview
+    var tbody = $('pv-items');
+    while (tbody.firstChild) tbody.removeChild(tbody.firstChild);
+    var shown = 0;
+    for (var j = 0; j < r.lines.length; j++) {
+      var ln = r.lines[j];
+      var hasDesc = ln.desc.trim() !== '';
+      if (!hasDesc && ln.amount === 0) continue;
+      var tr = document.createElement('tr');
+      var tdDesc = document.createElement('td');
+      tdDesc.textContent = hasDesc ? ln.desc.trim() : '—';
+      var tdQty = document.createElement('td');
+      tdQty.className = 'num';
+      tdQty.textContent = fmtQty(ln.qty);
+      var tdRate = document.createElement('td');
+      tdRate.className = 'num';
+      tdRate.textContent = money(ln.rate);
+      var tdAmt = document.createElement('td');
+      tdAmt.className = 'num';
+      tdAmt.textContent = money(ln.amount);
+      tr.appendChild(tdDesc); tr.appendChild(tdQty); tr.appendChild(tdRate); tr.appendChild(tdAmt);
+      tbody.appendChild(tr);
+      shown++;
+    }
+    if (shown === 0) {
+      var empty = document.createElement('tr');
+      var td = document.createElement('td');
+      td.colSpan = 4;
+      td.className = 'empty-row';
+      td.textContent = 'Your line items will appear here.';
+      empty.appendChild(td);
+      tbody.appendChild(empty);
+    }
+
+    $('pv-subtotal').textContent = money(r.subtotal);
+    var discLabel = '';
+    if (r.discountType === 'percent' && r.discountValue > 0) discLabel = '(' + fmtPct(r.discountValue) + '%)';
+    $('pv-discount-label').textContent = discLabel;
+    $('pv-discount').textContent = (r.discount > 0 ? '−' : '') + money(r.discount);
+    $('pv-tax-label').textContent = '(' + fmtPct(r.taxRate) + '%)';
+    $('pv-tax').textContent = money(r.tax);
+    $('pv-total').textContent = money(r.total);
+  }
+
+  /* ---------- Line item rows ---------- */
+  function renumberItems() {
+    var rows = document.querySelectorAll('#items-list .item-row');
+    for (var i = 0; i < rows.length; i++) {
+      var n = i + 1;
+      rows[i].setAttribute('data-index', String(i));
+      var d = rows[i].querySelector('.item-desc');
+      var q = rows[i].querySelector('.item-qty');
+      var rt = rows[i].querySelector('.item-rate');
+      if (d) d.setAttribute('aria-label', 'Item ' + n + ' description');
+      if (q) q.setAttribute('aria-label', 'Item ' + n + ' quantity');
+      if (rt) rt.setAttribute('aria-label', 'Item ' + n + ' unit rate');
+      var rm = rows[i].querySelector('.remove-item');
+      if (rm) rm.setAttribute('aria-label', 'Remove item ' + n);
+    }
+  }
+
+  function createItemRow(desc, qty, rate) {
+    var row = document.createElement('div');
+    row.className = 'item-row';
+    row.innerHTML =
+      '<label class="cell desc"><span class="cell-label">Description</span>' +
+      '<input class="item-desc" type="text" autocomplete="off" placeholder="e.g. Website design"></label>' +
+      '<label class="cell qty"><span class="cell-label">Qty</span>' +
+      '<input class="item-qty" type="number" min="0" step="any" inputmode="decimal" value="1"></label>' +
+      '<label class="cell rate"><span class="cell-label">Rate</span>' +
+      '<input class="item-rate" type="number" min="0" step="any" inputmode="decimal" value="0"></label>' +
+      '<div class="cell amt"><span class="cell-label">Amount</span>' +
+      '<span class="item-amount">$0.00</span></div>' +
+      '<button type="button" class="remove-item" title="Remove item">×</button>';
+    row.querySelector('.item-desc').value = desc != null ? desc : '';
+    row.querySelector('.item-qty').value = qty != null ? qty : '1';
+    row.querySelector('.item-rate').value = rate != null ? rate : '0';
+    return row;
+  }
+
+  function addItemRow(desc, qty, rate, focus) {
+    var list = $('items-list');
+    var row = createItemRow(desc, qty, rate);
+    list.appendChild(row);
+    renumberItems();
+    updateInvoice();
+    if (focus) {
+      var d = row.querySelector('.item-desc');
+      if (d) d.focus();
+    }
+  }
+
+  function resetItems(list) {
+    var listEl = $('items-list');
+    while (listEl.firstChild) listEl.removeChild(listEl.firstChild);
+    if (list && list.length) {
+      for (var i = 0; i < list.length; i++) {
+        listEl.appendChild(createItemRow(list[i].desc, list[i].qty, list[i].rate));
+      }
+    } else {
+      listEl.appendChild(createItemRow('', '1', '0'));
+      listEl.appendChild(createItemRow('', '1', '0'));
+    }
+    renumberItems();
+  }
+
+  /* ---------- Tax reading / rendering ---------- */
+  function readTax() {
+    return { revenue: val('tax-revenue'), expenses: val('tax-expenses'), rate: val('tax-rate-pct') };
+  }
+
+  function setKpi(cardId, valueId, text, tone, negative) {
+    var card = $(cardId);
+    var el = $(valueId);
+    if (card) card.setAttribute('data-tone', tone);
+    if (el) {
+      el.textContent = text;
+      if (negative) el.classList.add('negative'); else el.classList.remove('negative');
+    }
+  }
+
+  function updateTax() {
+    var r = computeTax(readTax());
+    var statusEl = $('tax-status');
+    var statusText = $('tax-status-text');
+
+    statusEl.classList.remove('complete', 'warn', 'bad');
+    if (!r.hasInput) {
+      statusText.textContent = 'Enter your yearly revenue and expenses to see a live estimate.';
+    } else if (r.isLoss) {
+      statusEl.classList.add('bad');
+      statusText.textContent = 'Expenses exceed revenue. Estimated net loss: ' + money(r.netProfit) + '. Estimated tax is zero.';
+    } else {
+      statusEl.classList.add('complete');
+      statusText.textContent = 'Estimate ready — updates automatically as you type.';
+    }
+
+    setKpi('card-net-profit', 'kpi-net-profit', money(r.netProfit), r.isLoss ? 'bad' : 'neutral', r.isLoss);
+    setKpi('card-annual-tax', 'kpi-annual-tax', money(r.annualTax), 'watch', false);
+    setKpi('card-quarterly', 'kpi-quarterly', money(r.quarterly), 'watch', false);
+    setKpi('card-monthly', 'kpi-monthly', money(r.monthly), 'watch', false);
+    setKpi('card-take-home', 'kpi-take-home', money(r.takeHome), r.takeHome < 0 ? 'bad' : 'good', r.takeHome < 0);
+    setKpi('card-tax-share', 'kpi-tax-share', (r.taxSharePct > 0 || r.annualTax > 0 ? r.taxSharePct.toFixed(1) : '0.0') + '%', 'neutral', false);
+
+    $('bd-revenue').textContent = money(r.revenue);
+    $('bd-expenses').textContent = (r.expenses > 0 ? '−' : '') + money(r.expenses);
+    $('bd-net').textContent = money(r.netProfit);
+    $('bd-net').classList.toggle('negative', r.isLoss);
+    $('bd-rate').textContent = fmtPct(r.rate) + '%';
+    $('bd-rate-formula').textContent = 'Net profit × ' + fmtPct(r.rate) + '%';
+    $('bd-annual-tax').textContent = money(r.annualTax);
+    $('bd-quarterly').textContent = money(r.quarterly);
+    $('bd-monthly').textContent = money(r.monthly);
+    $('bd-take-home').textContent = money(r.takeHome);
+    $('bd-take-home').classList.toggle('negative', r.takeHome < 0);
+  }
+
+  /* ---------- Currency ---------- */
+  function setCurrency(cur, skipSelectId) {
+    state.currency = cur;
+    var invSel = $('currency');
+    var taxSel = $('tax-currency');
+    if (invSel && invSel.id !== skipSelectId && invSel.value !== cur) invSel.value = cur;
+    if (taxSel && taxSel.id !== skipSelectId && taxSel.value !== cur) taxSel.value = cur;
+    var sym = currencySymbol(cur);
+    var syms = document.querySelectorAll('[data-cur-symbol]');
+    for (var i = 0; i < syms.length; i++) syms[i].textContent = sym;
+    updateInvoice();
+    updateTax();
+  }
+
+  /* ---------- Tabs ---------- */
+  function activateTab(mode) {
+    var inv = mode !== 'tax';
+    var tabInv = $('tab-invoice');
+    var tabTax = $('tab-tax');
+    tabInv.setAttribute('aria-selected', inv ? 'true' : 'false');
+    tabInv.tabIndex = inv ? 0 : -1;
+    tabTax.setAttribute('aria-selected', inv ? 'false' : 'true');
+    tabTax.tabIndex = inv ? -1 : 0;
+    $('panel-invoice').hidden = !inv;
+    $('panel-tax').hidden = inv;
+    document.body.setAttribute('data-print', inv ? 'invoice' : 'tax');
+  }
+
+  function printMode(mode) {
+    activateTab(mode);
+    window.print();
+  }
+
+  /* ---------- Sample / clear ---------- */
+  function todayISO() { return isoLocal(new Date()); }
+  function dueISO() { var d = new Date(); d.setDate(d.getDate() + 14); return isoLocal(d); }
+
+  function loadInvoiceSample() {
+    setCurrency('USD');
+    $('invoice-number').value = 'INV-0001';
+    $('issue-date').value = todayISO();
+    $('due-date').value = dueISO();
+    $('from-name').value = 'Rivera Design Studio';
+    $('from-email').value = 'hello@riveradesign.example';
+    $('from-phone').value = 'www.riveradesign.example';
+    $('from-address').value = '123 Sample Street\nSpringfield, ST 00000';
+    $('to-name').value = 'Northwind Coffee Co.';
+    $('to-email').value = 'accounts@northwindcoffee.example';
+    $('to-address').value = '456 Example Avenue\nLakeside, ST 00000';
+    $('discount-type').value = 'fixed';
+    $('discount-value').value = '100';
+    $('tax-rate').value = '10';
+    $('invoice-notes').value = 'Payment due within 14 days. Thank you for your business!';
+    resetItems([
+      { desc: 'Website design', qty: '1', rate: '1500' },
+      { desc: 'Consulting (hours)', qty: '6', rate: '100' }
+    ]);
+    updateInvoice();
+  }
+
+  function clearInvoice() {
+    $('invoice-number').value = 'INV-0001';
+    $('issue-date').value = todayISO();
+    $('due-date').value = dueISO();
+    $('from-name').value = '';
+    $('from-email').value = '';
+    $('from-phone').value = '';
+    $('from-address').value = '';
+    $('to-name').value = '';
+    $('to-email').value = '';
+    $('to-address').value = '';
+    $('discount-type').value = 'percent';
+    $('discount-value').value = '0';
+    $('tax-rate').value = '0';
+    $('invoice-notes').value = '';
+    resetItems(null);
+    updateInvoice();
+  }
+
+  function loadTaxSample() {
+    $('tax-revenue').value = '80000';
+    $('tax-expenses').value = '15000';
+    $('tax-rate-pct').value = '25';
+    setCurrency('USD');
+    updateTax();
+  }
+
+  /* ---------- Wiring ---------- */
+  function init() {
+    if (!$('issue-date').value) $('issue-date').value = todayISO();
+    if (!$('due-date').value) $('due-date').value = dueISO();
+    resetItems(null);
+    updateInvoice();
+    updateTax();
+    document.body.setAttribute('data-print', 'invoice');
+
+    var panel = $('tool');
+    panel.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'currency' || t.id === 'tax-currency') {
+        setCurrency(t.value, t.id);
+        return;
+      }
+      if (t.closest && t.closest('#panel-invoice')) updateInvoice();
+      if (t.closest && t.closest('#panel-tax')) updateTax();
+    });
+    panel.addEventListener('change', function (e) {
+      var t = e.target;
+      if (!t) return;
+      if (t.id === 'currency' || t.id === 'tax-currency') {
+        setCurrency(t.value, t.id);
+        return;
+      }
+      if (t.closest && t.closest('#panel-invoice')) updateInvoice();
+      if (t.closest && t.closest('#panel-tax')) updateTax();
+    });
+
+    $('btn-add-item').addEventListener('click', function () { addItemRow('', '1', '0', true); });
+    $('btn-sample').addEventListener('click', loadInvoiceSample);
+    $('btn-clear').addEventListener('click', clearInvoice);
+    $('btn-tax-sample').addEventListener('click', loadTaxSample);
+    $('btn-print-invoice').addEventListener('click', function () { printMode('invoice'); });
+    $('btn-print-tax').addEventListener('click', function () { printMode('tax'); });
+
+    $('items-list').addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.remove-item') : null;
+      if (!btn) return;
+      var row = btn.closest('.item-row');
+      if (!row) return;
+      var rows = document.querySelectorAll('#items-list .item-row');
+      if (rows.length <= 1) {
+        row.querySelector('.item-desc').value = '';
+        row.querySelector('.item-qty').value = '1';
+        row.querySelector('.item-rate').value = '0';
+      } else {
+        row.parentNode.removeChild(row);
+      }
+      renumberItems();
+      updateInvoice();
+    });
+
+    var tabInv = $('tab-invoice');
+    var tabTax = $('tab-tax');
+    function onTabKey(e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight' && e.key !== 'Home' && e.key !== 'End') return;
+      e.preventDefault();
+      var goTax;
+      if (e.key === 'Home') goTax = false;
+      else if (e.key === 'End') goTax = true;
+      else goTax = document.activeElement === tabInv;
+      activateTab(goTax ? 'tax' : 'invoice');
+      (goTax ? tabTax : tabInv).focus();
+    }
+    tabInv.addEventListener('click', function () { activateTab('invoice'); });
+    tabTax.addEventListener('click', function () { activateTab('tax'); });
+    tabInv.addEventListener('keydown', onTabKey);
+    tabTax.addEventListener('keydown', onTabKey);
+
+    var tabLinks = document.querySelectorAll('[data-tab-link]');
+    for (var i = 0; i < tabLinks.length; i++) {
+      tabLinks[i].addEventListener('click', function (e) {
+        var mode = this.getAttribute('data-tab-link') === 'tax' ? 'tax' : 'invoice';
+        activateTab(mode);
+        var target = $('tool');
+        if (target && target.scrollIntoView) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
