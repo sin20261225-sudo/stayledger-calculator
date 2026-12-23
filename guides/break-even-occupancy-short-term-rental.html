@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Calculate Break-Even Occupancy for a Short-Term Rental (With Example) | StayLedger</title>
+<meta name="description" content="Short-term rental break-even occupancy explained: the formula, fixed vs. variable costs, a worked example at 53.2% break-even, occupancy scenarios and what moves the line.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e2036">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/guides/break-even-occupancy-short-term-rental.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StayLedger">
+<meta property="og:title" content="How to Calculate Break-Even Occupancy for a Short-Term Rental (With Example)">
+<meta property="og:description" content="Short-term rental break-even occupancy explained: the formula, fixed vs. variable costs, a worked example at 53.2% break-even, occupancy scenarios and what moves the line.">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/guides/break-even-occupancy-short-term-rental.html">
+<meta property="og:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:section" content="Deal Analysis">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Calculate Break-Even Occupancy for a Short-Term Rental (With Example)">
+<meta name="twitter:description" content="Short-term rental break-even occupancy explained: the formula, fixed vs. variable costs, a worked example at 53.2% break-even, occupancy scenarios and what moves the line.">
+<meta name="twitter:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23e9c46a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%232a9d8f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "How to Calculate Break-Even Occupancy for a Short-Term Rental (With Example)",
+  "description": "Short-term rental break-even occupancy explained: the formula, fixed vs. variable costs, a worked example at 53.2% break-even, occupancy scenarios and what moves the line.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "articleSection": "Deal Analysis",
+  "author": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sin20261225-sudo.github.io/stayledger-calculator/assets/stayledger-logo.png"
+    }
+  },
+  "image": [
+    "https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/break-even-occupancy-short-term-rental.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a good break-even occupancy for a short-term rental?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There is no single number that fits every market. A lower break-even occupancy gives you more cushion against a slow year, so compare the break-even line with the occupancy that comparable properties in your area actually achieve over all 12 months — not the best month. In the fictional sample here, break-even is 53.2% against a 68.5% forecast, leaving about 15 percentage points of cushion. A deal whose break-even sits at or above the market's realistic occupancy has very little room for a slow season."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate break-even occupancy in nights?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Multiply the break-even percentage by the number of available nights in the year. With 365 available nights, 53.2% × 365 = about 194 booked nights. In the sample deal that means about 194 booked nights cover operating expenses and annual debt service; the 250-night forecast sits about 56 nights above that floor. If local rules cap your nights, calculate the percentage against the legal maximum instead of 365."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should break-even occupancy include debt service?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are two useful versions. Operating break-even occupancy covers operating expenses only — in the sample, ($31,000) ÷ ($285 × 365 + $2,400) = 29.1%. Cash-flow break-even occupancy adds annual debt service and comes to 53.2%. The second is the one to use when judging whether a leveraged deal is projected to produce positive cash flow before tax, and it is the formula the StayLedger calculator reports."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the formula include channel fees and other income?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The calculator's formula uses gross ADR in the denominator and adds annual other income to it. Channel fees are taken out of EGI when NOI is calculated, but the simplified break-even formula does not net them out of the nightly rate. If you pay channel fees on every booking, run the stricter check shown above: net the fee percentage out of ADR first. In the sample, that raises break-even from 53.2% to about 57.9%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my rental is seasonal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Model the year month by month and compare each month's contribution with that month's fixed costs and debt service. A short peak season can hide a long off-season that runs below break-even. Then hold a reserve for the slow months: in the sample deal the monthly obligations are roughly $4,717 ($31,000 operating expenses + $25,599 debt service, divided by 12), so a three-month slow season is about $14,100 of cash that has to come from somewhere."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "StayLedger Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Break-Even Occupancy for a Short-Term Rental",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/break-even-occupancy-short-term-rental.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #7fb9f0; outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header (same as calculator) ---------- */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; white-space: nowrap; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--teal-ink); }
+  .site-nav a.nav-cta {
+    background: var(--navy); color: #ffffff; padding: 8px 13px; border-radius: 10px;
+  }
+  .site-nav a.nav-cta:hover { background: var(--navy-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff; padding: 46px 24px 88px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; margin: 0 0 16px; max-width: 780px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: #b8c6d8; margin: 0 0 18px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 12px 15px;
+    color: #f6edd8; font-size: 13.5px; line-height: 1.55;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Article shell ---------- */
+  .article-wrap { max-width: 920px; margin: -44px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+  .toc {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 22px 14px; box-shadow: var(--shadow); margin: 0 0 16px;
+  }
+  .toc-title {
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal-ink);
+  }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; font-size: 14px; font-weight: 700; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .article-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 34px 40px 38px;
+  }
+  .article-card h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.22;
+    color: var(--navy); margin: 42px 0 12px; letter-spacing: -0.01em; scroll-margin-top: 78px;
+  }
+  .article-card h2:first-child { margin-top: 0; }
+  .hnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin-right: 10px; border-radius: 9px;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; vertical-align: 3px;
+  }
+  .article-card h3 { font-size: 19px; color: var(--navy); margin: 26px 0 8px; line-height: 1.3; }
+  .article-card h4 { font-size: 15.5px; color: var(--navy); margin: 18px 0 6px; }
+  .article-card p, .article-card li { font-size: 16px; line-height: 1.72; }
+  .article-card p { margin: 0 0 14px; }
+  .article-card ul, .article-card ol { margin: 0 0 16px; padding-left: 22px; }
+  .article-card li { margin: 6px 0; }
+  .article-card strong { color: var(--navy); }
+  .article-card a { color: var(--teal-ink); font-weight: 600; }
+  .article-card code { overflow-wrap: anywhere; }
+  .lede { font-size: 17.5px !important; color: var(--navy-muted); }
+
+  /* Callouts */
+  .callout {
+    margin: 18px 0 22px; padding: 13px 16px; border-radius: 14px;
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: #5a3b00;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout p { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p:last-child { margin: 0; }
+  .callout .label {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink);
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #0b4a44; }
+  .callout.teal .label { color: var(--teal-ink); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: #6e2116; }
+  .callout.red .label { color: var(--red-ink); }
+  .callout.red strong, .callout.teal strong { color: inherit; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line);
+    border-radius: 14px; background: #ffffff;
+  }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  table.data th {
+    background: #f3f6f9; color: var(--navy); font-size: 11.5px; letter-spacing: .05em;
+    text-transform: uppercase; text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 10px 12px; border-bottom: 1px solid #edf1f6; vertical-align: top; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th.num { text-align: right; }
+  table.data tr.total td { font-weight: 800; color: var(--navy); background: #f8fafc; }
+  table.data td.cat { font-weight: 800; color: var(--navy); }
+  table.data td.pos { color: var(--teal-ink); font-weight: 800; }
+  table.data td.neg { color: var(--red-ink); font-weight: 800; }
+  .table-note { margin: -12px 0 22px; font-size: 12.5px; color: var(--muted); }
+
+  /* Numbered category list */
+  ol.cats { list-style: none; margin: 8px 0 20px; padding: 0; counter-reset: cat; }
+  ol.cats li {
+    position: relative; padding: 10px 0 10px 46px; margin: 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+    counter-increment: cat;
+  }
+  ol.cats li:last-child { border-bottom: none; }
+  ol.cats li::before {
+    content: counter(cat); position: absolute; left: 0; top: 11px;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  ol.cats li.capital::before { background: var(--gold-soft); border-color: #ecd9a8; color: var(--gold-ink); }
+  ol.cats .cat-name { font-weight: 800; color: var(--navy); }
+  ol.cats .cat-doc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* Metric formula cards */
+  .formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+  .formula {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  }
+  .formula .f-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  .formula .f-eq { display: block; margin: 6px 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+  .formula .f-val { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .formula .f-note { font-size: 12px; color: var(--muted); }
+
+  /* Step / checklist list */
+  .check-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 9px 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px;
+    border: 2px solid var(--teal); background: var(--teal-soft); display: inline-block;
+  }
+  .check-list strong { color: var(--navy); }
+
+  /* Month close grid */
+  .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+  .month-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+    background: #f8fafc; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .month-chip::after {
+    content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+    border: 2px solid var(--teal); background: var(--teal-soft);
+  }
+
+  /* Folder tree */
+  .folder-tree {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 14px;
+    background: var(--navy); color: #dbe4ef; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .folder-tree .dir { color: var(--gold); font-weight: 700; }
+  .folder-tree .cmt { color: #9fb0c5; }
+
+  /* Two-up cards */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .mini-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini-card h4 { margin: 0 0 6px; }
+  .mini-card p, .mini-card li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .mini-card ul { padding-left: 18px; margin: 0; }
+
+  /* Guide cards on hub */
+  .guide-list { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 8px; }
+  .guide-card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .guide-card:hover { transform: translateY(-2px); border-color: #b9dcd6; box-shadow: 0 14px 30px rgba(14, 32, 54, .10); }
+  .guide-card .g-tag {
+    display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .guide-card h2 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.22;
+    color: var(--navy);
+  }
+  .guide-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .guide-card .g-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .guide-card .g-more { color: var(--teal-ink); font-weight: 800; font-size: 14px; }
+  .guide-card .g-more::after { content: " →"; }
+
+  /* FAQ */
+  .faq-block { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .faq-block h2 { margin-top: 0 !important; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .faq-item { background: #fbfcfe; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 17px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 17px 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; font-size: 14.5px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  .article-disclaimer {
+    margin-top: 34px; padding: 15px 17px; border-radius: 14px;
+    background: #f3f6f9; border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.65; color: var(--muted);
+  }
+  .article-disclaimer p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; }
+  .article-disclaimer p:last-child { margin: 0; }
+
+  /* ---------- CTA / toolkit ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 52px 24px; }
+  .cta-inner { max-width: 1040px; margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 760px; margin-bottom: 24px; }
+  .toolkit-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #0e2036 0%, #243b55 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 32, 54, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dbe4ef; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #b8c6d8; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(233, 196, 106, .16); border: 1px dashed rgba(233, 196, 106, .7);
+    color: #f6e3b4; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(233, 196, 106, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #b8c6d8; }
+
+  /* ---------- Footer (same as calculator) ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-card { padding: 24px 18px 26px; }
+    .article-card p, .article-card li { font-size: 15.5px; }
+    .article-wrap { padding: 0 14px; margin-top: -40px; }
+    .toc { padding: 14px 16px 12px; }
+    table.stack { display: block; }
+    table.stack thead { display: none; }
+    table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 12px 8px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: none; }
+    table.stack td {
+      border: none; padding: 3px 0; display: grid; grid-template-columns: 38% minmax(0, 1fr);
+      align-items: baseline; gap: 2px 12px; text-align: left; font-size: 13.5px; line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    table.stack td::before {
+      content: attr(data-label); text-align: left; font-weight: 800;
+      color: var(--navy); font-size: 12px; letter-spacing: .02em; overflow-wrap: normal;
+    }
+    table.stack td:first-child {
+      display: block; text-align: left; font-weight: 800; color: var(--navy);
+      font-size: 14.5px; padding-bottom: 5px;
+    }
+    table.stack td:first-child::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub { display: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .site-nav { gap: 13px; font-size: 13px; }
+    .site-nav a.nav-cta { padding: 7px 10px; }
+    .hero { padding: 34px 16px 78px; }
+    .hero-lead { font-size: 16px; margin-bottom: 14px; }
+    .sample-notice { padding: 10px 11px; font-size: 12.5px; gap: 8px; }
+    .sample-notice .pill { font-size: 9.5px; padding: 3px 6px; }
+    .article-card h2 { margin-top: 34px; }
+    .hnum { width: 26px; height: 26px; font-size: 12.5px; margin-right: 8px; vertical-align: 2px; }
+    .toolkit-section { padding: 40px 16px; margin-top: 34px; }
+    .tool-card { padding: 20px; }
+    .guide-card { padding: 18px 16px; }
+    .guide-card h2 { font-size: 20px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .folder-tree { font-size: 11.5px; padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .site-nav { gap: 10px; font-size: 12.5px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark"><rect width="40" height="40" rx="10" fill="#0e2036"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#2a9d8f"></rect></svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">STR Guides</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../">Calculator</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="../#toolkit">Toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">StayLedger Guides · Break-Even Math</p>
+      <h1>How to Calculate Break-Even Occupancy for a Short-Term Rental (With Example)</h1>
+      <p class="hero-lead">The occupancy floor a property needs to cover operating expenses and debt service — the formula, a worked example that matches the free calculator, and the slowdown scenarios to test before you commit.</p>
+      <div class="hero-meta"><span>Updated Dec 23, 2026 · 11 min read · StayLedger Guides</span></div>
+      <div class="sample-notice" role="note">
+        <span class="pill">Not advice</span>
+        <p><strong>General informational guide — not tax, legal, or financial advice; confirm rules with a qualified professional.</strong> All numbers shown are simplified fictional examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-wrap">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ol>
+      <li><a href="#what-it-is">What break-even occupancy tells you</a></li>
+      <li><a href="#costs">Fixed vs variable costs and ADR</a></li>
+      <li><a href="#formula">The break-even occupancy formula</a></li>
+      <li><a href="#sample">Worked example — the sample deal</a></li>
+      <li><a href="#scenarios">Seasonality and vacancy scenarios</a></li>
+      <li><a href="#levers">What moves break-even occupancy</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+    <article class="article-card">
+      <p class="lede">Break-even occupancy is the number that tells you how full a short-term rental has to be before it stops losing cash. It answers one question: what share of the year's available nights must be booked for rental income to cover operating expenses and debt service? If your occupancy forecast sits above that line, the property is projected to produce positive cash flow before tax. If it sits below, every booking still leaves you short.</p>
+
+      <div class="callout">
+        <div>
+          <span class="label">Read this first</span>
+          <p>This is a general informational guide, not tax, legal, or financial advice. All numbers below are a simplified, fictional example used to show the method — not a real property or a forecast. For how lending, taxes or local rules apply to you, confirm with a qualified professional.</p>
+        </div>
+      </div>
+
+      <h2 id="what-it-is"><span class="hnum">1</span>What break-even occupancy tells you</h2>
+      <p>Occupancy forecasts are optimistic by nature. Everyone assumes they will fill the calendar. Break-even occupancy flips the question around: instead of asking how many nights you hope to book, it asks how many nights you <em>need</em> to book just to reach $0 in annual cash flow before tax.</p>
+      <p>It is the floor under your deal. Suppose a property breaks even at 53% occupancy and your realistic forecast is 68%. Then the cushion is 15 percentage points — about 56 nights a year that can go unbooked before cash flow turns negative. A property that breaks even at 68% when the market runs at 65% has no cushion at all.</p>
+      <div class="formula-grid">
+        <div class="formula">
+          <span class="f-label">Break-even occupancy</span>
+          <span class="f-eq">(Operating expenses + Debt service) ÷ (ADR × Available nights + Other income)</span>
+          <span class="f-val">53.2%</span>
+          <span class="f-note">$56,599 ÷ $106,425 in the sample deal</span>
+        </div>
+        <div class="formula">
+          <span class="f-label">In nights</span>
+          <span class="f-eq">Break-even occupancy × 365 nights</span>
+          <span class="f-val">194 nights</span>
+          <span class="f-note">53.2% × 365 = 194 booked nights</span>
+        </div>
+        <div class="formula">
+          <span class="f-label">Occupancy cushion</span>
+          <span class="f-eq">Forecast occupancy − Break-even occupancy</span>
+          <span class="f-val">+15.3 pts</span>
+          <span class="f-note">68.5% forecast vs 53.2% break-even = about 56 nights</span>
+        </div>
+      </div>
+      <p>Break-even occupancy is not a measure of profit. It is a measure of how much room a deal has to absorb a bad year. Two deals can show the same occupancy forecast and very different break-even lines.</p>
+
+      <h2 id="costs"><span class="hnum">2</span>Fixed vs variable costs and your nightly rate</h2>
+      <p>The break-even line is built from two kinds of cost and one revenue number. Sorting costs correctly is half the work.</p>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>Fixed costs — stay roughly the same all year</h4>
+          <ul>
+            <li>Property taxes and insurance</li>
+            <li>HOA dues or land lease, if any</li>
+            <li>Software subscriptions and licenses</li>
+            <li>Debt service (principal and interest)</li>
+            <li>Base utilities, internet and security monitoring</li>
+          </ul>
+          <p>These do not shrink much when the calendar is empty. They are what makes a bad month hurt.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Variable costs — rise with each stay</h4>
+          <ul>
+            <li>Cleaning and laundry between guests</li>
+            <li>Supplies, toiletries and consumables</li>
+            <li>Channel fees charged as a percent of revenue</li>
+            <li>Payment processing fees</li>
+            <li>Extra utilities and wear from heavy use</li>
+          </ul>
+          <p>The more nights you sell, the more these grow — usually as a percentage of room revenue.</p>
+        </div>
+      </div>
+      <p><strong>ADR (average daily rate)</strong> is room revenue divided by booked nights. In the sample deal, $71,250 ÷ 250 nights = $285 per night. ADR sets how much each booked night contributes toward fixed costs: a higher ADR lowers the number of nights you need, and a lower ADR raises it. That trade-off — cutting rate to fill nights — is why a cheap weekday discount can move the break-even line in the wrong direction if the extra bookings do not cover their own variable costs.</p>
+
+      <h2 id="formula"><span class="hnum">3</span>The break-even occupancy formula</h2>
+      <p>This is the same formula the <a href="https://sin20261225-sudo.github.io/stayledger-calculator/">free StayLedger calculator</a> uses:</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Part of the formula</th><th>What it means</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Operating expenses</td><td data-label="What it means">The annual cost of running the property: taxes, insurance, cleaning, utilities, supplies, maintenance and software.</td></tr>
+            <tr><td>Annual debt service</td><td data-label="What it means">Monthly principal and interest × 12. This is the loan payment, not the loan balance.</td></tr>
+            <tr><td>ADR</td><td data-label="What it means">Average nightly room rate.</td></tr>
+            <tr><td>Available nights</td><td data-label="What it means">Nights the unit is allowed and able to be booked in a year — usually 365, or fewer if local rules cap nights.</td></tr>
+            <tr><td>Other income</td><td data-label="What it means">Annual fees from cleaning charges, pet fees, late checkout or parking that are not in the nightly rate.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Plug in the sample deal: ($31,000 + $25,599) ÷ ($285 × 365 + $2,400) = $56,599 ÷ $106,425 = <strong>53.2%</strong>, or about 194 booked nights out of 365.</p>
+      <div class="callout teal">
+        <div>
+          <span class="label">A closer look at channel fees</span>
+          <p>The calculator's break-even formula uses the gross ADR in the denominator and treats other income as extra revenue across all available nights. It is a fast screening number, not a full forecast. If you pay channel fees on every booking, run a stricter check: net the fees out of the nightly rate. In the sample, a 10% channel fee gives 0.9 × $285 = $256.50 per booked night, so covering $56,599 takes about 211 nights — 0.9 × $285 × nights + $2,400 = $56,599 — or roughly <strong>57.9% occupancy</strong> instead of 53.2%. Use the stricter number if fees are a large part of your revenue.</p>
+        </div>
+      </div>
+
+      <h2 id="sample"><span class="hnum">4</span>Worked example — the StayLedger sample deal</h2>
+      <p>Every number here matches the fictional sample used on the free calculator and in the <a href="how-to-calculate-cap-rate-cash-on-cash-dscr.html">cap rate, cash-on-cash and DSCR guide</a>, so you can compare line for line.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Line</th><th class="num">Amount</th><th>How it is calculated</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Average daily rate (ADR)</td><td class="num" data-label="Amount">$285</td><td data-label="How">Assumption</td></tr>
+            <tr><td>Available nights</td><td class="num" data-label="Amount">365</td><td data-label="How">Assumption</td></tr>
+            <tr><td>Forecast occupancy</td><td class="num" data-label="Amount">68.5%</td><td data-label="How">Assumption → 365 × 68.5% = 250 booked nights</td></tr>
+            <tr><td>Room revenue</td><td class="num" data-label="Amount">$71,250</td><td data-label="How">$285 × 250 nights</td></tr>
+            <tr><td>Less: channel fees</td><td class="num" data-label="Amount">−$7,125</td><td data-label="How">10% of room revenue</td></tr>
+            <tr><td>Plus: other income</td><td class="num" data-label="Amount">+$2,400</td><td data-label="How">Other guest income, annual figure</td></tr>
+            <tr><td>Effective gross income (EGI)</td><td class="num" data-label="Amount">$66,525</td><td data-label="How">$71,250 − $7,125 + $2,400</td></tr>
+            <tr><td>Less: operating expenses</td><td class="num" data-label="Amount">−$31,000</td><td data-label="How">Annual total: taxes, insurance, cleaning, utilities, supplies, maintenance, software</td></tr>
+            <tr><td>Net operating income (NOI)</td><td class="num" data-label="Amount">$35,525</td><td data-label="How">$66,525 − $31,000</td></tr>
+            <tr><td>Less: annual debt service</td><td class="num" data-label="Amount">−$25,599</td><td data-label="How">$2,133 monthly principal &amp; interest × 12 on a $337,500 loan at 6.5% for 30 years</td></tr>
+            <tr class="total"><td>Annual cash flow before tax</td><td class="num" data-label="Amount">$9,926</td><td data-label="How">$35,525 − $25,599</td></tr>
+            <tr><td>Monthly cash flow</td><td class="num" data-label="Amount">$827</td><td data-label="How">$9,926 ÷ 12</td></tr>
+            <tr class="total"><td>Break-even occupancy</td><td class="num" data-label="Amount">53.2%</td><td data-label="How">($31,000 + $25,599) ÷ ($285 × 365 + $2,400) = $56,599 ÷ $106,425</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fictional, simplified sample. Figures are rounded for display; the calculator carries full precision internally.</p>
+      <p>Read the bottom two lines together: the sample projects 68.5% occupancy (250 nights) against a break-even of 53.2% (about 194 nights). That leaves a cushion of roughly 56 nights a year. If the property slips below 53.2%, annual cash flow before tax turns negative even though NOI is still positive.</p>
+
+      <h2 id="scenarios"><span class="hnum">5</span>Seasonality and vacancy scenarios</h2>
+      <p>Annual occupancy is an average of very different months in most markets. Before you trust the forecast, test what happens if the year comes in lower than planned. Each row below changes only the occupancy assumption; every other input stays as in the sample.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Occupancy</th><th class="num">Booked nights</th><th class="num">EGI</th><th class="num">NOI</th><th class="num">Annual cash flow</th><th class="num">DSCR</th><th class="num">Cash-on-cash</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>45%</td><td class="num" data-label="Nights">164</td><td class="num" data-label="EGI">$44,466</td><td class="num" data-label="NOI">$13,466</td><td class="num neg" data-label="Cash flow">−$12,133</td><td class="num neg" data-label="DSCR">0.53x</td><td class="num neg" data-label="Cash-on-cash">−9.0%</td></tr>
+            <tr><td>55%</td><td class="num" data-label="Nights">201</td><td class="num" data-label="EGI">$53,956</td><td class="num" data-label="NOI">$22,956</td><td class="num neg" data-label="Cash flow">−$2,642</td><td class="num neg" data-label="DSCR">0.90x</td><td class="num neg" data-label="Cash-on-cash">−2.0%</td></tr>
+            <tr><td>60%</td><td class="num" data-label="Nights">219</td><td class="num" data-label="EGI">$58,574</td><td class="num" data-label="NOI">$27,574</td><td class="num" data-label="Cash flow">$1,975</td><td class="num" data-label="DSCR">1.08x</td><td class="num" data-label="Cash-on-cash">1.5%</td></tr>
+            <tr><td>68.5% (sample)</td><td class="num" data-label="Nights">250</td><td class="num" data-label="EGI">$66,525</td><td class="num" data-label="NOI">$35,525</td><td class="num" data-label="Cash flow">$9,926</td><td class="num" data-label="DSCR">1.39x</td><td class="num" data-label="Cash-on-cash">7.4%</td></tr>
+            <tr><td>75%</td><td class="num" data-label="Nights">274</td><td class="num" data-label="EGI">$72,681</td><td class="num" data-label="NOI">$41,681</td><td class="num" data-label="Cash flow">$16,082</td><td class="num" data-label="DSCR">1.63x</td><td class="num" data-label="Cash-on-cash">11.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fictional, simplified scenarios for illustration only. Break-even occupancy stays at 53.2% in every row because the cost inputs did not change.</p>
+      <p>Two things to notice:</p>
+      <ul>
+        <li><strong>The break-even line does not move when occupancy changes.</strong> It is built from costs, ADR and available nights — not from your forecast. That is what makes it a useful yardstick.</li>
+        <li><strong>Cash flow moves much faster than NOI.</strong> From 68.5% down to 55%, NOI falls about 35% ($35,525 → $22,956) while annual cash flow drops from +$9,926 to −$2,642 because debt service is fixed.</li>
+      </ul>
+      <p><strong>How to handle seasonality.</strong> If your market has a short peak season, a single annual average can hide a long, negative off-season. Build a month-by-month calendar: peak months at your realistic peak rate and occupancy, shoulder months lower, and the slow months at whatever you can actually book. Compare each month's contribution with that month's fixed costs and loan payment. If the slow season runs below break-even for three months straight, you need a reserve that covers it — or a plan for it, such as longer stays, lower off-season rates that still cover variable costs, or a different use of the calendar.</p>
+
+      <h2 id="levers"><span class="hnum">6</span>What moves break-even occupancy</h2>
+      <p>Here is the same sample deal with one input changed at a time. The break-even occupancy is shown on the right.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Change (one at a time)</th><th class="num">Break-even occupancy</th><th class="num">Break-even nights</th><th class="num">Annual cash flow</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Base sample</td><td class="num" data-label="Break-even">53.2%</td><td class="num" data-label="Nights">194</td><td class="num" data-label="Cash flow">$9,926</td></tr>
+            <tr><td>ADR $250 instead of $285</td><td class="num" data-label="Break-even">60.4%</td><td class="num" data-label="Nights">220</td><td class="num" data-label="Cash flow">$2,051</td></tr>
+            <tr><td>ADR $325 instead of $285</td><td class="num" data-label="Break-even">46.8%</td><td class="num" data-label="Nights">171</td><td class="num" data-label="Cash flow">$18,926</td></tr>
+            <tr><td>Operating expenses $25,000</td><td class="num" data-label="Break-even">47.5%</td><td class="num" data-label="Nights">173</td><td class="num" data-label="Cash flow">$15,926</td></tr>
+            <tr><td>Operating expenses $40,000</td><td class="num" data-label="Break-even">61.6%</td><td class="num" data-label="Nights">225</td><td class="num" data-label="Cash flow">$926</td></tr>
+            <tr><td>No debt service (free and clear)</td><td class="num" data-label="Break-even">29.1%</td><td class="num" data-label="Nights">106</td><td class="num" data-label="Cash flow">$35,525</td></tr>
+            <tr><td>10% channel fees netted from ADR</td><td class="num" data-label="Break-even">57.9%</td><td class="num" data-label="Nights">211</td><td class="num" data-label="Cash flow">$9,926</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fictional, simplified scenarios for illustration only. The channel-fee row is an extra check, not a line reported by the free calculator.</p>
+      <ul>
+        <li><strong>Debt service is the biggest lever.</strong> Remove it and the sample's break-even falls from 53.2% to 29.1%. A larger down payment, a lower rate or a lower purchase price moves the line more than small operating savings.</li>
+        <li><strong>Rate matters more than it feels.</strong> A $35 ADR change moves break-even by about 6–7 percentage points either way. Discounting to fill the calendar can raise the occupancy you need, not lower it.</li>
+        <li><strong>Operating expenses are the steady lever.</strong> Every $1,000 of annual expense moves break-even by about 0.9 points in this sample.</li>
+      </ul>
+
+      <h2 id="mistakes"><span class="hnum">7</span>Common mistakes</h2>
+      <ul>
+        <li><strong>Leaving debt service out.</strong> If you only divide operating expenses by revenue, the sample looks like it breaks even at 29.1%. That covers the bills but not the loan. Break-even occupancy for cash flow includes debt service.</li>
+        <li><strong>Using gross revenue instead of EGI.</strong> Channel fees, refunds and vacancy come off the top. Start from effective gross income.</li>
+        <li><strong>Putting debt service inside operating expenses.</strong> Loan payments belong below NOI; they are counted once in the break-even formula, not twice.</li>
+        <li><strong>Using your best month as the annual forecast.</strong> Peak-season occupancy is rarely the yearly average. Test 45–55% before you commit.</li>
+        <li><strong>Forgetting costs that grow with each stay.</strong> Cleaning, supplies and laundry rise with occupancy; if your variable costs are high, each extra booking contributes less than ADR suggests.</li>
+        <li><strong>Ignoring available-night caps.</strong> If local rules limit a unit to 120 nights a year, available nights is 120, not 365, and break-even as a percentage of legal nights changes completely.</li>
+        <li><strong>Treating break-even occupancy as a result.</strong> It is a screen. Your actual occupancy will depend on the market, pricing, reviews and season.</li>
+      </ul>
+      <p>Want to see this with your own numbers? The <a href="https://sin20261225-sudo.github.io/stayledger-calculator/">free StayLedger calculator</a> updates break-even occupancy, NOI, DSCR, cap rate, cash-on-cash return and monthly cash flow as you type — no sign-up.</p>
+
+      <div class="callout teal">
+        <div>
+          <span class="label">Related StayLedger guides</span>
+          <p>Weighing two ways to rent the same unit? See <a href="short-term-rental-vs-long-term-rental-cash-flow.html">short-term rental vs. long-term rental cash flow</a>. Budgeting the setup before you open? Use the <a href="vacation-rental-startup-costs-checklist.html">vacation rental startup costs checklist</a>. For the three return metrics behind these numbers, read <a href="how-to-calculate-cap-rate-cash-on-cash-dscr.html">cap rate vs. cash-on-cash vs. DSCR</a>.</p>
+        </div>
+      </div>
+
+      <section class="faq-block" id="faq">
+        <h2><span class="hnum">?</span>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>What is a good break-even occupancy for a short-term rental?</summary>
+            <div class="faq-a">
+              <p>There is no single number that fits every market. A lower break-even occupancy gives you more cushion against a slow year, so compare the break-even line with the occupancy that comparable properties in your area actually achieve over all 12 months — not the best month. In the fictional sample here, break-even is 53.2% against a 68.5% forecast, leaving about 15 percentage points of cushion. A deal whose break-even sits at or above the market's realistic occupancy has very little room for a slow season.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I calculate break-even occupancy in nights?</summary>
+            <div class="faq-a">
+              <p>Multiply the break-even percentage by the number of available nights in the year. With 365 available nights, 53.2% × 365 = about 194 booked nights. In the sample deal that means about 194 booked nights cover operating expenses and annual debt service; the 250-night forecast sits about 56 nights above that floor. If local rules cap your nights, calculate the percentage against the legal maximum instead of 365.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Should break-even occupancy include debt service?</summary>
+            <div class="faq-a">
+              <p>There are two useful versions. Operating break-even occupancy covers operating expenses only — in the sample, ($31,000) ÷ ($285 × 365 + $2,400) = 29.1%. Cash-flow break-even occupancy adds annual debt service and comes to 53.2%. The second is the one to use when judging whether a leveraged deal is projected to produce positive cash flow before tax, and it is the formula the StayLedger calculator reports.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>Does the formula include channel fees and other income?</summary>
+            <div class="faq-a">
+              <p>The calculator's formula uses gross ADR in the denominator and adds annual other income to it. Channel fees are taken out of EGI when NOI is calculated, but the simplified break-even formula does not net them out of the nightly rate. If you pay channel fees on every booking, run the stricter check shown above: net the fee percentage out of ADR first. In the sample, that raises break-even from 53.2% to about 57.9%.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What if my rental is seasonal?</summary>
+            <div class="faq-a">
+              <p>Model the year month by month and compare each month's contribution with that month's fixed costs and debt service. A short peak season can hide a long off-season that runs below break-even. Then hold a reserve for the slow months: in the sample deal the monthly obligations are roughly $4,717 ($31,000 operating expenses + $25,599 debt service, divided by 12), so a three-month slow season is about $14,100 of cash that has to come from somewhere.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="article-disclaimer">
+        <p>Not tax, legal, financial, or investment advice. All sample numbers are fictional and simplified. Calculations depend solely on the inputs you enter; verify with a qualified professional before making decisions.</p>
+        <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any booking platform, software vendor, or government agency.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+  <section class="toolkit-section" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="cta-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit</p>
+        <h2 id="toolkit-title">Check your numbers before you file or make an offer.</h2>
+        <p>Start with the free calculator, then pick the download that matches where you are: a quick self-check, the complete bookkeeping workbook, or the free printable screening checklist.</p>
+      </div>
+      <div class="toolkit-grid">
+        <article class="tool-card">
+          <span class="tool-tag">Free tool</span>
+          <h3>Free Short-Term Rental Calculator</h3>
+          <p class="tool-desc">Enter your own numbers and see NOI, cap rate, cash-on-cash return, DSCR, break-even occupancy, operating expense ratio and monthly cash flow update as you type. No sign-up.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free · works in your browser</span></div>
+          <a class="btn-cta" href="https://sin20261225-sudo.github.io/stayledger-calculator/">Open the free calculator <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">No tracking scripts, no external dependencies.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Quick-Check Kit</span>
+          <h3>$5 Tax &amp; Deal Quick-Check Kit</h3>
+          <p class="tool-desc">A compact 7-page kit: a 15-point deal screening scorecard, a year-end rental expense checklist, a turnover mini checklist, a formula cheat sheet and a spreadsheet version of the calculator.</p>
+          <div class="tool-price"><span class="amount">$5</span><span class="price-note">One-time download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">Get the $5 kit <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+
+        <article class="tool-card featured">
+          <span class="tool-tag">Complete Bundle · $79</span>
+          <h3>$79 Complete Bundle — Short-Term Rental Investor Spreadsheet</h3>
+          <p class="tool-desc">An 8-tab workbook: 12-KPI investor dashboard, booking and income log, expense and tax log, monthly P&amp;L, deal analyzer, tax prep summary, settings and 3 auto-updating charts.</p>
+          <div class="tool-price"><span class="amount">$79</span><span class="price-note">$59.25 with code LAUNCH25</span></div>
+          <p class="promo-note">Use code <code>LAUNCH25</code> at checkout for 25% off — $59.25 instead of $79.</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">Get the Complete Bundle <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free checklist</span>
+          <h3>Free 56-Item Deal Screening Checklist</h3>
+          <p class="tool-desc">A printable screening checklist to work through before you make an offer: purchase and financing numbers, income assumptions, operating expenses, reserves and returns, local rules, a stress test and red flags.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Download the 56-item checklist <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e9c46a"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#0e2036" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#0e2036"></rect></svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../guides/">Guides</a>
+        <a href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Free screening checklist</a>
+        <a href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">$5 Quick-Check Kit</a>
+        <a href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">$79 Complete Bundle</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Not tax, legal, financial, or investment advice. All sample numbers are fictional and simplified. Calculations depend solely on the inputs you enter; verify with a qualified professional before making decisions.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any booking platform, software vendor, or government agency.</p>
+      <p>© 2026 StayLedger. Free screening calculator &amp; guides.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

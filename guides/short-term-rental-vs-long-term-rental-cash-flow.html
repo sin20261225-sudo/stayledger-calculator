@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Short-Term Rental vs. Long-Term Rental Cash Flow: A Side-by-Side Comparison | StayLedger</title>
+<meta name="description" content="Compare short-term and long-term rental cash flow on the same property: revenue, costs that differ, time and rule checkpoints, a fictional example and the crossover occupancy.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e2036">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/guides/short-term-rental-vs-long-term-rental-cash-flow.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StayLedger">
+<meta property="og:title" content="Short-Term Rental vs. Long-Term Rental Cash Flow: A Side-by-Side Comparison">
+<meta property="og:description" content="Compare short-term and long-term rental cash flow on the same property: revenue, costs that differ, time and rule checkpoints, a fictional example and the crossover occupancy.">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/guides/short-term-rental-vs-long-term-rental-cash-flow.html">
+<meta property="og:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:section" content="Strategy Comparison">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Short-Term Rental vs. Long-Term Rental Cash Flow: A Side-by-Side Comparison">
+<meta name="twitter:description" content="Compare short-term and long-term rental cash flow on the same property: revenue, costs that differ, time and rule checkpoints, a fictional example and the crossover occupancy.">
+<meta name="twitter:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23e9c46a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%232a9d8f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Short-Term Rental vs. Long-Term Rental Cash Flow: A Side-by-Side Comparison",
+  "description": "Compare short-term and long-term rental cash flow on the same property: revenue, costs that differ, time and rule checkpoints, a fictional example and the crossover occupancy.",
+  "datePublished": "2026-12-23",
+  "dateModified": "2026-12-23",
+  "inLanguage": "en",
+  "articleSection": "Strategy Comparison",
+  "author": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sin20261225-sudo.github.io/stayledger-calculator/assets/stayledger-logo.png"
+    }
+  },
+  "image": [
+    "https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/short-term-rental-vs-long-term-rental-cash-flow.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is a short-term rental more profitable than a long-term rental?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not automatically. In a strong short-term market with steady occupancy, a short-term rental can produce meaningfully more cash flow than a long-term rent on the same property — in the fictional illustration here, about $18,885 a year before tax. But that advantage shrinks with lower occupancy, a manager's fee, your own hours, higher turnover costs and local restrictions. Run the comparison on your own market's rent, rates, occupancy and expenses rather than assuming one strategy wins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I compare short-term and long-term rental cash flow fairly?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the same property, price, down payment, closing costs and loan in both columns. For the short-term column, start from room revenue minus channel fees plus other income at a realistic annual occupancy. For the long-term column, start from 12 months of rent minus a vacancy and credit-loss allowance. Subtract each strategy's own operating expenses, then the same annual debt service. Compare the annual cash flow, cash-on-cash return and DSCR, then note the time and rules each requires."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What costs do short-term rentals have that long-term rentals do not?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Channel fees on every booking, cleaning and laundry between stays, restocked supplies and toiletries, host-paid utilities, faster furniture and linen replacement, photography and listing updates, short-term rental insurance, and permit and lodging-tax compliance. A manager, where used, typically charges a higher percentage of revenue than a long-term property manager charges of rent. In exchange, a long-term rental usually carries vacancy between tenants and lease-turnover costs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "At what occupancy does a short-term rental beat a long-term rental?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on the property and the alternatives. In the fictional illustration in this guide, the two strategies produce the same annual cash flow at about 176 booked nights — 48% of 365 — with a $2,600 monthly long-term rent and no management fee. Above that occupancy the short-term scenario comes out ahead; below it, the long-term scenario does. Paying a manager 15% of room revenue raises the crossover, because the fee comes off the short-term side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What should I check before switching a rental from long-term to short-term?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check zoning and local short-term rental rules, any permit or registration requirement, night caps, building or HOA restrictions, and lodging-tax obligations. Confirm your insurance covers short-term rental use, and if there is a current tenant, follow the lease and local tenancy rules for ending or changing the tenancy. Then model the numbers for an average year rather than a peak month."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "StayLedger Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Short-Term vs. Long-Term Rental Cash Flow",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/short-term-rental-vs-long-term-rental-cash-flow.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #7fb9f0; outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header (same as calculator) ---------- */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; white-space: nowrap; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--teal-ink); }
+  .site-nav a.nav-cta {
+    background: var(--navy); color: #ffffff; padding: 8px 13px; border-radius: 10px;
+  }
+  .site-nav a.nav-cta:hover { background: var(--navy-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff; padding: 46px 24px 88px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; margin: 0 0 16px; max-width: 780px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: #b8c6d8; margin: 0 0 18px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 12px 15px;
+    color: #f6edd8; font-size: 13.5px; line-height: 1.55;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Article shell ---------- */
+  .article-wrap { max-width: 920px; margin: -44px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+  .toc {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 22px 14px; box-shadow: var(--shadow); margin: 0 0 16px;
+  }
+  .toc-title {
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal-ink);
+  }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; font-size: 14px; font-weight: 700; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .article-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 34px 40px 38px;
+  }
+  .article-card h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.22;
+    color: var(--navy); margin: 42px 0 12px; letter-spacing: -0.01em; scroll-margin-top: 78px;
+  }
+  .article-card h2:first-child { margin-top: 0; }
+  .hnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin-right: 10px; border-radius: 9px;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; vertical-align: 3px;
+  }
+  .article-card h3 { font-size: 19px; color: var(--navy); margin: 26px 0 8px; line-height: 1.3; }
+  .article-card h4 { font-size: 15.5px; color: var(--navy); margin: 18px 0 6px; }
+  .article-card p, .article-card li { font-size: 16px; line-height: 1.72; }
+  .article-card p { margin: 0 0 14px; }
+  .article-card ul, .article-card ol { margin: 0 0 16px; padding-left: 22px; }
+  .article-card li { margin: 6px 0; }
+  .article-card strong { color: var(--navy); }
+  .article-card a { color: var(--teal-ink); font-weight: 600; }
+  .article-card code { overflow-wrap: anywhere; }
+  .lede { font-size: 17.5px !important; color: var(--navy-muted); }
+
+  /* Callouts */
+  .callout {
+    margin: 18px 0 22px; padding: 13px 16px; border-radius: 14px;
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: #5a3b00;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout p { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p:last-child { margin: 0; }
+  .callout .label {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink);
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #0b4a44; }
+  .callout.teal .label { color: var(--teal-ink); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: #6e2116; }
+  .callout.red .label { color: var(--red-ink); }
+  .callout.red strong, .callout.teal strong { color: inherit; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line);
+    border-radius: 14px; background: #ffffff;
+  }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  table.data th {
+    background: #f3f6f9; color: var(--navy); font-size: 11.5px; letter-spacing: .05em;
+    text-transform: uppercase; text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 10px 12px; border-bottom: 1px solid #edf1f6; vertical-align: top; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th.num { text-align: right; }
+  table.data tr.total td { font-weight: 800; color: var(--navy); background: #f8fafc; }
+  table.data td.cat { font-weight: 800; color: var(--navy); }
+  table.data td.pos { color: var(--teal-ink); font-weight: 800; }
+  table.data td.neg { color: var(--red-ink); font-weight: 800; }
+  .table-note { margin: -12px 0 22px; font-size: 12.5px; color: var(--muted); }
+
+  /* Numbered category list */
+  ol.cats { list-style: none; margin: 8px 0 20px; padding: 0; counter-reset: cat; }
+  ol.cats li {
+    position: relative; padding: 10px 0 10px 46px; margin: 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+    counter-increment: cat;
+  }
+  ol.cats li:last-child { border-bottom: none; }
+  ol.cats li::before {
+    content: counter(cat); position: absolute; left: 0; top: 11px;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  ol.cats li.capital::before { background: var(--gold-soft); border-color: #ecd9a8; color: var(--gold-ink); }
+  ol.cats .cat-name { font-weight: 800; color: var(--navy); }
+  ol.cats .cat-doc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* Metric formula cards */
+  .formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+  .formula {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  }
+  .formula .f-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  .formula .f-eq { display: block; margin: 6px 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+  .formula .f-val { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .formula .f-note { font-size: 12px; color: var(--muted); }
+
+  /* Step / checklist list */
+  .check-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 9px 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px;
+    border: 2px solid var(--teal); background: var(--teal-soft); display: inline-block;
+  }
+  .check-list strong { color: var(--navy); }
+
+  /* Month close grid */
+  .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+  .month-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+    background: #f8fafc; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .month-chip::after {
+    content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+    border: 2px solid var(--teal); background: var(--teal-soft);
+  }
+
+  /* Folder tree */
+  .folder-tree {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 14px;
+    background: var(--navy); color: #dbe4ef; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .folder-tree .dir { color: var(--gold); font-weight: 700; }
+  .folder-tree .cmt { color: #9fb0c5; }
+
+  /* Two-up cards */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .mini-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini-card h4 { margin: 0 0 6px; }
+  .mini-card p, .mini-card li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .mini-card ul { padding-left: 18px; margin: 0; }
+
+  /* Guide cards on hub */
+  .guide-list { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 8px; }
+  .guide-card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .guide-card:hover { transform: translateY(-2px); border-color: #b9dcd6; box-shadow: 0 14px 30px rgba(14, 32, 54, .10); }
+  .guide-card .g-tag {
+    display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .guide-card h2 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.22;
+    color: var(--navy);
+  }
+  .guide-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .guide-card .g-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .guide-card .g-more { color: var(--teal-ink); font-weight: 800; font-size: 14px; }
+  .guide-card .g-more::after { content: " →"; }
+
+  /* FAQ */
+  .faq-block { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .faq-block h2 { margin-top: 0 !important; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .faq-item { background: #fbfcfe; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 17px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 17px 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; font-size: 14.5px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  .article-disclaimer {
+    margin-top: 34px; padding: 15px 17px; border-radius: 14px;
+    background: #f3f6f9; border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.65; color: var(--muted);
+  }
+  .article-disclaimer p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; }
+  .article-disclaimer p:last-child { margin: 0; }
+
+  /* ---------- CTA / toolkit ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 52px 24px; }
+  .cta-inner { max-width: 1040px; margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 760px; margin-bottom: 24px; }
+  .toolkit-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #0e2036 0%, #243b55 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 32, 54, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dbe4ef; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #b8c6d8; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(233, 196, 106, .16); border: 1px dashed rgba(233, 196, 106, .7);
+    color: #f6e3b4; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(233, 196, 106, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #b8c6d8; }
+
+  /* ---------- Footer (same as calculator) ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-card { padding: 24px 18px 26px; }
+    .article-card p, .article-card li { font-size: 15.5px; }
+    .article-wrap { padding: 0 14px; margin-top: -40px; }
+    .toc { padding: 14px 16px 12px; }
+    table.stack { display: block; }
+    table.stack thead { display: none; }
+    table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 12px 8px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: none; }
+    table.stack td {
+      border: none; padding: 3px 0; display: grid; grid-template-columns: 38% minmax(0, 1fr);
+      align-items: baseline; gap: 2px 12px; text-align: left; font-size: 13.5px; line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    table.stack td::before {
+      content: attr(data-label); text-align: left; font-weight: 800;
+      color: var(--navy); font-size: 12px; letter-spacing: .02em; overflow-wrap: normal;
+    }
+    table.stack td:first-child {
+      display: block; text-align: left; font-weight: 800; color: var(--navy);
+      font-size: 14.5px; padding-bottom: 5px;
+    }
+    table.stack td:first-child::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub { display: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .site-nav { gap: 13px; font-size: 13px; }
+    .site-nav a.nav-cta { padding: 7px 10px; }
+    .hero { padding: 34px 16px 78px; }
+    .hero-lead { font-size: 16px; margin-bottom: 14px; }
+    .sample-notice { padding: 10px 11px; font-size: 12.5px; gap: 8px; }
+    .sample-notice .pill { font-size: 9.5px; padding: 3px 6px; }
+    .article-card h2 { margin-top: 34px; }
+    .hnum { width: 26px; height: 26px; font-size: 12.5px; margin-right: 8px; vertical-align: 2px; }
+    .toolkit-section { padding: 40px 16px; margin-top: 34px; }
+    .tool-card { padding: 20px; }
+    .guide-card { padding: 18px 16px; }
+    .guide-card h2 { font-size: 20px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .folder-tree { font-size: 11.5px; padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .site-nav { gap: 10px; font-size: 12.5px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark"><rect width="40" height="40" rx="10" fill="#0e2036"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#2a9d8f"></rect></svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">STR Guides</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../">Calculator</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="../#toolkit">Toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">StayLedger Guides · Strategy Comparison</p>
+      <h1>Short-Term Rental vs. Long-Term Rental Cash Flow: A Side-by-Side Comparison</h1>
+      <p class="hero-lead">Gross income is the wrong place to start. Compare the two strategies on the same property, after every cost, vacancy, hour and rule — with a fictional example you can follow line by line.</p>
+      <div class="hero-meta"><span>Updated Dec 23, 2026 · 13 min read · StayLedger Guides</span></div>
+      <div class="sample-notice" role="note">
+        <span class="pill">Not advice</span>
+        <p><strong>General informational guide — not tax, legal, or financial advice; confirm rules with a qualified professional.</strong> All numbers shown are simplified fictional examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-wrap">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ol>
+      <li><a href="#same-property">Compare cash flow on the same property</a></li>
+      <li><a href="#revenue">How revenue works: nightly vs monthly</a></li>
+      <li><a href="#costs">The cost lines that differ</a></li>
+      <li><a href="#time-rules">Time, rules and risk checkpoints</a></li>
+      <li><a href="#example">A same-property example</a></li>
+      <li><a href="#crossover">Where the two cross over</a></li>
+      <li><a href="#framework">Which one fits your situation</a></li>
+      <li><a href="#mistakes">Common mistakes</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+    <article class="article-card">
+      <p class="lede">Short-term or long-term? The question usually starts with gross income: a nightly rate times 365 looks far larger than a monthly rent. But gross income is not what pays the mortgage. Compare the two on the same property, after every cost, vacancy and hour of work, and the answer often looks different from the first glance.</p>
+
+      <div class="callout">
+        <div>
+          <span class="label">Illustrative example only</span>
+          <p>This is a general informational guide, not tax, legal, or financial advice. Every number in the comparison below is a fictional, simplified example used to show the method. It is not a prediction or a forecast that either strategy will outperform the other. Actual outcomes depend on your property, market, costs, rules and occupancy.</p>
+        </div>
+      </div>
+
+      <h2 id="same-property"><span class="hnum">1</span>Compare cash flow on the same property</h2>
+      <p>To compare fairly, hold the property and the financing constant and change only how you rent it. That means using the same purchase price, the same down payment, the same closing costs, the same loan terms and the same tax and insurance assumptions. Then compare:</p>
+      <div class="formula-grid">
+        <div class="formula">
+          <span class="f-label">Short-term rental cash flow</span>
+          <span class="f-eq">(Room revenue − channel fees + other income) − operating expenses − debt service</span>
+          <span class="f-val">$9,926</span>
+          <span class="f-note">Annual, before tax — sample in this guide</span>
+        </div>
+        <div class="formula">
+          <span class="f-label">Long-term rental cash flow</span>
+          <span class="f-eq">(Rent − vacancy &amp; credit loss) − operating expenses − debt service</span>
+          <span class="f-val">−$8,959</span>
+          <span class="f-note">Annual, before tax — same property and loan</span>
+        </div>
+        <div class="formula">
+          <span class="f-label">Difference</span>
+          <span class="f-eq">Short-term cash flow − long-term cash flow</span>
+          <span class="f-val">$18,885</span>
+          <span class="f-note">Before your own time, management fees and the risk of a slower year</span>
+        </div>
+      </div>
+      <p>That difference is real money — and it is not free. The rest of this guide shows where each number comes from, which costs and rules to compare, and the point where the comparison flips.</p>
+
+      <h2 id="revenue"><span class="hnum">2</span>How revenue works: nightly vs monthly</h2>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Revenue line</th><th class="num">Short-term rental</th><th class="num">Long-term rental</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rate assumption</td><td class="num" data-label="STR">$285 per night</td><td class="num" data-label="LTR">$2,600 per month</td><td data-label="Notes">Both are fictional assumptions for the same property</td></tr>
+            <tr><td>Nights or months sold</td><td class="num" data-label="STR">250 nights</td><td class="num" data-label="LTR">12 months</td><td data-label="Notes">STR: 68.5% of 365 nights. LTR: one tenant for the year</td></tr>
+            <tr><td>Gross revenue</td><td class="num" data-label="STR">$71,250</td><td class="num" data-label="LTR">$31,200</td><td data-label="Notes">STR: $285 × 250 nights. LTR: $2,600 × 12</td></tr>
+            <tr><td>Vacancy &amp; credit loss</td><td class="num" data-label="STR">Built into occupancy</td><td class="num" data-label="LTR">−$1,560</td><td data-label="Notes">5% of gross rent for empty months and unpaid rent</td></tr>
+            <tr><td>Channel / platform fees</td><td class="num" data-label="STR">−$7,125</td><td class="num" data-label="LTR">$0</td><td data-label="Notes">10% of STR room revenue; tenant finder fees may apply for LTR</td></tr>
+            <tr><td>Other guest income</td><td class="num" data-label="STR">+$2,400</td><td class="num" data-label="LTR">$0</td><td data-label="Notes">Cleaning fees, pet fees, late checkout, parking</td></tr>
+            <tr class="total"><td>Effective gross income (EGI)</td><td class="num" data-label="STR">$66,525</td><td class="num" data-label="LTR">$29,640</td><td data-label="Notes">STR EGI is about 2.2× the long-term EGI in this sample</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fictional, simplified illustration only. Not a forecast.</p>
+      <p>Short-term revenue can be much higher on paper because you are selling the same night many times a year at a nightly rate. But it is also less predictable: weekday nights, shoulder seasons and local events move it up and down, and a change in local rules can remove nights from your calendar. Long-term rent is usually lower, but it is contracted for a year, and a tenant who renews cuts turnover to almost zero.</p>
+
+      <h2 id="costs"><span class="hnum">3</span>The cost lines that differ</h2>
+      <p>This is where most comparisons go wrong. A short-term rental carries operating costs a long-term rental does not — and a long-term rental has vacancy and turnover costs a short-term rental spreads over many stays.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Cost line</th><th>Short-term rental</th><th>Long-term rental</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Channel / platform fees</td><td data-label="STR">Percent of every booking (10% in the sample)</td><td data-label="LTR">Usually none on renewals; possible tenant placement fee</td></tr>
+            <tr><td>Cleaning &amp; laundry</td><td data-label="STR">Every turnover — roughly 60+ times a year in a busy unit</td><td data-label="LTR">Deep clean at move-out</td></tr>
+            <tr><td>Supplies &amp; consumables</td><td data-label="STR">Toiletries, paper goods, coffee, cleaning supplies restocked constantly</td><td data-label="LTR">Tenant supplies their own</td></tr>
+            <tr><td>Utilities &amp; internet</td><td data-label="STR">Usually host-paid</td><td data-label="LTR">Often tenant-paid (depends on the lease)</td></tr>
+            <tr><td>Furnishings &amp; refresh</td><td data-label="STR">Full furnishing, plus wear and replacement reserve</td><td data-label="LTR">Often unfurnished; lower wear</td></tr>
+            <tr><td>Property taxes &amp; insurance</td><td data-label="STR">Short-term rental insurance; some areas assess higher occupancy taxes</td><td data-label="LTR">Standard landlord policy</td></tr>
+            <tr><td>Maintenance &amp; repairs</td><td data-label="STR">Higher wear from many guests; faster response times</td><td data-label="LTR">Lower wear; tenant may handle minor items by lease</td></tr>
+            <tr><td>Management</td><td data-label="STR">Often 15–20% of revenue if you hire a co-host or manager</td><td data-label="LTR">Often 8–10% of rent if you hire a manager</td></tr>
+            <tr><td>Marketing &amp; listing</td><td data-label="STR">Photography, listing copy, repeat listing updates</td><td data-label="LTR">Listing and screening at tenant change</td></tr>
+            <tr><td>Licenses &amp; permits</td><td data-label="STR">Permit, registration and lodging tax filings</td><td data-label="LTR">Business license in some areas</td></tr>
+            <tr><td>Lodging taxes</td><td data-label="STR">Usually collected from the guest and remitted — not your revenue, but you must track it</td><td data-label="LTR">Not applicable</td></tr>
+            <tr><td>Vacancy &amp; credit loss</td><td data-label="STR">Shown as occupancy in the revenue line</td><td data-label="LTR">Shown as a percent of rent above (5% in the sample)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="time-rules"><span class="hnum">4</span>Time, rules and risk checkpoints</h2>
+      <p>Cash flow is only half the comparison. The other half is what the cash flow costs you in time and what could interrupt it.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Checkpoint</th><th>Short-term rental</th><th>Long-term rental</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Guest turnover</td><td data-label="STR">About 62 turnovers a year at 250 nights ÷ a 4-night average stay</td><td data-label="LTR">About 1 lease turnover a year</td></tr>
+            <tr><td>Pricing &amp; calendar</td><td data-label="STR">Ongoing: adjust rates for weekends, seasons and local events</td><td data-label="LTR">Reviewed at lease renewal</td></tr>
+            <tr><td>Guest communication</td><td data-label="STR">Before, during and after every stay; reviews</td><td data-label="LTR">Occasional tenant contact</td></tr>
+            <tr><td>Local rules</td><td data-label="STR">Zoning, permits, night caps, occupancy limits, registration, lodging tax</td><td data-label="LTR">Tenancy laws, lease rules, rent regulation where applicable</td></tr>
+            <tr><td>Building or HOA rules</td><td data-label="STR">Many associations limit or ban short stays — check the documents first</td><td data-label="LTR">Usually allowed as a standard rental</td></tr>
+            <tr><td>Insurance</td><td data-label="STR">A policy that explicitly covers short-term rental use</td><td data-label="LTR">A landlord policy</td></tr>
+            <tr><td>Income consistency</td><td data-label="STR">Seasonal; an empty month is possible</td><td data-label="LTR">Monthly, contracted; vacancy happens between tenants</td></tr>
+            <tr><td>Wear and tear</td><td data-label="STR">Higher: many guests, faster furniture and linen replacement</td><td data-label="LTR">Lower: one household, longer cycles</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Before choosing either, confirm the local rules for the specific address. Short-term rental rules are usually set by city, county or the building itself and change often; tenancy rules for long-term rentals vary too. Check with the local authority and, where needed, a qualified professional.</p>
+
+      <h2 id="example"><span class="hnum">5</span>A same-property example (illustrative only)</h2>
+      <p>Here is the same fictional $450,000 property rented both ways. The short-term column is the <a href="https://sin20261225-sudo.github.io/stayledger-calculator/">StayLedger sample deal</a>; the long-term column uses the same price, loan and cash invested, with a $2,600 monthly rent and a smaller operating expense total because the tenant pays utilities and turnover cleaning is replaced by one lease.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Line</th><th class="num">Short-term rental</th><th class="num">Long-term rental</th><th>How the long-term figure is calculated</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gross revenue</td><td class="num" data-label="STR">$71,250</td><td class="num" data-label="LTR">$31,200</td><td data-label="How">$2,600 × 12 months</td></tr>
+            <tr><td>Less: vacancy &amp; credit loss</td><td class="num" data-label="STR">in occupancy</td><td class="num" data-label="LTR">−$1,560</td><td data-label="How">5% of gross rent</td></tr>
+            <tr><td>Less: channel fees</td><td class="num" data-label="STR">−$7,125</td><td class="num" data-label="LTR">$0</td><td data-label="How">None in this illustration</td></tr>
+            <tr><td>Plus: other income</td><td class="num" data-label="STR">+$2,400</td><td class="num" data-label="LTR">$0</td><td data-label="How">None in this illustration</td></tr>
+            <tr class="total"><td>Effective gross income (EGI)</td><td class="num" data-label="STR">$66,525</td><td class="num" data-label="LTR">$29,640</td><td data-label="How">$31,200 − $1,560</td></tr>
+            <tr><td>Less: operating expenses</td><td class="num" data-label="STR">−$31,000</td><td class="num" data-label="LTR">−$13,000</td><td data-label="How">Taxes, insurance, maintenance, management reserve, software</td></tr>
+            <tr class="total"><td>Net operating income (NOI)</td><td class="num" data-label="STR">$35,525</td><td class="num" data-label="LTR">$16,640</td><td data-label="How">$29,640 − $13,000</td></tr>
+            <tr><td>Cap rate</td><td class="num" data-label="STR">7.9%</td><td class="num" data-label="LTR">3.7%</td><td data-label="How">NOI ÷ $450,000 purchase price</td></tr>
+            <tr><td>Less: annual debt service</td><td class="num" data-label="STR">−$25,599</td><td class="num" data-label="LTR">−$25,599</td><td data-label="How">$2,133 monthly P&amp;I × 12 (6.5%, 30 years, $337,500 loan)</td></tr>
+            <tr class="total"><td>Annual cash flow before tax</td><td class="num" data-label="STR">$9,926</td><td class="num neg" data-label="LTR">−$8,959</td><td data-label="How">$16,640 − $25,599</td></tr>
+            <tr><td>Monthly cash flow</td><td class="num" data-label="STR">$827</td><td class="num neg" data-label="LTR">−$747</td><td data-label="How">−$8,959 ÷ 12</td></tr>
+            <tr><td>Cash-on-cash return</td><td class="num" data-label="STR">7.4%</td><td class="num neg" data-label="LTR">−6.6%</td><td data-label="How">Cash flow ÷ $135,000 total cash invested</td></tr>
+            <tr><td>DSCR</td><td class="num" data-label="STR">1.39x</td><td class="num neg" data-label="LTR">0.65x</td><td data-label="How">NOI ÷ annual debt service</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Illustrative example only. Both columns are fictional, simplified numbers for the same property — not a forecast or a valuation. Long-term rent, expenses and vacancy will differ greatly by market.</p>
+      <p>On these assumptions, the short-term rental produces about $18,885 more cash flow before tax each year, a positive cash-on-cash return instead of a negative one, and coverage of the loan (1.39x) instead of a shortfall (0.65x). But hold on — that is before your time, management fees and a slower year.</p>
+
+      <h2 id="crossover"><span class="hnum">6</span>Where the two cross over</h2>
+      <p>Change one assumption at a time and the advantage can shrink or disappear.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Scenario</th><th class="num">Annual cash flow</th><th class="num">DSCR</th><th class="num">Cash-on-cash</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Short-term, base sample (68.5% occupancy, self-managed)</td><td class="num" data-label="Cash flow">$9,926</td><td class="num" data-label="DSCR">1.39x</td><td class="num" data-label="Cash-on-cash">7.4%</td></tr>
+            <tr><td>Short-term at 55% occupancy</td><td class="num neg" data-label="Cash flow">−$2,642</td><td class="num neg" data-label="DSCR">0.90x</td><td class="num neg" data-label="Cash-on-cash">−2.0%</td></tr>
+            <tr><td>Short-term with a manager paid 15% of room revenue</td><td class="num neg" data-label="Cash flow">−$761</td><td class="num neg" data-label="DSCR">0.97x</td><td class="num neg" data-label="Cash-on-cash">−0.6%</td></tr>
+            <tr><td>Long-term, illustration</td><td class="num neg" data-label="Cash flow">−$8,959</td><td class="num neg" data-label="DSCR">0.65x</td><td class="num neg" data-label="Cash-on-cash">−6.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Fictional, simplified scenarios for illustration only.</p>
+      <ul>
+        <li><strong>The occupancy crossover is about 48%.</strong> Solving the sample for the occupancy where short-term cash flow equals the long-term illustration (−$8,959) gives about 176 booked nights, or 48% of 365. Above roughly 48% occupancy the short-term scenario produces more cash flow; below it, the long-term scenario is the better of the two.</li>
+        <li><strong>A manager can erase the gap.</strong> A manager paid 15% of room revenue takes $10,688 a year out of the sample, pushing short-term cash flow to about −$761 — nearly the same as the long-term illustration. (Fees vary widely, so model the actual quote.)</li>
+        <li><strong>Your own time is a real cost.</strong> The base sample's extra $18,885 a year over the long-term illustration assumes you self-manage about 62 turnovers and the calendar. If that work takes about 150 hours a year, the extra cash flow works out to roughly $125 per hour of your time before tax — and only if occupancy holds.</li>
+      </ul>
+      <p>To see the break-even occupancy line for your own assumptions, read the <a href="break-even-occupancy-short-term-rental.html">short-term rental break-even occupancy guide</a>.</p>
+
+      <h2 id="framework"><span class="hnum">7</span>Which one fits your situation</h2>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>Short-term rental may fit when…</h4>
+          <ul>
+            <li>Local rules and the building allow short stays and you can obtain any required permit or registration.</li>
+            <li>Your realistic 12-month occupancy sits comfortably above the break-even line (here, 53.2% — or about 57.9% after channel fees).</li>
+            <li>You or a reliable team can handle turnovers, pricing and guest messages.</li>
+            <li>You have a reserve for the slow season and for furnishing and replacement.</li>
+            <li>You want to run it actively and are comfortable with regulation and seasonality risk.</li>
+          </ul>
+        </div>
+        <div class="mini-card">
+          <h4>Long-term rental may fit when…</h4>
+          <ul>
+            <li>Short-term rents are restricted or the building does not allow them.</li>
+            <li>You want one contract, predictable monthly income and far fewer turnovers.</li>
+            <li>Market rent is strong enough to cover operating expenses and debt service with a margin.</li>
+            <li>You do not want to furnish the unit or manage a guest calendar.</li>
+            <li>You are comparing this property with other places to put your investing time and attention.</li>
+          </ul>
+        </div>
+      </div>
+      <p>A useful way to decide: compare the short-term break-even occupancy with the occupancy that nearby properties actually achieve over all 12 months, then subtract time and management costs from the short-term side. Whichever column still fits your constraints and your reserve is the one to pursue.</p>
+
+      <h2 id="mistakes"><span class="hnum">8</span>Common mistakes</h2>
+      <ul>
+        <li><strong>Comparing gross income.</strong> Nightly rate × 365 is not revenue; it ignores occupancy, fees and vacancy.</li>
+        <li><strong>Leaving out the short-term-only costs.</strong> Cleaning, supplies, platform fees, utilities, furnishings and replacement reserves all come off the top.</li>
+        <li><strong>Leaving out the long-term-only costs.</strong> Vacancy, unpaid rent, tenant placement and management are real parts of the long-term picture too.</li>
+        <li><strong>Ignoring the manager's fee.</strong> Hiring out the role removes the time burden and a large part of the cash advantage.</li>
+        <li><strong>Assuming the best month all year.</strong> Use an annual number, not peak season.</li>
+        <li><strong>Forgetting what the extra cash flow costs in hours.</strong> Turnovers and guest messages happen on nights and weekends.</li>
+        <li><strong>Overlooking rules and insurance.</strong> A permit, a night cap or a building rule can change the answer overnight.</li>
+        <li><strong>Treating the illustration as your own result.</strong> These are simplified, fictional numbers. Run your own market's rent, rates, occupancy and expenses.</li>
+      </ul>
+
+      <div class="callout teal">
+        <div>
+          <span class="label">Related StayLedger guides</span>
+          <p>See your break-even line with the <a href="break-even-occupancy-short-term-rental.html">break-even occupancy guide</a>, budget the setup with the <a href="vacation-rental-startup-costs-checklist.html">vacation rental startup costs checklist</a>, and learn the three return metrics in <a href="how-to-calculate-cap-rate-cash-on-cash-dscr.html">cap rate vs. cash-on-cash vs. DSCR</a>.</p>
+        </div>
+      </div>
+
+      <section class="faq-block" id="faq">
+        <h2><span class="hnum">?</span>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is a short-term rental more profitable than a long-term rental?</summary>
+            <div class="faq-a">
+              <p>Not automatically. In a strong short-term market with steady occupancy, a short-term rental can produce meaningfully more cash flow than a long-term rent on the same property — in the fictional illustration here, about $18,885 a year before tax. But that advantage shrinks with lower occupancy, a manager's fee, your own hours, higher turnover costs and local restrictions. Run the comparison on your own market's rent, rates, occupancy and expenses rather than assuming one strategy wins.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>How do I compare short-term and long-term rental cash flow fairly?</summary>
+            <div class="faq-a">
+              <p>Use the same property, price, down payment, closing costs and loan in both columns. For the short-term column, start from room revenue minus channel fees plus other income at a realistic annual occupancy. For the long-term column, start from 12 months of rent minus a vacancy and credit-loss allowance. Subtract each strategy's own operating expenses, then the same annual debt service. Compare the annual cash flow, cash-on-cash return and DSCR, then note the time and rules each requires.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What costs do short-term rentals have that long-term rentals do not?</summary>
+            <div class="faq-a">
+              <p>Channel fees on every booking, cleaning and laundry between stays, restocked supplies and toiletries, host-paid utilities, faster furniture and linen replacement, photography and listing updates, short-term rental insurance, and permit and lodging-tax compliance. A manager, where used, typically charges a higher percentage of revenue than a long-term property manager charges of rent. In exchange, a long-term rental usually carries vacancy between tenants and lease-turnover costs.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>At what occupancy does a short-term rental beat a long-term rental?</summary>
+            <div class="faq-a">
+              <p>It depends on the property and the alternatives. In the fictional illustration in this guide, the two strategies produce the same annual cash flow at about 176 booked nights — 48% of 365 — with a $2,600 monthly long-term rent and no management fee. Above that occupancy the short-term scenario comes out ahead; below it, the long-term scenario does. Paying a manager 15% of room revenue raises the crossover, because the fee comes off the short-term side.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>What should I check before switching a rental from long-term to short-term?</summary>
+            <div class="faq-a">
+              <p>Check zoning and local short-term rental rules, any permit or registration requirement, night caps, building or HOA restrictions, and lodging-tax obligations. Confirm your insurance covers short-term rental use, and if there is a current tenant, follow the lease and local tenancy rules for ending or changing the tenancy. Then model the numbers for an average year rather than a peak month.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <div class="article-disclaimer">
+        <p>Not tax, legal, financial, or investment advice. All sample numbers are fictional and simplified. Calculations depend solely on the inputs you enter; verify with a qualified professional before making decisions.</p>
+        <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any booking platform, software vendor, or government agency.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+  <section class="toolkit-section" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="cta-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit</p>
+        <h2 id="toolkit-title">Check your numbers before you file or make an offer.</h2>
+        <p>Start with the free calculator, then pick the download that matches where you are: a quick self-check, the complete bookkeeping workbook, or the free printable screening checklist.</p>
+      </div>
+      <div class="toolkit-grid">
+        <article class="tool-card">
+          <span class="tool-tag">Free tool</span>
+          <h3>Free Short-Term Rental Calculator</h3>
+          <p class="tool-desc">Enter your own numbers and see NOI, cap rate, cash-on-cash return, DSCR, break-even occupancy, operating expense ratio and monthly cash flow update as you type. No sign-up.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free · works in your browser</span></div>
+          <a class="btn-cta" href="https://sin20261225-sudo.github.io/stayledger-calculator/">Open the free calculator <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">No tracking scripts, no external dependencies.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Quick-Check Kit</span>
+          <h3>$5 Tax &amp; Deal Quick-Check Kit</h3>
+          <p class="tool-desc">A compact 7-page kit: a 15-point deal screening scorecard, a year-end rental expense checklist, a turnover mini checklist, a formula cheat sheet and a spreadsheet version of the calculator.</p>
+          <div class="tool-price"><span class="amount">$5</span><span class="price-note">One-time download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">Get the $5 kit <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+
+        <article class="tool-card featured">
+          <span class="tool-tag">Complete Bundle · $79</span>
+          <h3>$79 Complete Bundle — Short-Term Rental Investor Spreadsheet</h3>
+          <p class="tool-desc">An 8-tab workbook: 12-KPI investor dashboard, booking and income log, expense and tax log, monthly P&amp;L, deal analyzer, tax prep summary, settings and 3 auto-updating charts.</p>
+          <div class="tool-price"><span class="amount">$79</span><span class="price-note">$59.25 with code LAUNCH25</span></div>
+          <p class="promo-note">Use code <code>LAUNCH25</code> at checkout for 25% off — $59.25 instead of $79.</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">Get the Complete Bundle <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free checklist</span>
+          <h3>Free 56-Item Deal Screening Checklist</h3>
+          <p class="tool-desc">A printable screening checklist to work through before you make an offer: purchase and financing numbers, income assumptions, operating expenses, reserves and returns, local rules, a stress test and red flags.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Download the 56-item checklist <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e9c46a"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#0e2036" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#0e2036"></rect></svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../guides/">Guides</a>
+        <a href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Free screening checklist</a>
+        <a href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">$5 Quick-Check Kit</a>
+        <a href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">$79 Complete Bundle</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Not tax, legal, financial, or investment advice. All sample numbers are fictional and simplified. Calculations depend solely on the inputs you enter; verify with a qualified professional before making decisions.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any booking platform, software vendor, or government agency.</p>
+      <p>© 2026 StayLedger. Free screening calculator &amp; guides.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
