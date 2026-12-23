@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Short-Term Rental Calculator — NOI, Cap Rate, Cash-on-Cash &amp; DSCR | StayLedger</title>
+<meta name="description" content="Free short-term rental calculator: estimate NOI, cap rate, cash-on-cash return, DSCR, break-even occupancy and cash flow as you type. No sign-up.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e2036">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Short-Term Rental Calculator | StayLedger">
+<meta property="og:description" content="Estimate NOI, cap rate, cash-on-cash return, DSCR, break-even occupancy and monthly cash flow in seconds. Free, no sign-up, mobile-friendly.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23e9c46a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%232a9d8f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "StayLedger Free Short-Term Rental Calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript for live calculation",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "name": "StayLedger" },
+  "description": "A free screening calculator for short-term rental deals. Estimate NOI, cap rate, cash-on-cash return, DSCR, break-even occupancy, operating expense ratio and cash flow from the inputs you enter. Sample numbers are fictional.",
+  "featureList": [
+    "Net operating income (NOI)",
+    "Cap rate",
+    "Cash-on-cash return",
+    "DSCR",
+    "Break-even occupancy",
+    "Operating expense ratio",
+    "Monthly and annual cash flow",
+    "Cash flow waterfall chart"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is cap rate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cap rate (capitalization rate) is net operating income (NOI) divided by the purchase price. It expresses the property's annual operating yield before financing and before income tax. In the fictional sample, $35,525 of NOI on a $450,000 purchase price gives a cap rate of 7.9%. Because every expense estimate can change NOI, compare deals using the same assumptions for reserves, management and maintenance."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good DSCR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DSCR (debt service coverage ratio) is NOI divided by annual debt service. A DSCR of 1.00 means NOI exactly covers principal and interest for the year; 1.25 means NOI is 25% higher than debt service. Many lenders look for 1.25 or more, but every lender sets its own minimum — check the lender's own underwriting guidelines before you make an offer. In the fictional sample, $35,525 of NOI against $25,599 of annual debt service gives a DSCR of 1.39."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is break-even occupancy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Break-even occupancy is the share of available nights needed to cover operating expenses and annual debt service: (operating expenses + annual debt service) divided by (ADR × available nights + other income). If your occupancy forecast is above this level, the property is projected to produce positive cash flow before tax. In the fictional sample, the break-even point is 53.2% against a projected occupancy of 68.5%."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Spreadsheet vs calculator: which should I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use this free calculator for a fast first look at one deal: change purchase price, rate, ADR, occupancy or expenses and the key metrics update instantly. A spreadsheet is more useful once you are tracking actual bookings, categorizing expenses, reconciling a monthly P&L, preparing year-end summaries or comparing several properties side by side. The StayLedger Complete Bundle collects those workbook tabs — a 12-KPI investor dashboard, booking and expense logs, monthly P&L, deal analyzer and tax prep summary — in one place."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  button, input { font: inherit; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #b7791f; outline-offset: 2px; border-radius: 4px; }
+  .visually-hidden {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header ---------- */
+  .site-header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; z-index: 50;
+  }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff;
+    padding: 54px 24px 94px;
+  }
+  .hero-inner { max-width: var(--max); margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(34px, 5vw, 58px); line-height: 1.08; letter-spacing: -0.015em;
+    margin: 0 0 16px; max-width: 920px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; max-width: 740px; margin: 0 0 22px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 13px 16px; max-width: 880px;
+    color: #f6edd8; font-size: 14px; line-height: 1.5;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Calculator layout ---------- */
+  .calculator-wrap {
+    max-width: var(--max); margin: -46px auto 0; padding: 0 24px;
+    position: relative; z-index: 2;
+  }
+  .app-grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 24px; align-items: start;
+  }
+  .results-column { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  #calculator, #toolkit, #faq { scroll-margin-top: 78px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 24px;
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .panel-title {
+    display: flex; align-items: center; gap: 10px; margin: 0;
+    font-family: var(--font-display); font-size: 24px; line-height: 1.15;
+    color: var(--navy); letter-spacing: -0.01em;
+  }
+  .step-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; border-radius: 999px; flex: none;
+    background: var(--navy); color: var(--gold);
+    font-family: var(--font-sans); font-size: 13px; font-weight: 800;
+  }
+  .actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    min-height: 36px; padding: 7px 12px; border-radius: 10px; cursor: pointer;
+    font-size: 13px; font-weight: 800; line-height: 1.2; text-decoration: none;
+    border: 1px solid var(--line); background: #ffffff; color: var(--navy);
+    transition: background .15s ease, border-color .15s ease, transform .1s ease, box-shadow .15s ease;
+  }
+  .btn:hover { background: #f3f6f9; border-color: #b9c6d6; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+  .btn-primary:hover { background: var(--navy-soft); border-color: var(--navy-soft); }
+  .btn svg { flex: none; display: block; }
+  .panel-sub { margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
+
+  /* ---------- Inputs ---------- */
+  .group-title {
+    display: flex; align-items: center; gap: 10px; margin: 18px 0 6px;
+    font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal-ink);
+  }
+  .group-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .field { padding: 10px 0 9px; border-bottom: 1px dashed #e6ecf3; }
+  .field:last-child { border-bottom: 0; padding-bottom: 2px; }
+  .field-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 7px; }
+  .field label { font-size: 14px; font-weight: 700; color: var(--navy); line-height: 1.25; }
+  .num-field {
+    display: inline-flex; align-items: center; flex: 0 0 auto; height: 40px;
+    background: #f5f8fb; border: 1px solid #cfdae7; border-radius: 10px; padding: 0 9px;
+    transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .num-field:focus-within { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); background: #ffffff; }
+  .num-field .affix { color: var(--muted); font-size: 13px; font-weight: 700; user-select: none; }
+  .num-field .affix.suffix { margin-left: 3px; }
+  .num-field input {
+    width: 94px; border: 0; background: transparent; text-align: right;
+    font-size: 15px; font-weight: 800; color: var(--navy);
+    padding: 4px 2px; font-variant-numeric: tabular-nums; min-width: 0;
+  }
+  .num-field input:focus { outline: none; }
+  .num-field.kind-percent input { width: 68px; }
+  .num-field.kind-years input { width: 58px; }
+  .num-field.kind-nights input { width: 56px; }
+  .slider {
+    -webkit-appearance: none; appearance: none; display: block;
+    width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer;
+    --pct: 0%;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 6px; border-radius: 999px;
+    background: linear-gradient(to right, var(--teal) 0%, var(--teal) var(--pct), #dbe3ed var(--pct), #dbe3ed 100%);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none; appearance: none;
+    width: 18px; height: 18px; margin-top: -6px; border-radius: 50%;
+    background: #ffffff; border: 3px solid var(--teal);
+    box-shadow: 0 2px 5px rgba(14, 32, 54, .18);
+  }
+  .slider::-moz-range-track { height: 6px; border-radius: 999px; background: #dbe3ed; }
+  .slider::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--teal); }
+  .slider::-moz-range-thumb {
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #ffffff; border: 3px solid var(--teal);
+    box-shadow: 0 2px 5px rgba(14, 32, 54, .18);
+  }
+  .slider:focus-visible { outline: 3px solid #b7791f; outline-offset: 4px; border-radius: 999px; }
+  .hint { margin: 5px 0 0; font-size: 12px; line-height: 1.35; color: var(--muted); }
+
+  /* ---------- Results ---------- */
+  .results-panel .panel-head { align-items: flex-start; }
+  .status {
+    display: flex; align-items: flex-start; gap: 8px; margin: 8px 0 14px;
+    font-size: 13px; line-height: 1.4; color: var(--muted);
+  }
+  .status.complete { color: var(--teal-ink); font-weight: 700; }
+  .live-dot {
+    flex: none; width: 8px; height: 8px; margin-top: 4px; border-radius: 50%;
+    background: var(--teal); box-shadow: 0 0 0 3px rgba(42, 157, 143, .18);
+    animation: live-pulse 2.2s ease-in-out infinite;
+  }
+  .status.complete .live-dot { background: var(--teal); }
+  @keyframes live-pulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(42, 157, 143, .18); }
+    50% { box-shadow: 0 0 0 6px rgba(42, 157, 143, .05); }
+  }
+  .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .kpi {
+    --tone: var(--navy);
+    position: relative; overflow: hidden;
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px;
+    padding: 15px 14px 12px;
+  }
+  .kpi::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--tone); }
+  .kpi[data-tone="neutral"] { --tone: var(--navy); background: #f8fafc; border-color: var(--line); }
+  .kpi[data-tone="good"] { --tone: var(--teal); background: #f3faf8; border-color: #bfe0da; }
+  .kpi[data-tone="watch"] { --tone: var(--gold); background: #fdf8ec; border-color: #ecdcb2; }
+  .kpi[data-tone="bad"] { --tone: var(--red); background: #fdf5f3; border-color: #ecc4bd; }
+  .kpi-label {
+    margin: 3px 0 4px; font-size: 11px; font-weight: 800; line-height: 1.3;
+    letter-spacing: .07em; text-transform: uppercase; color: var(--muted);
+  }
+  .kpi-value {
+    margin: 0 0 6px; font-size: clamp(20px, 2.05vw, 30px); font-weight: 800;
+    line-height: 1.1; letter-spacing: -0.02em; color: var(--navy);
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
+  .kpi-value.negative { color: var(--red-ink); }
+  .kpi-value .unit { font-size: .5em; font-weight: 700; margin-left: 2px; color: var(--muted); }
+  .badge {
+    display: inline-block; max-width: 100%; margin: 0 0 6px;
+    padding: 3px 8px; border-radius: 999px; border: 1px solid transparent;
+    font-size: 11px; font-weight: 800; line-height: 1.35; white-space: normal;
+  }
+  .kpi[data-tone="neutral"] .badge { background: #eef2f7; color: var(--muted); border-color: var(--line); }
+  .kpi[data-tone="good"] .badge { background: var(--teal-soft); color: var(--teal-ink); border-color: #a9d6cf; }
+  .kpi[data-tone="watch"] .badge { background: var(--gold-soft); color: var(--gold-ink); border-color: #e3cd98; }
+  .kpi[data-tone="bad"] .badge { background: var(--red-soft); color: var(--red-ink); border-color: #e3b3aa; }
+  .kpi-note { margin: 0; font-size: 11px; line-height: 1.35; color: var(--muted); }
+  .kpi-footnote { margin: 10px 0 0; font-size: 11.5px; line-height: 1.4; color: var(--muted); }
+
+  .stats-heading {
+    margin: 20px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .11em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .stat { background: #ffffff; border: 1px solid #e3e9f1; border-radius: 11px; padding: 10px 11px; min-width: 0; }
+  .stat-label { margin: 0 0 2px; font-size: 11px; font-weight: 600; line-height: 1.3; color: var(--muted); }
+  .stat-value {
+    margin: 0; font-size: 17px; font-weight: 800; line-height: 1.25;
+    color: var(--navy); font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
+  .stat-value.negative { color: var(--red-ink); }
+  .stat-value.tone-good { color: var(--teal-ink); }
+  .stat-value.tone-watch { color: var(--gold-ink); }
+  .stat-value.tone-bad { color: var(--red-ink); }
+
+  .breakdown {
+    margin-top: 16px; border: 1px solid var(--line); border-radius: 12px;
+    background: #fbfcfe; overflow: hidden;
+  }
+  .breakdown summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 14px; cursor: pointer; list-style: none;
+    font-size: 13px; font-weight: 800; color: var(--navy);
+  }
+  .breakdown summary::-webkit-details-marker { display: none; }
+  .breakdown summary::after { content: "+"; font-size: 18px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .breakdown[open] summary::after { content: "–"; }
+  .table-wrap { overflow-x: auto; border-top: 1px solid var(--line); }
+  .breakdown-table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+  .breakdown-table th, .breakdown-table td {
+    padding: 7px 10px; text-align: left; vertical-align: top;
+    border-bottom: 1px solid #e9eef4; overflow-wrap: break-word;
+  }
+  .breakdown-table th { font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #f5f8fb; }
+  .breakdown-table th:nth-child(1), .breakdown-table td:nth-child(1) { width: 32%; }
+  .breakdown-table th:nth-child(2), .breakdown-table td:nth-child(2) { width: 44%; }
+  .breakdown-table th:nth-child(3), .breakdown-table td:nth-child(3) { width: 24%; }
+  .breakdown-table td:nth-child(3), .breakdown-table th:nth-child(3) { text-align: right; white-space: nowrap; font-weight: 800; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .breakdown-table td:nth-child(3).negative { color: var(--red-ink); }
+  .breakdown-table tr:last-child td { border-bottom: 0; }
+  .breakdown-table td:nth-child(1) { font-weight: 700; color: var(--navy-muted); }
+
+  /* ---------- Waterfall card ---------- */
+  .waterfall-card { margin-top: 0; }
+  .waterfall-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .waterfall-head h2 {
+    margin: 0; font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 28px);
+    letter-spacing: -0.01em; color: var(--navy); line-height: 1.15;
+  }
+  .waterfall-sub { margin: 5px 0 0; font-size: 13px; color: var(--muted); }
+  .waterfall-wrap { width: 100%; margin-top: 10px; min-height: 236px; }
+  .waterfall-wrap svg { display: block; width: 100%; height: auto; }
+  .waterfall-wrap text { font-family: var(--font-sans); }
+  .chart-empty {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 220px; padding: 20px; border: 1px dashed #c9d5e3; border-radius: 12px;
+    color: var(--muted); font-size: 14px;
+  }
+  .chart-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .legend-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
+  .chart-caption { margin: 9px 0 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+  /* ---------- Toolkit CTA ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 44px; padding: 56px 24px; }
+  .section-inner { max-width: var(--max); margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 780px; margin-bottom: 26px; }
+  .toolkit-head h2, .faq-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 40px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #0e2036 0%, #243b55 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 32, 54, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dbe4ef; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #b8c6d8; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(233, 196, 106, .16); border: 1px dashed rgba(233, 196, 106, .7);
+    color: #f6e3b4; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(233, 196, 106, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #b8c6d8; }
+
+  /* ---------- FAQ ---------- */
+  .faq-section { padding: 52px 24px 64px; }
+  .faq-head { max-width: 760px; margin-bottom: 6px; }
+  .faq-head p { margin: 0; font-size: 15px; color: var(--muted); }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; max-width: 940px; }
+  .faq-item { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 16px 18px; cursor: pointer; list-style: none;
+    font-size: 16px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 18px 16px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  /* ---------- Mobile summary bar ---------- */
+  .mobile-summary { display: none; }
+
+  /* ---------- Footer ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1020px) {
+    .app-grid { grid-template-columns: 1fr; }
+    .mobile-summary {
+      display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      background: rgba(14, 32, 54, .97); color: #ffffff;
+      border-top: 1px solid rgba(233, 196, 106, .45);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 24px rgba(14, 32, 54, .25);
+    }
+    body { padding-bottom: 70px; }
+    .ms-grid { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+    .ms-label { display: block; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b8c6d8; line-height: 1.3; }
+    .ms-value { display: block; font-size: 15px; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; white-space: nowrap; line-height: 1.25; }
+    .ms-value.ms-good { color: #7fd3c6; }
+    .ms-value.ms-watch { color: var(--gold); }
+    .ms-value.ms-bad { color: #f0a59a; }
+  }
+  @media (max-width: 900px) {
+    .toolkit-grid { grid-template-columns: 1fr; max-width: 680px; }
+    .tool-card { padding: 22px; }
+  }
+  @media (max-width: 760px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-value { font-size: 23px; }
+  }
+  @media (max-width: 560px) {
+    #calculator, #toolkit, #faq { scroll-margin-top: 66px; }
+    .results-column { gap: 16px; }
+    .site-header .inner { padding: 10px 16px; }
+    .brand-name { font-size: 20px; }
+    .brand-sub { display: none; }
+    .site-nav { gap: 14px; font-size: 13px; }
+    .site-nav .nav-calc { display: none; }
+    .hero { padding: 38px 16px 82px; }
+    .hero-lead { font-size: 16px; margin-bottom: 18px; }
+    .sample-notice { padding: 11px 12px; font-size: 13px; gap: 9px; }
+    .sample-notice .pill { font-size: 10px; padding: 3px 6px; }
+    .calculator-wrap { padding: 0 14px; margin-top: -42px; }
+    .panel { padding: 18px 16px; border-radius: 16px; }
+    .panel-title { font-size: 22px; }
+    .field label { font-size: 13.5px; }
+    .field-top { gap: 8px; }
+    .num-field { height: 42px; }
+    .breakdown-table { font-size: 11px; }
+    .breakdown-table th, .breakdown-table td { padding: 6px 6px; }
+    .breakdown-table th:nth-child(1), .breakdown-table td:nth-child(1) { width: 30%; }
+    .breakdown-table th:nth-child(2), .breakdown-table td:nth-child(2) { width: 42%; }
+    .breakdown-table th:nth-child(3), .breakdown-table td:nth-child(3) { width: 28%; }
+    .breakdown-table th { font-size: 9.5px; }
+    .kpi { padding: 13px 12px 11px; }
+    .kpi-label { font-size: 10.5px; }
+    .kpi-value { font-size: 22px; }
+    .kpi-note { font-size: 10.5px; }
+    .stat-value { font-size: 16px; }
+    .toolkit-section { padding: 42px 16px; margin-top: 32px; }
+    .faq-section { padding: 40px 16px 52px; }
+    .faq-item summary { padding: 14px 14px; font-size: 15px; }
+    .faq-a { padding: 0 14px 14px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .waterfall-card { padding-left: 10px; padding-right: 10px; }
+    .waterfall-head { padding: 8px 8px 0; }
+    .chart-legend, .chart-caption { padding: 0 8px; }
+    .ms-value { font-size: 14px; }
+  }
+  @media (max-width: 350px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+    .ms-label { font-size: 8.5px; }
+    .ms-value { font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- Print / Save Summary ---------- */
+  @media print {
+    @page { margin: 12mm; }
+    html, body { background: #ffffff !important; color: #0e2036 !important; }
+    body { padding: 0 !important; font-size: 10.5pt; }
+    .no-print, .site-nav, .mobile-summary, .slider, .hint, .actions, .toolkit-section, .faq-section, .skip-link { display: none !important; }
+    .site-header { position: static !important; border-bottom: 2px solid #0e2036 !important; }
+    .site-header .inner { max-width: none !important; padding: 0 0 7px !important; }
+    .hero { background: #ffffff !important; color: #0e2036 !important; padding: 8px 0 10px !important; }
+    .hero-inner { max-width: none !important; }
+    .hero h1 { color: #0e2036 !important; font-size: 19pt !important; margin-bottom: 5px !important; max-width: none !important; }
+    .hero h1 .accent { color: #0e2036 !important; }
+    .hero-lead { color: #33475f !important; font-size: 9.5pt !important; margin-bottom: 7px !important; max-width: none !important; }
+    .eyebrow { color: #33475f !important; font-size: 8pt !important; margin-bottom: 4px !important; }
+    .eyebrow::before { background: #0e2036 !important; }
+    .sample-notice { max-width: none !important; background: #ffffff !important; border: 1px solid #7a4f00 !important; color: #0e2036 !important; padding: 6px 9px !important; font-size: 8.5pt !important; border-radius: 6px !important; }
+    .sample-notice .pill { background: #fbf1d9 !important; color: #7a4f00 !important; }
+    .sample-notice strong { color: #0e2036 !important; }
+    .calculator-wrap { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+    .app-grid { display: block !important; }
+    .results-column { display: block !important; }
+    .panel { box-shadow: none !important; border: 1px solid #b8c6d6 !important; border-radius: 8px !important; padding: 10px 12px !important; margin: 0 0 8px !important; break-inside: avoid; }
+    .panel-head { margin-bottom: 1px !important; }
+    .panel-title { font-size: 14pt !important; }
+    .panel-sub { font-size: 8pt !important; }
+    .step-num { width: 20px !important; height: 20px !important; font-size: 9pt !important; }
+    .group-title { margin: 7px 0 1px !important; font-size: 7.5pt !important; }
+    .field { padding: 4px 0 !important; border-bottom: 1px solid #e3e9f1 !important; break-inside: avoid; }
+    .field-top { margin-bottom: 0 !important; }
+    .field label { font-size: 9pt !important; }
+    .num-field { height: auto !important; border: 0 !important; background: transparent !important; padding: 0 !important; }
+    .num-field input { width: auto !important; border: 0 !important; background: transparent !important; font-size: 9.5pt !important; padding: 0 !important; text-align: right !important; }
+    .num-field .affix.suffix { margin-left: 2px !important; }
+    .status { font-size: 8pt !important; margin: 4px 0 7px !important; }
+    .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 5px !important; }
+    .kpi { padding: 7px 8px 6px !important; border-radius: 8px !important; break-inside: avoid; }
+    .kpi-label { font-size: 6.5pt !important; margin: 2px 0 2px !important; }
+    .kpi-value { font-size: 14pt !important; margin-bottom: 3px !important; }
+    .badge { font-size: 6.5pt !important; padding: 1px 5px !important; margin-bottom: 3px !important; }
+    .kpi-note { font-size: 6.5pt !important; }
+    .kpi-footnote { font-size: 7pt !important; margin-top: 4px !important; }
+    .stats-heading { margin: 8px 0 3px !important; font-size: 7pt !important; }
+    .stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 4px !important; }
+    .stat { padding: 4px 5px !important; border-radius: 6px !important; }
+    .stat-label { font-size: 6.5pt !important; }
+    .stat-value { font-size: 9pt !important; }
+    .breakdown { border: 1px solid #b8c6d6 !important; margin-top: 7px !important; break-inside: auto; }
+    .breakdown summary { display: none !important; }
+    .breakdown > .table-wrap { display: block !important; border-top: 0 !important; overflow: visible !important; }
+    .breakdown-table { font-size: 7.5pt !important; }
+    .breakdown-table th, .breakdown-table td { padding: 3px 5px !important; }
+    .breakdown-table th { font-size: 6.5pt !important; }
+    .waterfall-card { margin-top: 0 !important; break-inside: avoid; }
+    .waterfall-head h2 { font-size: 12pt !important; }
+    .waterfall-sub { font-size: 7.5pt !important; }
+    .chart-caption, .chart-legend { font-size: 7pt !important; }
+    .site-footer { background: #ffffff !important; color: #0e2036 !important; padding: 8px 0 0 !important; border-top: 2px solid #0e2036 !important; }
+    .footer-brand { color: #0e2036 !important; font-size: 11pt !important; }
+    .footer-links, .footer-meta { display: none !important; }
+    .disclaimer { background: #ffffff !important; color: #0e2036 !important; border-left: 3px solid #0e2036 !important; font-size: 7.5pt !important; padding: 5px 8px !important; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="#top" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark">
+        <rect width="40" height="40" rx="10" fill="#0e2036"></rect>
+        <path d="M9 26 L16 19 L21 23 L31 12" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+        <rect x="9" y="29" width="22" height="3" rx="1.5" fill="#2a9d8f"></rect>
+      </svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">Free STR Calculator</span>
+    </a>
+    <nav class="site-nav no-print" aria-label="Page sections">
+      <a class="nav-calc" href="#calculator">Calculator</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Free short-term rental calculator</p>
+      <h1>Run the numbers on a rental deal <span class="accent">in about 60 seconds.</span></h1>
+      <p class="hero-lead">Adjust the inputs and watch NOI, cap rate, cash-on-cash return, DSCR, break-even occupancy and monthly cash flow update as you type. No sign-up, no spreadsheet required.</p>
+      <div class="sample-notice" role="note">
+        <span class="pill">Sample</span>
+        <p><strong>Fictional sample numbers.</strong> Every value below starts as a made-up example, not a real property or market figure. Replace each value with your own numbers; results are simplified estimates based only on what you enter.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="calculator-wrap" id="calculator">
+    <div class="app-grid">
+
+      <!-- ===================== INPUTS ===================== -->
+      <section class="panel inputs-panel" aria-labelledby="inputs-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="inputs-title"><span class="step-num">1</span>Your inputs</h2>
+          <div class="actions no-print">
+            <button class="btn" id="btn-reset" type="button">Reset Sample</button>
+            <button class="btn" id="btn-clear" type="button">Clear</button>
+          </div>
+        </div>
+        <p class="panel-sub">Fictional sample numbers — edit any field or drag a slider.</p>
+
+        <div class="group-title">Purchase &amp; financing</div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-price">Purchase price</label>
+            <div class="num-field kind-money">
+              <span class="affix prefix" aria-hidden="true">$</span>
+              <input id="in-price" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="450,000" aria-describedby="hint-price">
+            </div>
+          </div>
+          <input class="slider" id="sl-price" type="range" min="0" max="2000000" step="5000" value="450000" aria-label="Purchase price slider">
+          <p class="hint" id="hint-price">Contract price or asking price</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-down">Down payment %</label>
+            <div class="num-field kind-percent">
+              <input id="in-down" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="25" aria-describedby="hint-down">
+              <span class="affix suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+          <input class="slider" id="sl-down" type="range" min="0" max="100" step="1" value="25" aria-label="Down payment percent slider">
+          <p class="hint" id="hint-down">Share of the purchase price you pay in cash</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-rate">Interest rate (annual)</label>
+            <div class="num-field kind-percent">
+              <input id="in-rate" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="6.5" aria-describedby="hint-rate">
+              <span class="affix suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+          <input class="slider" id="sl-rate" type="range" min="0" max="15" step="0.05" value="6.5" aria-label="Interest rate slider">
+          <p class="hint" id="hint-rate">Rate on your loan quote</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-term">Loan term (years)</label>
+            <div class="num-field kind-years">
+              <input id="in-term" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="30" aria-describedby="hint-term">
+              <span class="affix suffix" aria-hidden="true">yrs</span>
+            </div>
+          </div>
+          <input class="slider" id="sl-term" type="range" min="0" max="40" step="1" value="30" aria-label="Loan term slider">
+          <p class="hint" id="hint-term">15 or 30 years is common</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-closing">Closing costs &amp; make-ready</label>
+            <div class="num-field kind-money">
+              <span class="affix prefix" aria-hidden="true">$</span>
+              <input id="in-closing" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="22,500" aria-describedby="hint-closing">
+            </div>
+          </div>
+          <input class="slider" id="sl-closing" type="range" min="0" max="200000" step="1000" value="22500" aria-label="Closing costs and make-ready slider">
+          <p class="hint" id="hint-closing">Closing costs, furniture and small repairs</p>
+        </div>
+
+        <div class="group-title">Revenue</div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-adr">Average daily rate (ADR)</label>
+            <div class="num-field kind-money">
+              <span class="affix prefix" aria-hidden="true">$</span>
+              <input id="in-adr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="285" aria-describedby="hint-adr">
+            </div>
+          </div>
+          <input class="slider" id="sl-adr" type="range" min="0" max="1500" step="5" value="285" aria-label="Average daily rate slider">
+          <p class="hint" id="hint-adr">Average nightly rate actually earned</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-occ">Occupancy %</label>
+            <div class="num-field kind-percent">
+              <input id="in-occ" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="68.5" aria-describedby="hint-occ">
+              <span class="affix suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+          <input class="slider" id="sl-occ" type="range" min="0" max="100" step="0.5" value="68.5" aria-label="Occupancy percent slider">
+          <p class="hint" id="hint-occ">Booked nights ÷ available nights (full year)</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-nights">Available nights per year</label>
+            <div class="num-field kind-nights">
+              <input id="in-nights" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="365" aria-describedby="hint-nights">
+              <span class="affix suffix" aria-hidden="true">nights</span>
+            </div>
+          </div>
+          <input class="slider" id="sl-nights" type="range" min="0" max="365" step="1" value="365" aria-label="Available nights per year slider">
+          <p class="hint" id="hint-nights">365, or fewer if local rules cap short stays</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-other">Other annual income</label>
+            <div class="num-field kind-money">
+              <span class="affix prefix" aria-hidden="true">$</span>
+              <input id="in-other" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="2,400" aria-describedby="hint-other">
+            </div>
+          </div>
+          <input class="slider" id="sl-other" type="range" min="0" max="100000" step="100" value="2400" aria-label="Other annual income slider">
+          <p class="hint" id="hint-other">Cleaning pass-through, pet, parking</p>
+        </div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-fee">Channel fee %</label>
+            <div class="num-field kind-percent">
+              <input id="in-fee" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="10" aria-describedby="hint-fee">
+              <span class="affix suffix" aria-hidden="true">%</span>
+            </div>
+          </div>
+          <input class="slider" id="sl-fee" type="range" min="0" max="35" step="0.5" value="10" aria-label="Channel fee percent slider">
+          <p class="hint" id="hint-fee">Fee % from your channel statements</p>
+        </div>
+
+        <div class="group-title">Operating expenses</div>
+
+        <div class="field">
+          <div class="field-top">
+            <label for="in-opex">Operating expenses (annual)</label>
+            <div class="num-field kind-money">
+              <span class="affix prefix" aria-hidden="true">$</span>
+              <input id="in-opex" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="31,000" aria-describedby="hint-opex">
+            </div>
+          </div>
+          <input class="slider" id="sl-opex" type="range" min="0" max="200000" step="500" value="31000" aria-label="Annual operating expenses slider">
+          <p class="hint" id="hint-opex">Taxes, insurance, utilities, cleaning, repairs, reserve</p>
+        </div>
+      </section>
+
+      <!-- ===================== RESULTS ===================== -->
+      <div class="results-column">
+      <section class="panel results-panel" aria-labelledby="results-title">
+        <div class="panel-head">
+          <h2 class="panel-title" id="results-title"><span class="step-num">2</span>Results</h2>
+          <div class="actions no-print">
+            <button class="btn btn-primary" id="btn-print" type="button">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="7"></rect></svg>
+              Print / Save Summary
+            </button>
+          </div>
+        </div>
+        <p class="status complete" role="status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="calc-status-text">Inputs complete — results update automatically.</span>
+        </p>
+
+        <div class="kpi-grid">
+          <article class="kpi" id="card-noi" data-tone="neutral">
+            <p class="kpi-label">Net operating income (NOI)</p>
+            <p class="kpi-value" id="kpi-noi">$35,525</p>
+            <span class="badge" id="badge-noi">Before debt service</span>
+            <p class="kpi-note">EGI − operating expenses</p>
+          </article>
+
+          <article class="kpi" id="card-cap" data-tone="watch">
+            <p class="kpi-label">Cap rate</p>
+            <p class="kpi-value" id="kpi-cap">7.9%</p>
+            <span class="badge" id="badge-cap">6.0% to under 8.0%</span>
+            <p class="kpi-note">NOI ÷ purchase price</p>
+          </article>
+
+          <article class="kpi" id="card-coc" data-tone="watch">
+            <p class="kpi-label">Cash-on-cash return</p>
+            <p class="kpi-value" id="kpi-coc">7.4%</p>
+            <span class="badge" id="badge-coc">0% to under 8.0%</span>
+            <p class="kpi-note">Annual cash flow ÷ total cash invested</p>
+          </article>
+
+          <article class="kpi" id="card-dscr" data-tone="good">
+            <p class="kpi-label">DSCR</p>
+            <p class="kpi-value"><span id="kpi-dscr">1.39</span><span class="unit" aria-hidden="true">x</span></p>
+            <span class="badge" id="badge-dscr">1.25 or higher</span>
+            <p class="kpi-note">NOI ÷ annual debt service</p>
+          </article>
+
+          <article class="kpi" id="card-breakeven" data-tone="good">
+            <p class="kpi-label">Break-even occupancy</p>
+            <p class="kpi-value" id="kpi-breakeven">53.2%</p>
+            <span class="badge" id="badge-breakeven">At or below your occupancy</span>
+            <p class="kpi-note">Occupancy needed to cover expenses and debt</p>
+          </article>
+
+          <article class="kpi" id="card-cashflow" data-tone="good">
+            <p class="kpi-label">Annual cash flow</p>
+            <p class="kpi-value" id="kpi-cashflow">$9,926.25</p>
+            <span class="badge" id="badge-cashflow">Positive</span>
+            <p class="kpi-note">NOI − annual debt service</p>
+          </article>
+        </div>
+        <p class="kpi-footnote">Colored badges are general screening bands, not recommendations. Ask your lender for its own DSCR minimum.</p>
+
+        <h3 class="stats-heading">Supporting metrics</h3>
+        <div class="stat-grid">
+          <div class="stat">
+            <p class="stat-label">Booked nights</p>
+            <p class="stat-value" id="stat-booked">250 nights</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Room revenue</p>
+            <p class="stat-value" id="stat-room">$71,250</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Channel fees</p>
+            <p class="stat-value" id="stat-fees">$7,125</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Other income</p>
+            <p class="stat-value" id="stat-other">$2,400</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Effective gross income (EGI)</p>
+            <p class="stat-value" id="stat-egi">$66,525</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Operating expenses</p>
+            <p class="stat-value" id="stat-opex">$31,000</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Operating expense ratio</p>
+            <p class="stat-value tone-good" id="stat-oer">46.6%</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Monthly cash flow</p>
+            <p class="stat-value" id="stat-monthly-cf">$827.19</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Total cash invested</p>
+            <p class="stat-value" id="stat-tci">$135,000</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Monthly mortgage (P&amp;I)</p>
+            <p class="stat-value" id="stat-pmt">$2,133.23</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Annual debt service</p>
+            <p class="stat-value" id="stat-ads">$25,598.75</p>
+          </div>
+          <div class="stat">
+            <p class="stat-label">Loan amount</p>
+            <p class="stat-value" id="stat-loan">$337,500</p>
+          </div>
+        </div>
+
+        <details class="breakdown" id="breakdown">
+          <summary>See the full calculation breakdown</summary>
+          <div class="table-wrap">
+            <table class="breakdown-table">
+              <thead>
+                <tr>
+                  <th scope="col">Metric</th>
+                  <th scope="col">How it is calculated</th>
+                  <th scope="col">Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Booked nights</td><td>Available nights × Occupancy</td><td data-out="booked">250</td></tr>
+                <tr><td>Room revenue</td><td>ADR × Booked nights</td><td data-out="room">$71,250</td></tr>
+                <tr><td>Booking channel fees</td><td>Room revenue × Channel fee %</td><td data-out="fees">$7,125</td></tr>
+                <tr><td>Effective gross income (EGI)</td><td>Room revenue − fees + Other income</td><td data-out="egi">$66,525</td></tr>
+                <tr><td>Operating expenses</td><td>From your inputs above</td><td data-out="opex">$31,000</td></tr>
+                <tr><td>Net operating income (NOI)</td><td>EGI − Operating expenses</td><td data-out="noi">$35,525</td></tr>
+                <tr><td>Cap rate</td><td>NOI ÷ Purchase price</td><td data-out="cap">7.9%</td></tr>
+                <tr><td>Loan amount</td><td>Purchase price × (1 − Down payment %)</td><td data-out="loan">$337,500</td></tr>
+                <tr><td>Monthly payment (P&amp;I)</td><td>Principal &amp; interest from rate and term</td><td data-out="pmt">$2,133.23</td></tr>
+                <tr><td>Annual debt service</td><td>Monthly payment × 12</td><td data-out="ads">$25,598.75</td></tr>
+                <tr><td>Annual cash flow before tax</td><td>NOI − Annual debt service</td><td data-out="cf">$9,926.25</td></tr>
+                <tr><td>Total cash invested</td><td>Down payment + Closing costs &amp; make-ready</td><td data-out="tci">$135,000</td></tr>
+                <tr><td>Cash-on-cash return</td><td>Annual cash flow before tax ÷ Total cash invested</td><td data-out="coc">7.4%</td></tr>
+                <tr><td>DSCR</td><td>NOI ÷ Annual debt service</td><td data-out="dscr">1.39</td></tr>
+                <tr><td>Operating expense ratio</td><td>Operating expenses ÷ EGI</td><td data-out="oer">46.6%</td></tr>
+                <tr><td>Break-even occupancy</td><td>(Operating expenses + Debt service) ÷ (ADR × Available nights + Other income)</td><td data-out="be">53.2%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+    <!-- ===================== WATERFALL ===================== -->
+    <section class="panel waterfall-card" aria-labelledby="waterfall-title">
+      <div class="waterfall-head">
+        <div>
+          <h2 id="waterfall-title">Where the money goes</h2>
+          <p class="waterfall-sub">From room revenue to net cash flow, before income tax.</p>
+        </div>
+      </div>
+      <div class="waterfall-wrap" id="waterfall"><div class="chart-empty">Building your cash flow waterfall…</div></div>
+      <div class="chart-legend" aria-hidden="true">
+        <span class="legend-item"><span class="legend-swatch" style="background:#0e2036"></span>Revenue total</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#e9c46a"></span>Other income</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#c0564a"></span>Fees, expenses &amp; debt service</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#2a9d8f"></span>Net cash flow (positive)</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:#b3402f"></span>Net cash flow (negative)</span>
+      </div>
+      <p class="chart-caption">Illustrative waterfall for the inputs above, rounded to whole dollars. Not a forecast or projection.</p>
+    </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOOLKIT CTA ===================== -->
+  <section class="toolkit-section" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="section-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit</p>
+        <h2 id="toolkit-title">Move from a quick screen to a full system.</h2>
+        <p>This calculator gives you a fast first read on one deal. These StayLedger downloads help you go deeper — from a free printable screening checklist to a complete spreadsheet workbook for tracking actuals.</p>
+      </div>
+
+      <div class="toolkit-grid">
+        <article class="tool-card">
+          <span class="tool-tag">Free checklist</span>
+          <h3>Free 56-Item Deal Screening Checklist</h3>
+          <p class="tool-desc">A printable screening checklist to work through before you make an offer: purchase and financing numbers, income assumptions, operating expenses, reserves and returns, local rules, a stress test and red flags.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Download the checklist <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Quick-Check Kit</span>
+          <h3>Tax &amp; Deal Quick-Check Kit</h3>
+          <p class="tool-desc">The full 7-page kit: a 15-point deal screening scorecard, year-end rental expense checklist, turnover mini checklist, formula cheat sheet and a spreadsheet version of this calculator.</p>
+          <div class="tool-price"><span class="amount">$5</span><span class="price-note">One-time download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">Get the $5 kit <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+
+        <article class="tool-card featured">
+          <span class="tool-tag">Complete Bundle · $79</span>
+          <h3>Short-Term Rental Investor Spreadsheet Bundle</h3>
+          <p class="tool-desc">An 8-tab workbook: 12-KPI investor dashboard, booking and income log, expense and tax log, monthly P&amp;L, deal analyzer, tax prep summary, settings and 3 auto-updating charts.</p>
+          <div class="tool-price"><span class="amount">$79</span><span class="price-note">$59.25 with code LAUNCH25</span></div>
+          <p class="promo-note">Use code <code>LAUNCH25</code> at checkout for 25% off — $59.25 instead of $79.</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">Get the Complete Bundle <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="section-inner">
+      <div class="faq-head">
+        <p class="section-eyebrow">Good to know</p>
+        <h2 id="faq-title">Short-term rental math, answered.</h2>
+        <p>The four questions most hosts and small investors ask before they look at a second deal.</p>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>What is cap rate?</summary>
+          <div class="faq-a">
+            <p>Cap rate (capitalization rate) is net operating income (NOI) divided by the purchase price. It expresses the property's annual operating yield before financing and before income tax. In the fictional sample, $35,525 of NOI on a $450,000 purchase price gives a cap rate of 7.9%.</p>
+            <p>Because every expense estimate can change NOI, compare deals using the same assumptions for reserves, management and maintenance.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What is a good DSCR?</summary>
+          <div class="faq-a">
+            <p>DSCR (debt service coverage ratio) is NOI divided by annual debt service. A DSCR of 1.00 means NOI exactly covers principal and interest for the year; 1.25 means NOI is 25% higher than debt service. Many lenders look for 1.25 or more, but every lender sets its own minimum — check the lender's own underwriting guidelines before you make an offer.</p>
+            <p>In the fictional sample, $35,525 of NOI against $25,599 of annual debt service gives a DSCR of 1.39.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>What is break-even occupancy?</summary>
+          <div class="faq-a">
+            <p>Break-even occupancy is the share of available nights needed to cover operating expenses and annual debt service: (operating expenses + annual debt service) divided by (ADR × available nights + other income). If your occupancy forecast is above this level, the property is projected to produce positive cash flow before tax.</p>
+            <p>In the fictional sample, the break-even point is 53.2% against a projected occupancy of 68.5%.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Spreadsheet vs calculator: which should I use?</summary>
+          <div class="faq-a">
+            <p>Use this free calculator for a fast first look at one deal: change purchase price, rate, ADR, occupancy or expenses and the key metrics update instantly. A spreadsheet is more useful once you are tracking actual bookings, categorizing expenses, reconciling a monthly P&amp;L, preparing year-end summaries or comparing several properties side by side.</p>
+            <p>The <a href="#toolkit">StayLedger Complete Bundle</a> collects those workbook tabs — a 12-KPI investor dashboard, booking and expense logs, monthly P&amp;L, deal analyzer and tax prep summary — in one place.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#e9c46a"></rect>
+          <path d="M9 26 L16 19 L21 23 L31 12" stroke="#0e2036" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path>
+          <rect x="9" y="29" width="22" height="3" rx="1.5" fill="#0e2036"></rect>
+        </svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Products">
+        <a href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Free screening checklist</a>
+        <a href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">$5 Quick-Check Kit</a>
+        <a href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">$79 Complete Bundle</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Not tax, legal, financial, or investment advice. All sample numbers are fictional and simplified. Calculations depend solely on the inputs you enter; verify with a qualified professional before making decisions.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any booking platform, software vendor, or government agency.</p>
+      <p>© 2026 StayLedger. Free screening calculator.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-summary no-print" aria-hidden="true">
+  <div class="ms-grid">
+    <div><span class="ms-label">NOI</span><span class="ms-value" id="ms-noi">$35,525</span></div>
+    <div><span class="ms-label">Cap rate</span><span class="ms-value" id="ms-cap">7.9%</span></div>
+    <div><span class="ms-label">Cash-on-cash</span><span class="ms-value" id="ms-coc">7.4%</span></div>
+    <div><span class="ms-label">DSCR</span><span class="ms-value" id="ms-dscr">1.39</span></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // CALC-CORE-START
+  var SAMPLE_INPUTS = Object.freeze({
+    price: 450000,
+    downPct: 25,
+    rate: 6.5,
+    term: 30,
+    closing: 22500,
+    adr: 285,
+    occPct: 68.5,
+    availNights: 365,
+    otherIncome: 2400,
+    channelFeePct: 10,
+    opex: 31000
+  });
+
+  function monthlyPaymentPI(loanAmount, annualRatePct, termYears) {
+    if (!(loanAmount > 0) || !(annualRatePct > 0) || !(termYears > 0)) return 0;
+    var r = (annualRatePct / 100) / 12;
+    var n = Math.round(termYears * 12);
+    if (n <= 0) return 0;
+    return (r * loanAmount) / (1 - Math.pow(1 + r, -n));
+  }
+
+  function safeDiv(numerator, denominator) {
+    if (!denominator) return 0; // mirrors IFERROR(...,0) in the source workbook
+    return numerator / denominator;
+  }
+
+  function computeMetrics(v) {
+    var bookedNights = Math.round(v.availNights * (v.occPct / 100));
+    var roomRevenue = v.adr * bookedNights;
+    var channelFees = roomRevenue * (v.channelFeePct / 100);
+    var egi = roomRevenue - channelFees + v.otherIncome;
+    var operatingExpenses = v.opex;
+    var noi = egi - operatingExpenses;
+    var capRate = safeDiv(noi, v.price);
+    var loanAmount = v.price * (1 - v.downPct / 100);
+    var monthlyPI = monthlyPaymentPI(loanAmount, v.rate, v.term);
+    var annualDebtService = monthlyPI * 12;
+    var annualCashFlow = noi - annualDebtService;
+    var monthlyCashFlow = annualCashFlow / 12;
+    var totalCashInvested = v.price * (v.downPct / 100) + v.closing;
+    var cashOnCash = safeDiv(annualCashFlow, totalCashInvested);
+    var dscr = safeDiv(noi, annualDebtService);
+    var opexRatio = safeDiv(operatingExpenses, egi);
+    var breakEvenOccupancy = safeDiv(operatingExpenses + annualDebtService, v.adr * v.availNights + v.otherIncome);
+    var has = {
+      price: v.price > 0,
+      egi: egi !== 0,
+      debt: annualDebtService > 0,
+      invested: totalCashInvested > 0,
+      beDenom: (v.adr * v.availNights + v.otherIncome) > 0,
+      anyInput: (v.price > 0 || v.adr > 0 || v.availNights > 0 || v.opex > 0 || v.otherIncome > 0 || v.closing > 0 || v.downPct > 0)
+    };
+    return {
+      bookedNights: bookedNights,
+      roomRevenue: roomRevenue,
+      channelFees: channelFees,
+      otherIncome: v.otherIncome,
+      egi: egi,
+      operatingExpenses: operatingExpenses,
+      noi: noi,
+      capRate: capRate,
+      loanAmount: loanAmount,
+      monthlyPI: monthlyPI,
+      annualDebtService: annualDebtService,
+      annualCashFlow: annualCashFlow,
+      monthlyCashFlow: monthlyCashFlow,
+      totalCashInvested: totalCashInvested,
+      cashOnCash: cashOnCash,
+      dscr: dscr,
+      opexRatio: opexRatio,
+      breakEvenOccupancy: breakEvenOccupancy,
+      has: has
+    };
+  }
+
+  function groupDigits(intStr) {
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  function fmtMoney(value, decimals) {
+    var d = decimals || 0;
+    var neg = value < 0;
+    var parts = Math.abs(value).toFixed(d).split('.');
+    return (neg ? '-$' : '$') + groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '');
+  }
+
+  function fmtPct(ratio, decimals) {
+    var d = (decimals === undefined) ? 1 : decimals;
+    var parts = Math.abs(ratio * 100).toFixed(d).split('.');
+    return (ratio < 0 ? '-' : '') + groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '') + '%';
+  }
+
+  function fmtRatio(value, decimals) {
+    var d = (decimals === undefined) ? 2 : decimals;
+    return (value < 0 ? '-' : '') + Math.abs(value).toFixed(d);
+  }
+
+  function fmtNumber(value, decimals) {
+    var d = decimals || 0;
+    var parts = Math.abs(value).toFixed(d).split('.');
+    return (value < 0 ? '-' : '') + groupDigits(parts[0]) + (parts[1] ? '.' + parts[1] : '');
+  }
+
+  function fmtMoneyCompact(value) {
+    var neg = value < 0;
+    var abs = Math.abs(value);
+    if (abs >= 1000000) return (neg ? '-' : '') + '$' + trimZero((abs / 1000000).toFixed(1)) + 'M';
+    if (abs >= 1000) return (neg ? '-' : '') + '$' + trimZero((abs / 1000).toFixed(1)) + 'k';
+    return (neg ? '-' : '') + '$' + Math.round(abs);
+  }
+
+  function trimZero(str) {
+    return String(str).replace(/\.0$/, '');
+  }
+  // CALC-CORE-END
+
+  var FIELDS = [
+    { key: 'price', inputId: 'in-price', sliderId: 'sl-price', def: SAMPLE_INPUTS.price, kind: 'money', min: 0, max: 2000000, step: 5000 },
+    { key: 'downPct', inputId: 'in-down', sliderId: 'sl-down', def: SAMPLE_INPUTS.downPct, kind: 'percent', min: 0, max: 100, step: 1 },
+    { key: 'rate', inputId: 'in-rate', sliderId: 'sl-rate', def: SAMPLE_INPUTS.rate, kind: 'percent', min: 0, max: 15, step: 0.05 },
+    { key: 'term', inputId: 'in-term', sliderId: 'sl-term', def: SAMPLE_INPUTS.term, kind: 'years', min: 0, max: 40, step: 1 },
+    { key: 'closing', inputId: 'in-closing', sliderId: 'sl-closing', def: SAMPLE_INPUTS.closing, kind: 'money', min: 0, max: 200000, step: 1000 },
+    { key: 'adr', inputId: 'in-adr', sliderId: 'sl-adr', def: SAMPLE_INPUTS.adr, kind: 'money', min: 0, max: 1500, step: 5 },
+    { key: 'occPct', inputId: 'in-occ', sliderId: 'sl-occ', def: SAMPLE_INPUTS.occPct, kind: 'percent', min: 0, max: 100, step: 0.5 },
+    { key: 'availNights', inputId: 'in-nights', sliderId: 'sl-nights', def: SAMPLE_INPUTS.availNights, kind: 'nights', min: 0, max: 365, step: 1 },
+    { key: 'otherIncome', inputId: 'in-other', sliderId: 'sl-other', def: SAMPLE_INPUTS.otherIncome, kind: 'money', min: 0, max: 100000, step: 100 },
+    { key: 'channelFeePct', inputId: 'in-fee', sliderId: 'sl-fee', def: SAMPLE_INPUTS.channelFeePct, kind: 'percent', min: 0, max: 35, step: 0.5 },
+    { key: 'opex', inputId: 'in-opex', sliderId: 'sl-opex', def: SAMPLE_INPUTS.opex, kind: 'money', min: 0, max: 200000, step: 500 }
+  ];
+
+  var state = {};
+  var blankCount = 0;
+  var lastMetrics = null;
+  var lastStatusText = 'Inputs complete — results update automatically.';
+  var chartWidth = 0;
+  var CHART_COLORS = { total: '#0e2036', 'in': '#e9c46a', out: '#c0564a', netpos: '#2a9d8f', netneg: '#b3402f' };
+
+  function byId(id) { return document.getElementById(id); }
+
+  function parseRaw(str) {
+    var cleaned = String(str == null ? '' : str).replace(/[$,%\s]/g, '').trim();
+    if (cleaned === '') return NaN;
+    var n = Number(cleaned);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function clamp(n, lo, hi) { return Math.min(hi, Math.max(lo, n)); }
+
+  function fmtInput(value) {
+    if (!isFinite(value)) value = 0;
+    var rounded = Math.round(Math.max(0, value) * 100) / 100;
+    var s = String(rounded);
+    if (s.indexOf('e') !== -1) s = rounded.toFixed(2);
+    var parts = s.split('.');
+    var intPart = groupDigits(parts[0]);
+    var decPart = parts[1] || '';
+    return intPart + (decPart ? '.' + decPart : '');
+  }
+
+  function readState() {
+    var next = {};
+    var blanks = 0;
+    FIELDS.forEach(function (f) {
+      var el = byId(f.inputId);
+      var v = parseRaw(el.value);
+      if (!isFinite(v)) { v = 0; blanks++; }
+      if (v < 0) v = 0;
+      next[f.key] = v;
+    });
+    state = next;
+    blankCount = blanks;
+  }
+
+  function updateSliderFill(f, value) {
+    var slider = byId(f.sliderId);
+    var clamped = clamp(value, f.min, f.max);
+    slider.value = String(clamped);
+    var pct = f.max > f.min ? ((clamped - f.min) / (f.max - f.min)) * 100 : 0;
+    slider.style.setProperty('--pct', pct.toFixed(2) + '%');
+  }
+
+  function setFieldValue(f, value, doFormat) {
+    var el = byId(f.inputId);
+    el.value = doFormat ? fmtInput(value) : String(value);
+    updateSliderFill(f, value);
+  }
+
+  function bandCap(m) {
+    if (!m.has.price) return ['neutral', m.has.anyInput ? 'Enter a purchase price' : '—'];
+    var p = m.capRate * 100;
+    if (p >= 8) return ['good', '8.0% or higher'];
+    if (p >= 6) return ['watch', '6.0% to under 8.0%'];
+    return ['bad', 'Under 6.0%'];
+  }
+
+  function bandCoc(m) {
+    if (!m.has.invested) return ['neutral', m.has.anyInput ? 'No cash invested' : '—'];
+    var p = m.cashOnCash * 100;
+    if (p >= 8) return ['good', '8.0% or higher'];
+    if (p >= 0) return ['watch', '0% to under 8.0%'];
+    return ['bad', 'Negative'];
+  }
+
+  function bandDscr(m) {
+    if (!m.has.debt) return ['neutral', m.has.anyInput ? 'No debt service' : '—'];
+    if (m.dscr >= 1.25) return ['good', '1.25 or higher'];
+    if (m.dscr >= 1.0) return ['watch', '1.00 to 1.24'];
+    return ['bad', 'Below 1.00'];
+  }
+
+  function bandBreakEven(m) {
+    if (!m.has.beDenom) return ['neutral', m.has.anyInput ? 'Enter ADR or other income' : '—'];
+    var be = m.breakEvenOccupancy;
+    var occ = state.occPct / 100;
+    if (be <= occ) return ['good', 'At or below your occupancy'];
+    if (be <= 1) return ['watch', 'Above your occupancy'];
+    return ['bad', 'Above full occupancy'];
+  }
+
+  function bandCashFlow(m) {
+    if (!m.has.anyInput) return ['neutral', '—'];
+    if (m.annualCashFlow >= 0) return ['good', 'Positive'];
+    return ['bad', 'Negative'];
+  }
+
+  function bandOer(m) {
+    if (!m.has.egi) return ['neutral', ''];
+    if (m.opexRatio <= 0.5) return ['good', ''];
+    if (m.opexRatio <= 0.65) return ['watch', ''];
+    return ['bad', ''];
+  }
+
+  function setKpiValue(id, text, negative) {
+    var el = byId(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle('negative', !!negative);
+  }
+
+  function setBadge(cardId, badgeId, tone, text) {
+    var card = byId(cardId);
+    if (card) card.setAttribute('data-tone', tone);
+    var badge = byId(badgeId);
+    if (badge) badge.textContent = text;
+  }
+
+  function setToneClass(el, tone) {
+    if (!el) return;
+    el.classList.remove('tone-good', 'tone-watch', 'tone-bad', 'negative');
+    if (tone === 'good') el.classList.add('tone-good');
+    else if (tone === 'watch') el.classList.add('tone-watch');
+    else if (tone === 'bad' || tone === 'neg') el.classList.add('tone-bad');
+    if (tone === 'neg') el.classList.add('negative');
+  }
+
+  function setOut(key, text, negative) {
+    var cell = document.querySelector('[data-out="' + key + '"]');
+    if (!cell) return;
+    cell.textContent = text;
+    cell.classList.toggle('negative', !!negative);
+  }
+
+  function render(m) {
+    var capValid = m.has.price;
+    var cocValid = m.has.invested;
+    var dscrValid = m.has.debt;
+    var beValid = m.has.beDenom;
+    var oerValid = m.has.egi;
+
+    setKpiValue('kpi-noi', fmtMoney(m.noi, 0), m.noi < 0);
+    setKpiValue('kpi-cap', capValid ? fmtPct(m.capRate, 1) : '—', m.capRate < 0);
+    setKpiValue('kpi-coc', cocValid ? fmtPct(m.cashOnCash, 1) : '—', m.cashOnCash < 0);
+    setKpiValue('kpi-dscr', dscrValid ? fmtRatio(m.dscr, 2) : '—', false);
+    setKpiValue('kpi-breakeven', beValid ? fmtPct(m.breakEvenOccupancy, 1) : '—', false);
+    setKpiValue('kpi-cashflow', fmtMoney(m.annualCashFlow, 2), m.annualCashFlow < 0);
+
+    var b;
+    b = bandCap(m); setBadge('card-cap', 'badge-cap', b[0], b[1]);
+    b = bandCoc(m); setBadge('card-coc', 'badge-coc', b[0], b[1]);
+    b = bandDscr(m); setBadge('card-dscr', 'badge-dscr', b[0], b[1]);
+    b = bandBreakEven(m); setBadge('card-breakeven', 'badge-breakeven', b[0], b[1]);
+    b = bandCashFlow(m); setBadge('card-cashflow', 'badge-cashflow', b[0], b[1]);
+
+    byId('stat-booked').textContent = fmtNumber(m.bookedNights, 0) + ' nights';
+    byId('stat-room').textContent = fmtMoney(m.roomRevenue, 0);
+    byId('stat-fees').textContent = fmtMoney(m.channelFees, 0);
+    byId('stat-other').textContent = fmtMoney(m.otherIncome, 0);
+    byId('stat-egi').textContent = fmtMoney(m.egi, 0);
+    byId('stat-opex').textContent = fmtMoney(m.operatingExpenses, 0);
+    var oerEl = byId('stat-oer');
+    oerEl.textContent = oerValid ? fmtPct(m.opexRatio, 1) : '—';
+    setToneClass(oerEl, bandOer(m)[0]);
+    var mcfEl = byId('stat-monthly-cf');
+    mcfEl.textContent = fmtMoney(m.monthlyCashFlow, 2);
+    mcfEl.classList.toggle('negative', m.monthlyCashFlow < 0);
+    byId('stat-tci').textContent = fmtMoney(m.totalCashInvested, 0);
+    var pmtEl = byId('stat-pmt');
+    pmtEl.textContent = fmtMoney(m.monthlyPI, 2);
+    byId('stat-ads').textContent = fmtMoney(m.annualDebtService, 2);
+    byId('stat-loan').textContent = fmtMoney(m.loanAmount, 0);
+
+    // Calculation breakdown table
+    setOut('booked', fmtNumber(m.bookedNights, 0));
+    setOut('room', fmtMoney(m.roomRevenue, 0));
+    setOut('fees', fmtMoney(m.channelFees, 0));
+    setOut('egi', fmtMoney(m.egi, 0), m.egi < 0);
+    setOut('opex', fmtMoney(m.operatingExpenses, 0));
+    setOut('noi', fmtMoney(m.noi, 0), m.noi < 0);
+    setOut('cap', capValid ? fmtPct(m.capRate, 1) : '—', capValid && m.capRate < 0);
+    setOut('loan', fmtMoney(m.loanAmount, 0));
+    setOut('pmt', fmtMoney(m.monthlyPI, 2));
+    setOut('ads', fmtMoney(m.annualDebtService, 2));
+    setOut('cf', fmtMoney(m.annualCashFlow, 2), m.annualCashFlow < 0);
+    setOut('tci', fmtMoney(m.totalCashInvested, 0));
+    setOut('coc', cocValid ? fmtPct(m.cashOnCash, 1) : '—', cocValid && m.cashOnCash < 0);
+    setOut('dscr', dscrValid ? fmtRatio(m.dscr, 2) : '—');
+    setOut('oer', oerValid ? fmtPct(m.opexRatio, 1) : '—');
+    setOut('be', beValid ? fmtPct(m.breakEvenOccupancy, 1) : '—');
+
+    // Status line
+    var statusEl = document.querySelector('.results-panel .status');
+    var statusText;
+    var complete = false;
+    if (blankCount > 0) {
+      statusText = 'Some fields are blank and treated as $0 — results update as you type.';
+    } else if (state.price <= 0) {
+      statusText = 'Enter a purchase price to see the ratios — or press Reset Sample for the fictional example.';
+    } else if (state.availNights <= 0) {
+      statusText = 'Enter available nights per year to see revenue and occupancy metrics.';
+    } else {
+      statusText = 'Inputs complete — results update automatically.';
+      complete = true;
+    }
+    if (statusText !== lastStatusText) {
+      byId('calc-status-text').textContent = statusText;
+      lastStatusText = statusText;
+    }
+    if (statusEl) statusEl.classList.toggle('complete', complete);
+
+    // Mobile summary bar
+    byId('ms-noi').textContent = fmtMoney(m.noi, 0);
+    byId('ms-cap').textContent = capValid ? fmtPct(m.capRate, 1) : '—';
+    byId('ms-coc').textContent = cocValid ? fmtPct(m.cashOnCash, 1) : '—';
+    byId('ms-dscr').textContent = dscrValid ? fmtRatio(m.dscr, 2) : '—';
+    var msCap = byId('ms-cap'), msCoc = byId('ms-coc'), msDscr = byId('ms-dscr');
+    setMsTone(msCap, bandCap(m)[0]);
+    setMsTone(msCoc, bandCoc(m)[0]);
+    setMsTone(msDscr, bandDscr(m)[0]);
+
+    renderWaterfall(m);
+  }
+
+  function setMsTone(el, tone) {
+    if (!el) return;
+    el.classList.remove('ms-good', 'ms-watch', 'ms-bad');
+    if (tone === 'good') el.classList.add('ms-good');
+    else if (tone === 'watch') el.classList.add('ms-watch');
+    else if (tone === 'bad') el.classList.add('ms-bad');
+  }
+
+  /* ---------- Waterfall chart (inline SVG) ---------- */
+  function niceStep(span, targetTicks) {
+    var raw = span / (targetTicks || 4);
+    if (!(raw > 0)) return 1;
+    var pow = Math.pow(10, Math.floor(Math.log(raw) / Math.LN10));
+    var n = raw / pow;
+    var mult = n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10;
+    return mult * pow;
+  }
+
+  function fmtAxis(v) {
+    var neg = v < 0;
+    var a = Math.abs(v);
+    if (a >= 1000000) return (neg ? '-' : '') + '$' + trimZero((a / 1000000).toFixed(1)) + 'M';
+    if (a >= 1000) return (neg ? '-' : '') + '$' + trimZero((a / 1000).toFixed(1)) + 'k';
+    return (neg ? '-' : '') + '$' + Math.round(a);
+  }
+
+  function fmtChartValue(v, compact, withPlus) {
+    var abs = Math.abs(v);
+    var body = compact ? fmtMoneyCompact(abs) : fmtMoney(abs, 0);
+    var sign = v < 0 ? '-' : (withPlus && v > 0 ? '+' : '');
+    return sign + body;
+  }
+
+  function waterfallBars(m) {
+    var room = m.roomRevenue;
+    var afterFees = room - m.channelFees;
+    var egi = m.egi;
+    var noi = m.noi;
+    var cf = m.annualCashFlow;
+    return [
+      { a: 0, b: room, kind: 'total', signed: room, label: ['Room', 'revenue'], full: ['Room revenue', ''], plus: false },
+      { a: room, b: afterFees, kind: 'out', signed: -m.channelFees, label: ['Channel', 'fees'], full: ['Channel fees', ''], plus: false },
+      { a: afterFees, b: egi, kind: 'in', signed: m.otherIncome, label: ['Other', 'income'], full: ['Other income', ''], plus: true },
+      { a: egi, b: noi, kind: 'out', signed: -m.operatingExpenses, label: ['OpEx', ''], full: ['Operating', 'expenses'], plus: false },
+      { a: noi, b: cf, kind: 'out', signed: -m.annualDebtService, label: ['Mortgage', 'P&amp;I'], full: ['Mortgage', '(P&amp;I)'], plus: false },
+      { a: 0, b: cf, kind: cf >= 0 ? 'netpos' : 'netneg', signed: cf, label: ['Net cash', 'flow'], full: ['Net cash', 'flow'], plus: false }
+    ];
+  }
+
+  function renderWaterfall(m) {
+    var host = byId('waterfall');
+    if (!host) return;
+    var widthNow = host.clientWidth || 600;
+    chartWidth = widthNow;
+    var W = Math.max(280, Math.floor(widthNow));
+    var allZero = (m.roomRevenue === 0 && m.operatingExpenses === 0 && m.annualDebtService === 0 && m.otherIncome === 0 && m.channelFees === 0);
+    if (allZero) {
+      host.innerHTML = '<div class="chart-empty">Enter your numbers to see how revenue moves through fees, expenses and debt service to net cash flow.</div>';
+      return;
+    }
+
+    var compact = W < 520;
+    var H = compact ? 254 : (W < 820 ? 292 : 322);
+    var padL = compact ? 34 : 52;
+    var padR = 10;
+    var padT = 22;
+    var padB = compact ? 44 : 46;
+    var plotL = padL, plotR = W - padR, plotT = padT, plotB = H - padB;
+    var plotW = plotR - plotL, plotH = plotB - plotT;
+    var bars = waterfallBars(m);
+    var vals = [0];
+    bars.forEach(function (bar) { vals.push(bar.a, bar.b); });
+    var vMax = Math.max.apply(null, vals);
+    var vMin = Math.min.apply(null, vals);
+    var span = vMax - vMin;
+    if (span <= 0) span = 1;
+    var step = niceStep(span, compact ? 3 : 4);
+    var top = Math.ceil(vMax / step) * step;
+    var bottom = Math.floor(vMin / step) * step;
+    if (top === bottom) top = bottom + step;
+
+    function y(v) { return plotT + ((top - v) / (top - bottom)) * plotH; }
+
+    var slot = plotW / bars.length;
+    var barW = Math.min(slot * 0.62, compact ? 28 : 84);
+    var parts = [];
+    var axisFont = compact ? 9.5 : 10.5;
+    var labelFont = compact ? 9.5 : 11.5;
+    var valueFont = compact ? 10 : 12;
+
+    // Gridlines and y-axis labels
+    var tickLimit = 12;
+    for (var tv = bottom, ti = 0; tv <= top + step * 0.001 && ti < tickLimit; tv += step, ti++) {
+      var yy = y(tv);
+      var isZero = Math.abs(tv) < step * 0.001;
+      parts.push('<line x1="' + plotL + '" y1="' + yy.toFixed(1) + '" x2="' + plotR + '" y2="' + yy.toFixed(1) + '" stroke="' + (isZero ? '#b8c6d6' : '#e3e9f1') + '" stroke-width="' + (isZero ? 1.4 : 1) + '"' + (isZero ? '' : ' stroke-dasharray="3 4"') + '></line>');
+      parts.push('<text x="' + (plotL - 6) + '" y="' + (yy + 3.2).toFixed(1) + '" text-anchor="end" font-size="' + axisFont + '" fill="#5b6b80">' + fmtAxis(tv) + '</text>');
+    }
+
+    // Connectors first, then bars
+    bars.forEach(function (bar, i) {
+      if (i < bars.length - 1) {
+        var xLeft = plotL + slot * i + (slot - barW) / 2;
+        var nextLeft = plotL + slot * (i + 1) + (slot - barW) / 2;
+        var cy = y(bar.b);
+        parts.push('<line x1="' + (xLeft + barW + 2).toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + (nextLeft - 2).toFixed(1) + '" y2="' + cy.toFixed(1) + '" stroke="#9fb0c5" stroke-width="1.2" stroke-dasharray="2 3"></line>');
+      }
+    });
+
+    bars.forEach(function (bar, i) {
+      var xLeft = plotL + slot * i + (slot - barW) / 2;
+      var yA = y(bar.a), yB = y(bar.b);
+      var yTop = Math.min(yA, yB), yBot = Math.max(yA, yB);
+      var h = Math.max(yBot - yTop, 1.5);
+      var fill = CHART_COLORS[bar.kind];
+      parts.push('<rect x="' + xLeft.toFixed(1) + '" y="' + yTop.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="3" fill="' + fill + '"></rect>');
+
+      var lbl = fmtChartValue(bar.signed, compact, bar.plus);
+      var lblY = Math.max(11, yTop - 6);
+      parts.push('<text x="' + (xLeft + barW / 2).toFixed(1) + '" y="' + lblY.toFixed(1) + '" text-anchor="middle" font-size="' + valueFont + '" font-weight="700" fill="#0e2036">' + lbl + '</text>');
+
+      var lines = compact ? bar.label : bar.full;
+      var cyText = plotB + (compact ? 15 : 16);
+      parts.push('<text x="' + (xLeft + barW / 2).toFixed(1) + '" y="' + cyText.toFixed(1) + '" text-anchor="middle" font-size="' + labelFont + '" fill="#33475f">' + lines[0] + '</text>');
+      if (lines[1]) {
+        parts.push('<text x="' + (xLeft + barW / 2).toFixed(1) + '" y="' + (cyText + (compact ? 11 : 13)).toFixed(1) + '" text-anchor="middle" font-size="' + labelFont + '" fill="#33475f">' + lines[1] + '</text>');
+      }
+    });
+
+    var aria = 'Waterfall chart. Room revenue ' + fmtMoney(m.roomRevenue, 0) +
+      ', minus channel fees ' + fmtMoney(m.channelFees, 0) +
+      ', plus other income ' + fmtMoney(m.otherIncome, 0) +
+      ', minus operating expenses ' + fmtMoney(m.operatingExpenses, 0) +
+      ', minus annual debt service ' + fmtMoney(m.annualDebtService, 0) +
+      ', equals net cash flow ' + fmtMoney(m.annualCashFlow, 0) + '.';
+
+    host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + aria + '" preserveAspectRatio="xMidYMid meet">' + parts.join('') + '</svg>';
+  }
+
+  function updateAll() {
+    readState();
+    var m = computeMetrics(state);
+    lastMetrics = m;
+    render(m);
+  }
+
+  function resetSample() {
+    FIELDS.forEach(function (f) {
+      setFieldValue(f, f.def, true);
+    });
+    updateAll();
+  }
+
+  function clearAll() {
+    FIELDS.forEach(function (f) {
+      setFieldValue(f, 0, true);
+    });
+    updateAll();
+  }
+
+  function init() {
+    FIELDS.forEach(function (f) {
+      var input = byId(f.inputId);
+      var slider = byId(f.sliderId);
+      if (input) {
+        input.addEventListener('input', function () {
+          var v = parseRaw(input.value);
+          if (isFinite(v)) updateSliderFill(f, Math.max(0, v));
+          updateAll();
+        });
+        input.addEventListener('blur', function () {
+          var v = parseRaw(input.value);
+          if (!isFinite(v)) v = 0;
+          if (v < 0) v = 0;
+          input.value = fmtInput(v);
+          updateSliderFill(f, v);
+          updateAll();
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); input.blur(); }
+        });
+      }
+      if (slider) {
+        slider.addEventListener('input', function () {
+          var v = parseFloat(slider.value);
+          if (!isFinite(v)) v = 0;
+          setFieldValue(f, v, true);
+          updateAll();
+        });
+      }
+    });
+
+    var resetBtn = byId('btn-reset');
+    if (resetBtn) resetBtn.addEventListener('click', resetSample);
+    var clearBtn = byId('btn-clear');
+    if (clearBtn) clearBtn.addEventListener('click', clearAll);
+    var printBtn = byId('btn-print');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        var bd = byId('breakdown');
+        if (bd) bd.open = true;
+        window.print();
+      });
+    }
+    window.addEventListener('beforeprint', function () {
+      var bd = byId('breakdown');
+      if (bd) bd.open = true;
+    });
+
+    resetSample();
+
+    var host = byId('waterfall');
+    if (host) {
+      if (typeof ResizeObserver !== 'undefined') {
+        var ro = new ResizeObserver(function () {
+          if (lastMetrics && Math.abs((host.clientWidth || 0) - chartWidth) > 2) renderWaterfall(lastMetrics);
+        });
+        ro.observe(host);
+      } else {
+        window.addEventListener('resize', function () {
+          if (lastMetrics && Math.abs((host.clientWidth || 0) - chartWidth) > 2) renderWaterfall(lastMetrics);
+        });
+      }
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
