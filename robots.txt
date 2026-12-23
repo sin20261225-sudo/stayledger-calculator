@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sin20261225-sudo.github.io/stayledger-calculator/sitemap.xml

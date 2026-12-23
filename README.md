@@ -15,6 +15,15 @@ No sign-up, no tracking scripts, and no external dependencies — everything run
 
 **Live calculator:** https://sin20261225-sudo.github.io/stayledger-calculator/
 
+## Guides
+
+Free plain-English guides for short-term rental hosts and small investors:
+
+- **All guides:** https://sin20261225-sudo.github.io/stayledger-calculator/guides/
+- **48 Short-Term Rental Tax Expense Categories:** https://sin20261225-sudo.github.io/stayledger-calculator/guides/short-term-rental-tax-expense-categories.html
+- **Cap Rate vs Cash-on-Cash vs DSCR:** https://sin20261225-sudo.github.io/stayledger-calculator/guides/how-to-calculate-cap-rate-cash-on-cash-dscr.html
+- **Year-End Bookkeeping Checklist:** https://sin20261225-sudo.github.io/stayledger-calculator/guides/year-end-rental-bookkeeping-checklist.html
+
 ## StayLedger tools
 
 - **Free 56-Item Deal Screening Checklist** — https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist
