@@ -612,6 +612,47 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  /* ---------- Free Rental Tax & Deal Starter Kit CTA (added 2026-12-25) ---------- */
+  .starter-kit-cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px;
+    margin: 26px 0 0; padding: 20px 24px 20px 22px;
+    background: linear-gradient(180deg, #fdf6e3 0%, #f8ead0 100%);
+    border: 1px solid #e2c27a; border-left: 6px solid #2a9d8f;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(6, 16, 30, .28);
+    color: #33475f; text-align: left;
+  }
+  .starter-kit-cta .sk-text { flex: 1 1 400px; min-width: 0; }
+  .starter-kit-cta .sk-badge {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    background: #0e2036; color: #e9c46a;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .starter-kit-cta .sk-title {
+    margin: 9px 0 4px; font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(21px, 2.5vw, 27px); font-weight: 700; line-height: 1.2;
+    color: #0e2036; letter-spacing: -0.01em;
+  }
+  .starter-kit-cta .sk-desc { margin: 0 0 6px; font-size: 14.5px; line-height: 1.55; color: #33475f; }
+  .starter-kit-cta .sk-note { margin: 0; font-size: 12px; line-height: 1.5; color: #6d5a33; }
+  .starter-kit-cta .sk-action { flex: 0 1 250px; display: flex; flex-direction: column; gap: 7px; }
+  .starter-kit-cta .sk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 22px; border-radius: 999px;
+    background: #0e2036; color: #ffffff; text-decoration: none;
+    font-size: 15.5px; font-weight: 800; line-height: 1.2; text-align: center;
+    box-shadow: 0 8px 18px rgba(14, 32, 54, .22);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .starter-kit-cta .sk-btn:hover { background: #243b55; transform: translateY(-1px); text-decoration: none; }
+  .starter-kit-cta .sk-sub { text-align: center; font-size: 12px; font-weight: 600; color: #6d5a33; }
+  @media (max-width: 640px) {
+    .starter-kit-cta { padding: 16px; gap: 12px; }
+    .starter-kit-cta .sk-text, .starter-kit-cta .sk-action { flex: 1 1 100%; }
+    .starter-kit-cta .sk-btn { width: 100%; }
+  }
+  @media print { .starter-kit-cta { display: none !important; } }
 </style>
 </head>
 <body>
@@ -643,6 +684,18 @@
         <span class="pill">Not advice</span>
         <p><strong>General informational guide — not tax, legal, or financial advice; confirm rules with a qualified professional.</strong> All numbers shown are simplified fictional examples.</p>
       </div>
+      <aside class="starter-kit-cta" aria-label="Free Rental Tax &amp; Deal Starter Kit">
+        <div class="sk-text">
+          <span class="sk-badge">Free &middot; $0 download</span>
+          <p class="sk-title">Free Rental Tax &amp; Deal Starter Kit</p>
+          <p class="sk-desc">Start with the 56-point Rental Deal Screening Checklist (free 3-page PDF) and pair it with our free tax-season bookkeeping guides &mdash; a plain-English starting point for hosts, landlords and small rental investors.</p>
+          <p class="sk-note">Delivered through Gumroad at $0. Educational tool only; not tax, legal, or financial advice.</p>
+        </div>
+        <div class="sk-action">
+          <a class="sk-btn" href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Get the free checklist <span aria-hidden="true">&rarr;</span></a>
+          <span class="sk-sub">Free checklist PDF &middot; Gumroad</span>
+        </div>
+      </aside>
     </div>
   </section>
 
