@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Home Remodel Change Order &amp; Contingency Calculator | StayLedger</title>
+<meta name="description" content="Free browser-only home remodel change order and contingency calculator. Track approved, pending and disputed change orders, revised budget, open exposure, contingency reserve left and contingency burn — then copy a written approval summary to send your contractor. No sign-up.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e2036">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/remodel-change-order-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StayLedger">
+<meta property="og:title" content="Free Home Remodel Change Order &amp; Contingency Calculator">
+<meta property="og:description" content="Enter your original budget and every extra, upgrade or credit. Only approved change orders move the revised budget; pending and disputed items stay in open exposure. Free, no sign-up.">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/remodel-change-order-calculator/">
+<meta property="og:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Home Remodel Change Order &amp; Contingency Calculator">
+<meta name="twitter:description" content="Track approved, pending and disputed change orders, revised budget, open exposure and contingency burn — free, in your browser, no sign-up.">
+<meta name="twitter:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23e9c46a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%232a9d8f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Home Remodel Change Order & Contingency Calculator",
+  "url": "https://sin20261225-sudo.github.io/stayledger-calculator/remodel-change-order-calculator/",
+  "description": "A free browser-based calculator for home remodel change orders and contingency reserves. Enter an original budget, a contingency percentage or amount, and change orders with a source (Written, Email, Verbal) and status (Approved, Pending, Disputed). See approved total, revised budget, open exposure, contingency reserve left, contingency burn % and a verbal/disputed warning, and copy a plain-text written approval summary.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Original budget and contingency reserve by percentage or dollar amount",
+    "Dynamic change order rows with description, source and amount",
+    "Approved / Pending / Disputed status per change order",
+    "Approved total, revised budget = original + approved change orders",
+    "Open exposure = pending + disputed (not in revised budget)",
+    "Contingency reserve left and contingency burn percentage",
+    "Warning badge when verbal or disputed change orders exist",
+    "One-click copy written approval summary (plain-text email/text template)",
+    "Runs in the browser with no account, no cookies and no tracking"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sin20261225-sudo.github.io/stayledger-calculator/assets/stayledger-logo.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a home remodel change order?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A change order is a documented change to the agreed scope, price or schedule of a remodeling project — an added item, an upgraded material or a credit. Log each one with its description, source, amount and approval status so your budget stays tied to what was actually agreed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should pending or disputed change orders be included in my revised budget?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Only change orders marked Approved are added to the revised budget (original budget + approved change orders). Pending and disputed items are shown separately as open exposure so you can see the possible cost without treating it as approved."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the contingency reserve calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter a percentage (the default sample uses 10%) or a dollar amount. In percentage mode the reserve is the original budget multiplied by the contingency percentage. Many people use 10–20% of the budget as a planning rule of thumb, but the right amount depends on your project — it is a convention, not a promise or prediction."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does contingency burn mean?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Contingency burn is approved change orders divided by the contingency reserve, shown as a percentage. In the sample, $850 ÷ $5,450 = 15.6%. Pending and disputed items do not count toward the burn until they are approved in writing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do verbal or disputed change orders trigger a warning?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Verbal requests and disputed amounts are a common source of remodel bill surprises. When the log includes a Verbal source or a Disputed status, the calculator shows a warning badge so you know to confirm the item in writing before work continues or you pay."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator construction, financial, tax, or legal advice? Is my data uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — it is a free planning and tracking tool only. It does not estimate construction costs or provide legal, tax or financial advice; confirm costs, contracts and permits with licensed professionals and your local building department. Everything runs in your browser with no sign-up, no cookies and no tracking, and nothing you type is sent or stored."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "StayLedger Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Home Remodel Change Order & Contingency Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/remodel-change-order-calculator/"
+    }
+  ]
+}
+</script>
+<style>
+
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #7fb9f0; outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header (same as calculator) ---------- */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; white-space: nowrap; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--teal-ink); }
+  .site-nav a.nav-cta {
+    background: var(--navy); color: #ffffff; padding: 8px 13px; border-radius: 10px;
+  }
+  .site-nav a.nav-cta:hover { background: var(--navy-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff; padding: 46px 24px 88px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; margin: 0 0 16px; max-width: 780px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: #b8c6d8; margin: 0 0 18px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 12px 15px;
+    color: #f6edd8; font-size: 13.5px; line-height: 1.55;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Article shell ---------- */
+  .article-wrap { max-width: 920px; margin: -44px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+  .toc {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 22px 14px; box-shadow: var(--shadow); margin: 0 0 16px;
+  }
+  .toc-title {
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal-ink);
+  }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; font-size: 14px; font-weight: 700; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .article-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 34px 40px 38px;
+  }
+  .article-card h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.22;
+    color: var(--navy); margin: 42px 0 12px; letter-spacing: -0.01em; scroll-margin-top: 78px;
+  }
+  .article-card h2:first-child { margin-top: 0; }
+  .hnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin-right: 10px; border-radius: 9px;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; vertical-align: 3px;
+  }
+  .article-card h3 { font-size: 19px; color: var(--navy); margin: 26px 0 8px; line-height: 1.3; }
+  .article-card h4 { font-size: 15.5px; color: var(--navy); margin: 18px 0 6px; }
+  .article-card p, .article-card li { font-size: 16px; line-height: 1.72; }
+  .article-card p { margin: 0 0 14px; }
+  .article-card ul, .article-card ol { margin: 0 0 16px; padding-left: 22px; }
+  .article-card li { margin: 6px 0; }
+  .article-card strong { color: var(--navy); }
+  .article-card a { color: var(--teal-ink); font-weight: 600; }
+  .article-card code { overflow-wrap: anywhere; }
+  .lede { font-size: 17.5px !important; color: var(--navy-muted); }
+
+  /* Callouts */
+  .callout {
+    margin: 18px 0 22px; padding: 13px 16px; border-radius: 14px;
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: #5a3b00;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout p { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p:last-child { margin: 0; }
+  .callout .label {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink);
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #0b4a44; }
+  .callout.teal .label { color: var(--teal-ink); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: #6e2116; }
+  .callout.red .label { color: var(--red-ink); }
+  .callout.red strong, .callout.teal strong { color: inherit; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line);
+    border-radius: 14px; background: #ffffff;
+  }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  table.data th {
+    background: #f3f6f9; color: var(--navy); font-size: 11.5px; letter-spacing: .05em;
+    text-transform: uppercase; text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 10px 12px; border-bottom: 1px solid #edf1f6; vertical-align: top; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th.num { text-align: right; }
+  table.data tr.total td { font-weight: 800; color: var(--navy); background: #f8fafc; }
+  table.data td.cat { font-weight: 800; color: var(--navy); }
+  table.data td.pos { color: var(--teal-ink); font-weight: 800; }
+  table.data td.neg { color: var(--red-ink); font-weight: 800; }
+  .table-note { margin: -12px 0 22px; font-size: 12.5px; color: var(--muted); }
+
+  /* Numbered category list */
+  ol.cats { list-style: none; margin: 8px 0 20px; padding: 0; counter-reset: cat; }
+  ol.cats li {
+    position: relative; padding: 10px 0 10px 46px; margin: 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+    counter-increment: cat;
+  }
+  ol.cats li:last-child { border-bottom: none; }
+  ol.cats li::before {
+    content: counter(cat); position: absolute; left: 0; top: 11px;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  ol.cats li.capital::before { background: var(--gold-soft); border-color: #ecd9a8; color: var(--gold-ink); }
+  ol.cats .cat-name { font-weight: 800; color: var(--navy); }
+  ol.cats .cat-doc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* Metric formula cards */
+  .formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+  .formula {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  }
+  .formula .f-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  .formula .f-eq { display: block; margin: 6px 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+  .formula .f-val { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .formula .f-note { font-size: 12px; color: var(--muted); }
+
+  /* Step / checklist list */
+  .check-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 9px 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px;
+    border: 2px solid var(--teal); background: var(--teal-soft); display: inline-block;
+  }
+  .check-list strong { color: var(--navy); }
+
+  /* Month close grid */
+  .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+  .month-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+    background: #f8fafc; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .month-chip::after {
+    content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+    border: 2px solid var(--teal); background: var(--teal-soft);
+  }
+
+  /* Folder tree */
+  .folder-tree {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 14px;
+    background: var(--navy); color: #dbe4ef; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .folder-tree .dir { color: var(--gold); font-weight: 700; }
+  .folder-tree .cmt { color: #9fb0c5; }
+
+  /* Two-up cards */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .mini-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini-card h4 { margin: 0 0 6px; }
+  .mini-card p, .mini-card li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .mini-card ul { padding-left: 18px; margin: 0; }
+
+  /* Guide cards on hub */
+  .guide-list { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 8px; }
+  .guide-card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .guide-card:hover { transform: translateY(-2px); border-color: #b9dcd6; box-shadow: 0 14px 30px rgba(14, 32, 54, .10); }
+  .guide-card .g-tag {
+    display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .guide-card h2 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.22;
+    color: var(--navy);
+  }
+  .guide-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .guide-card .g-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .guide-card .g-more { color: var(--teal-ink); font-weight: 800; font-size: 14px; }
+  .guide-card .g-more::after { content: " →"; }
+
+  /* FAQ */
+  .faq-block { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .faq-block h2 { margin-top: 0 !important; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .faq-item { background: #fbfcfe; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 17px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 17px 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; font-size: 14.5px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  .article-disclaimer {
+    margin-top: 34px; padding: 15px 17px; border-radius: 14px;
+    background: #f3f6f9; border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.65; color: var(--muted);
+  }
+  .article-disclaimer p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; }
+  .article-disclaimer p:last-child { margin: 0; }
+
+  /* ---------- CTA / toolkit ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 52px 24px; }
+  .cta-inner { max-width: 1040px; margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 760px; margin-bottom: 24px; }
+  .toolkit-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #0e2036 0%, #243b55 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 32, 54, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dbe4ef; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #b8c6d8; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(233, 196, 106, .16); border: 1px dashed rgba(233, 196, 106, .7);
+    color: #f6e3b4; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(233, 196, 106, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #b8c6d8; }
+
+  /* ---------- Footer (same as calculator) ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-card { padding: 24px 18px 26px; }
+    .article-card p, .article-card li { font-size: 15.5px; }
+    .article-wrap { padding: 0 14px; margin-top: -40px; }
+    .toc { padding: 14px 16px 12px; }
+    table.stack { display: block; }
+    table.stack thead { display: none; }
+    table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 12px 8px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: none; }
+    table.stack td {
+      border: none; padding: 3px 0; display: grid; grid-template-columns: 38% minmax(0, 1fr);
+      align-items: baseline; gap: 2px 12px; text-align: left; font-size: 13.5px; line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    table.stack td::before {
+      content: attr(data-label); text-align: left; font-weight: 800;
+      color: var(--navy); font-size: 12px; letter-spacing: .02em; overflow-wrap: normal;
+    }
+    table.stack td:first-child {
+      display: block; text-align: left; font-weight: 800; color: var(--navy);
+      font-size: 14.5px; padding-bottom: 5px;
+    }
+    table.stack td:first-child::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub { display: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .site-nav { gap: 13px; font-size: 13px; }
+    .site-nav a.nav-cta { padding: 7px 10px; }
+    .hero { padding: 34px 16px 78px; }
+    .hero-lead { font-size: 16px; margin-bottom: 14px; }
+    .sample-notice { padding: 10px 11px; font-size: 12.5px; gap: 8px; }
+    .sample-notice .pill { font-size: 9.5px; padding: 3px 6px; }
+    .article-card h2 { margin-top: 34px; }
+    .hnum { width: 26px; height: 26px; font-size: 12.5px; margin-right: 8px; vertical-align: 2px; }
+    .toolkit-section { padding: 40px 16px; margin-top: 34px; }
+    .tool-card { padding: 20px; }
+    .guide-card { padding: 18px 16px; }
+    .guide-card h2 { font-size: 20px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .folder-tree { font-size: 11.5px; padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .site-nav { gap: 10px; font-size: 12.5px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* ---------- Free Rental Tax & Deal Starter Kit CTA (added 2026-12-25) ---------- */
+  .starter-kit-cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px;
+    margin: 26px 0 0; padding: 20px 24px 20px 22px;
+    background: linear-gradient(180deg, #fdf6e3 0%, #f8ead0 100%);
+    border: 1px solid #e2c27a; border-left: 6px solid #2a9d8f;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(6, 16, 30, .28);
+    color: #33475f; text-align: left;
+  }
+  .starter-kit-cta .sk-text { flex: 1 1 400px; min-width: 0; }
+  .starter-kit-cta .sk-badge {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    background: #0e2036; color: #e9c46a;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .starter-kit-cta .sk-title {
+    margin: 9px 0 4px; font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(21px, 2.5vw, 27px); font-weight: 700; line-height: 1.2;
+    color: #0e2036; letter-spacing: -0.01em;
+  }
+  .starter-kit-cta .sk-desc { margin: 0 0 6px; font-size: 14.5px; line-height: 1.55; color: #33475f; }
+  .starter-kit-cta .sk-note { margin: 0; font-size: 12px; line-height: 1.5; color: #6d5a33; }
+  .starter-kit-cta .sk-action { flex: 0 1 250px; display: flex; flex-direction: column; gap: 7px; }
+  .starter-kit-cta .sk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 22px; border-radius: 999px;
+    background: #0e2036; color: #ffffff; text-decoration: none;
+    font-size: 15.5px; font-weight: 800; line-height: 1.2; text-align: center;
+    box-shadow: 0 8px 18px rgba(14, 32, 54, .22);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .starter-kit-cta .sk-btn:hover { background: #243b55; transform: translateY(-1px); text-decoration: none; }
+  .starter-kit-cta .sk-sub { text-align: center; font-size: 12px; font-weight: 600; color: #6d5a33; }
+  @media (max-width: 640px) {
+    .starter-kit-cta { padding: 16px; gap: 12px; }
+    .starter-kit-cta .sk-text, .starter-kit-cta .sk-action { flex: 1 1 100%; }
+    .starter-kit-cta .sk-btn { width: 100%; }
+  }
+  @media print { .starter-kit-cta { display: none !important; } }
+
+  /* ---------- Home Remodel Change Order & Contingency Calculator (added 2026-12-25) ---------- */
+  .calculator-wrap { max-width: var(--max); margin: -44px auto 0; padding: 0 24px; position: relative; z-index: 2; }
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .calc-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 22px 20px; min-width: 0; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .panel-title { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 25px); line-height: 1.2; color: var(--navy); letter-spacing: -.01em; }
+  .step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink); font-family: var(--font-sans); font-size: 14px; font-weight: 800; }
+  .panel-sub { margin: 8px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .panel-sub strong { color: var(--navy); }
+  .sample-tag { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-ink); background: var(--gold-soft); border: 1px solid #ecd9a8; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .field label { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .field-hint { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .unit-field { position: relative; display: flex; align-items: center; min-width: 0; }
+  .unit-field input { width: 100%; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 34px 0 12px; font: inherit; font-size: 16px; font-weight: 700; color: var(--navy); background: #fff; font-variant-numeric: tabular-nums; }
+  .unit-field .cur { position: absolute; font-weight: 800; font-size: 15px; color: var(--muted); pointer-events: none; }
+  .unit-field .suffix { right: 12px; }
+  .unit-field .prefix { left: 12px; }
+  .unit-field .prefix:not([hidden]) ~ input { padding-left: 28px; }
+  .unit-field input:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .unit-field .cur[hidden] { display: none; }
+
+  .seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #eef2f6; }
+  .seg button { border: 0; background: transparent; padding: 6px 11px; border-radius: 7px; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--muted); cursor: pointer; line-height: 1.2; }
+  .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .seg button:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 1px; }
+
+  .co-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.15; }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal-ink); }
+  .btn-ghost:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 1px; }
+
+  .co-list { border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; margin: 0 0 0; background: #fbfcfe; }
+  .co-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 38px; grid-template-areas: "desc desc desc del" "src amt status del"; gap: 6px 10px; align-items: end; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .co-row:last-child { border-bottom: none; }
+  .co-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .co-cell.desc { grid-area: desc; }
+  .co-cell.src { grid-area: src; }
+  .co-cell.amt { grid-area: amt; }
+  .co-cell.status { grid-area: status; }
+  .co-mini { display: block; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .co-del { grid-area: del; align-self: end; }
+  .co-cell input, .co-cell select { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; min-width: 0; }
+  .co-cell input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; padding-right: 8px; }
+  .co-cell input:focus-visible, .co-cell select:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .co-cell input::placeholder { color: #9aabc0; font-weight: 500; }
+  .co-del { width: 38px; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--red-ink); font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; }
+  .co-del:hover { background: var(--red-soft); border-color: #e3b8b0; }
+  .co-add { margin-top: 14px; }
+
+  .stat-main { background: linear-gradient(160deg, #0e2036 0%, #243b55 100%); border-radius: 16px; padding: 18px 18px 16px; color: #fff; }
+  .stat-main .s-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .stat-main .s-value { font-family: var(--font-display); font-size: clamp(36px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .stat-main .s-sub { margin-top: 5px; font-size: 12.5px; color: #b8c6d8; line-height: 1.45; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+  .stat .s-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .stat .s-value { font-size: clamp(21px, 2.4vw, 25px); font-weight: 800; color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -.015em; line-height: 1.15; }
+  .stat .s-sub { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.42; overflow-wrap: anywhere; }
+  .stat.neg .s-value { color: var(--red-ink); }
+
+  .burn-row { margin-top: 14px; }
+  .burn-top { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .burn-bar { height: 10px; margin-top: 6px; border-radius: 999px; background: #e8eef5; overflow: hidden; }
+  .burn-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), #4bb5a7); transition: width .2s ease; }
+  .burn-fill.high { background: linear-gradient(90deg, #d99a2b, var(--gold)); }
+  .burn-fill.over { background: linear-gradient(90deg, #b3402f, #d0604f); }
+  .worst-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--navy-muted); }
+  .badge-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .warn-badge { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #ecc6bf; background: var(--red-soft); color: #6e2116; font-size: 13px; line-height: 1.45; font-weight: 600; }
+  .warn-badge[hidden] { display: none; }
+  .warn-badge.caution { border-color: #ecd9a8; background: var(--gold-soft); color: #5f4200; }
+  .warn-badge .w-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: #b3402f; color: #fff; font-size: 12px; font-weight: 800; line-height: 1; }
+  .warn-badge.caution .w-icon { background: #a06a00; }
+  .warn-badge strong { color: inherit; font-weight: 800; }
+  .line-note { margin: 14px 0 0; }
+
+  .summary-text { margin: 2px 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--navy); color: #dbe4ef; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow: auto; }
+  .btn-copy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-copy:hover { background: var(--teal-ink); }
+  .btn-copy:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 2px; }
+  .copy-status { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: var(--teal-ink); text-align: center; }
+
+  .cta-linklist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .cta-linklist li { font-size: 13.5px; line-height: 1.45; }
+  .cta-linklist a { font-weight: 800; color: var(--teal-ink); }
+
+  .faq-section { max-width: 1040px; margin: 0 auto; padding: 50px 24px 60px; }
+  .faq-section .toolkit-head { margin-bottom: 6px; }
+  .faq-section .faq-list { max-width: none; margin-top: 14px; }
+
+  @media (max-width: 960px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .co-row { gap: 6px 8px; }
+    .co-list { padding: 0 12px; }
+  }
+  @media (max-width: 560px) {
+    .calculator-wrap { padding: 0 14px; margin-top: -40px; }
+    .panel { padding: 18px 16px 16px; border-radius: 16px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .faq-section { padding: 36px 16px 44px; }
+  }
+  @media (max-width: 380px) {
+    .stat-grid { grid-template-columns: 1fr; }
+  }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark"><rect width="40" height="40" rx="10" fill="#0e2036"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#2a9d8f"></rect></svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">Remodel Calculator</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../">Calculator</a>
+      <a href="../guides/">Guides</a>
+      <a href="../#toolkit">Toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Free home remodel change order calculator</p>
+      <h1>Track change orders before they <span class="accent">change your budget.</span></h1>
+      <p class="hero-lead">Enter your original budget and every extra, upgrade or credit. Only approved change orders move the revised budget &mdash; pending and disputed items stay in open exposure, so nothing sneaks in. Free, no sign-up, and nothing you type leaves this browser tab.</p>
+      <div class="hero-meta"><span>Updated Dec 25, 2026 &middot; Free &middot; Runs in your browser</span></div>
+      <div class="sample-notice" role="note">
+        <span class="pill">Sample</span>
+        <p><strong>Fictional sample numbers.</strong> The budget, contingency and three change orders below start as a made-up example. Replace them with your own numbers; results are planning estimates based only on what you enter.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="calculator-wrap" id="calculator">
+    <div class="calc-grid">
+
+      <div class="calc-col">
+        <!-- ===================== 1. BUDGET & CONTINGENCY ===================== -->
+        <section class="panel" aria-labelledby="budget-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="budget-title"><span class="step-num">1</span>Budget &amp; contingency</h2>
+            <div class="co-tools">
+              <button type="button" class="btn-ghost" id="btn-sample">Load sample</button>
+              <button type="button" class="btn-ghost" id="btn-blank">Start blank</button>
+            </div>
+          </div>
+          <p class="panel-sub">Start from your original contract price or total budget. Only <strong>approved</strong> change orders are added to it.</p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="in-budget">Original budget</label>
+              <div class="unit-field">
+                <span class="cur prefix" aria-hidden="true">$</span>
+                <input id="in-budget" type="number" inputmode="decimal" min="0" step="100" value="54500" autocomplete="off">
+              </div>
+              <p class="field-hint">Your agreed starting budget before change orders.</p>
+            </div>
+            <div class="field">
+              <div class="field-top">
+                <label for="in-contingency">Contingency reserve</label>
+                <div class="seg" role="group" aria-label="Contingency input type">
+                  <button type="button" id="seg-pct" aria-pressed="true">%</button>
+                  <button type="button" id="seg-amt" aria-pressed="false">$</button>
+                </div>
+              </div>
+              <div class="unit-field">
+                <span class="cur prefix" id="cont-prefix" aria-hidden="true" hidden>$</span>
+                <input id="in-contingency" type="number" inputmode="decimal" min="0" step="0.5" value="10" autocomplete="off">
+                <span class="cur suffix" id="cont-suffix" aria-hidden="true">%</span>
+              </div>
+              <p class="field-hint" id="contingency-hint">10% of $54,500 = $5,450. Many people use 10&ndash;20% as a planning rule of thumb &mdash; a convention, not a prediction of your actual costs.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 2. CHANGE ORDERS ===================== -->
+        <section class="panel" aria-labelledby="co-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="co-title"><span class="step-num">2</span>Change orders</h2>
+            <span class="sample-tag">Sample rows &mdash; edit or clear</span>
+          </div>
+          <p class="panel-sub">Log every extra, upgrade or credit. <strong>Source</strong> is where the request came from; <strong>Status</strong> is whether you have agreed to it in writing. Use a negative amount for a credit.</p>
+
+          <div id="co-list" class="co-list"></div>
+          <button type="button" class="btn-ghost co-add" id="btn-add">+ Add change order</button>
+        </section>
+      </div>
+
+      <div class="calc-col">
+        <!-- ===================== 3. RESULTS ===================== -->
+        <section class="panel results-panel" aria-labelledby="res-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="res-title"><span class="step-num">3</span>Your revised numbers</h2>
+          </div>
+
+          <div aria-live="polite">
+            <div class="stat-main">
+              <div class="s-label">Revised budget</div>
+              <div class="s-value" id="out-revised">$55,350</div>
+              <div class="s-sub" id="out-revised-sub">Original $54,500 + approved change orders $850</div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="s-label">Approved change orders</div>
+                <div class="s-value" id="out-approved">$850</div>
+                <div class="s-sub" id="out-approved-sub">1 of 3 rows &middot; in revised budget</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Open exposure</div>
+                <div class="s-value" id="out-open">$1,730</div>
+                <div class="s-sub" id="out-open-sub">Pending $480 + disputed $1,250 &middot; not in revised budget</div>
+              </div>
+              <div class="stat" id="stat-reserve">
+                <div class="s-label">Contingency reserve left</div>
+                <div class="s-value" id="out-reserve">$4,600</div>
+                <div class="s-sub" id="out-reserve-sub">of $5,450 reserve (10% of original budget)</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Contingency burn</div>
+                <div class="s-value" id="out-burn">15.6%</div>
+                <div class="s-sub" id="out-burn-sub">approved &divide; contingency reserve</div>
+              </div>
+            </div>
+
+            <div class="burn-row">
+              <div class="burn-top"><span>Contingency used</span><span id="out-burn-bar-label">15.6% of $5,450</span></div>
+              <div class="burn-bar"><div class="burn-fill" id="out-burn-fill"></div></div>
+            </div>
+
+            <p class="worst-note" id="out-worst">Worst case if every open item is approved: $57,080 &mdash; $2,580 above your original budget.</p>
+
+            <div class="badge-stack">
+              <div class="warn-badge" id="warn-flag" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-flag-text"></span>
+              </div>
+              <div class="warn-badge caution" id="warn-reserve" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-reserve-text"></span>
+              </div>
+            </div>
+          </div>
+          <p class="table-note line-note">Planning estimate only &mdash; not construction, financial, tax, or legal advice.</p>
+        </section>
+
+        <!-- ===================== 4. WRITTEN APPROVAL SUMMARY ===================== -->
+        <section class="panel" aria-labelledby="sum-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="sum-title"><span class="step-num">4</span>Copy written approval summary</h2>
+          </div>
+          <p class="panel-sub">Generates a plain-text email or text message you can send your contractor to confirm which change orders are approved, pending and disputed.</p>
+          <pre class="summary-text" id="summary-text" aria-label="Written approval summary preview"></pre>
+          <button type="button" class="btn-copy" id="btn-copy">Copy written approval summary</button>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== TOOLKIT CTA ===================== -->
+  <section class="toolkit-section" id="tools" aria-labelledby="tools-title">
+    <div class="cta-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit for home remodels</p>
+        <h2 id="tools-title">Track the whole remodel &mdash; every room, expense, selection and change order.</h2>
+        <p>This free calculator covers change orders and contingency. When the project gets bigger, the 8-tab Remodel Budget Tracker keeps the room budgets, expense log, contractor bids and paint colours in one workbook.</p>
+      </div>
+      <div class="toolkit-grid">
+        <article class="tool-card featured">
+          <span class="tool-tag">8-tab tracker &middot; $14</span>
+          <h3>Home Renovation &amp; Remodel Budget Tracker</h3>
+          <p class="tool-desc">An 8-tab spreadsheet for Microsoft Excel &amp; Google Sheets: Start Here, Dashboard (12 cards, 2 charts), Room Budget, Expense Log, Change Orders, Contractor Bids, Selections &amp; Paint and Remodel Checklist &mdash; 1,400+ built-in formulas. Includes a fictional sample workbook, a blank workbook and a 4-page Quick-Start Guide (PDF).</p>
+          <div class="tool-price"><span class="amount">$14</span><span class="price-note">$10.50 with code REMODEL25</span></div>
+          <p class="promo-note">Launch offer: use code <code>REMODEL25</code> at checkout for 25% off &mdash; $10.50 instead of $14 (first 10 buyers).</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/home-renovation-remodel-budget-tracker?code=REMODEL25" target="_blank" rel="noopener noreferrer">Get the Remodel Budget Tracker <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad &middot; planning template only, not advice.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free guides &amp; tools</span>
+          <h3>Read the two free remodel guides</h3>
+          <p class="tool-desc">Go deeper on the two things that move a remodel budget most: how to log change orders so verbal requests stop becoming surprises, and how to build a room-by-room budget with a contingency reserve and compare three bids side by side.</p>
+          <ul class="cta-linklist">
+            <li><a href="../guides/home-renovation-change-order-log-guide.html">Home Renovation Change Order Log Guide <span aria-hidden="true">→</span></a></li>
+            <li><a href="../guides/home-remodel-budget-contingency-guide.html">Home Remodel Budget &amp; Contingency Guide <span aria-hidden="true">→</span></a></li>
+            <li><a href="../">Free short-term rental deal calculator <span aria-hidden="true">→</span></a></li>
+            <li><a href="../guides/">All StayLedger guides <span aria-hidden="true">→</span></a></li>
+          </ul>
+          <p class="tool-foot">Free to read &middot; no sign-up.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="toolkit-head">
+      <p class="section-eyebrow">Good to know</p>
+      <h2 id="faq-title">Change order &amp; contingency questions, answered.</h2>
+      <p>Six questions people ask before the next &ldquo;can you also&hellip;&rdquo; reaches the invoice.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>What is a home remodel change order?</summary>
+        <div class="faq-a">
+          <p>A change order is a documented change to the agreed scope, price or schedule of a remodeling project — an added item, an upgraded material or a credit. Log each one with its description, source, amount and approval status so your budget stays tied to what was actually agreed.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Should pending or disputed change orders be included in my revised budget?</summary>
+        <div class="faq-a">
+          <p>No. Only change orders marked Approved are added to the revised budget (original budget + approved change orders). Pending and disputed items are shown separately as open exposure so you can see the possible cost without treating it as approved.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How is the contingency reserve calculated?</summary>
+        <div class="faq-a">
+          <p>Enter a percentage (the default sample uses 10%) or a dollar amount. In percentage mode the reserve is the original budget multiplied by the contingency percentage. Many people use 10–20% of the budget as a planning rule of thumb, but the right amount depends on your project — it is a convention, not a promise or prediction.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>What does contingency burn mean?</summary>
+        <div class="faq-a">
+          <p>Contingency burn is approved change orders divided by the contingency reserve, shown as a percentage. In the sample, $850 ÷ $5,450 = 15.6%. Pending and disputed items do not count toward the burn until they are approved in writing.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Why do verbal or disputed change orders trigger a warning?</summary>
+        <div class="faq-a">
+          <p>Verbal requests and disputed amounts are a common source of remodel bill surprises. When the log includes a Verbal source or a Disputed status, the calculator shows a warning badge so you know to confirm the item in writing before work continues or you pay.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Is this calculator construction, financial, tax, or legal advice? Is my data uploaded?</summary>
+        <div class="faq-a">
+          <p>No — it is a free planning and tracking tool only. It does not estimate construction costs or provide legal, tax or financial advice; confirm costs, contracts and permits with licensed professionals and your local building department. Everything runs in your browser with no sign-up, no cookies and no tracking, and nothing you type is sent or stored.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e9c46a"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#0e2036" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#0e2036"></rect></svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../guides/">Guides</a>
+        <a href="../guides/home-renovation-change-order-log-guide.html">Change Order Log Guide</a>
+        <a href="../guides/home-remodel-budget-contingency-guide.html">Remodel Budget &amp; Contingency Guide</a>
+        <a href="../">Rental Deal Calculator</a>
+        <a href="https://stayledger.gumroad.com/l/home-renovation-remodel-budget-tracker?code=REMODEL25" target="_blank" rel="noopener noreferrer">Remodel Tracker ($14)</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Planning and tracking tool only — not construction, financial, tax, or legal advice. All sample numbers are fictional and simplified. Results depend solely on the inputs you enter; verify costs and terms in a written contract with licensed professionals and check local permit and building-code requirements.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any booking platform, software vendor, retailer, or government agency.</p>
+      <p>© 2026 StayLedger. Free remodel calculator &amp; guides.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var SAMPLE = {
+    original: 54500,
+    pct: 10,
+    rows: [
+      { desc: 'Upgrade shower wall tile to large-format porcelain 12x24', source: 'Written', amount: 850, status: 'Approved' },
+      { desc: 'Add two recessed ceiling lights and a dimmer switch', source: 'Email', amount: 480, status: 'Pending' },
+      { desc: 'Move island outlet and patch extra drywall (verbal request)', source: 'Verbal', amount: 1250, status: 'Disputed' }
+    ]
+  };
+  var MAX_AMOUNT = 1e12;
+  var state = { mode: 'pct' };
+  var copyTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function on(id, evt, fn) { var el = $(id); if (el) el.addEventListener(evt, fn); }
+
+  var elBudget = $('in-budget');
+  var elCont = $('in-contingency');
+  var elList = $('co-list');
+  var elSummary = $('summary-text');
+
+  function money(v) {
+    if (!isFinite(v)) v = 0;
+    v = Math.round(v * 100) / 100;
+    var abs = Math.abs(v);
+    var cents = Math.round(abs * 100) % 100;
+    var s = abs.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+    return (v < 0 ? '-$' : '$') + s;
+  }
+
+  function pct1(v) {
+    if (!isFinite(v)) return '\u2014';
+    return (Math.round(v * 10) / 10).toFixed(1) + '%';
+  }
+
+  function makeRow(r) {
+    r = r || {};
+    var row = document.createElement('div');
+    row.className = 'co-row';
+    row.innerHTML =
+      '<div class="co-cell desc"><span class="co-mini">Description</span><input type="text" class="co-desc" maxlength="160" aria-label="Change order description" placeholder="e.g. Upgrade shower wall tile" autocomplete="off"></div>' +
+      '<div class="co-cell src"><span class="co-mini">Source</span><select class="co-source" aria-label="Change order source"><option>Written</option><option>Email</option><option>Verbal</option></select></div>' +
+      '<div class="co-cell amt"><span class="co-mini">Amount ($)</span><input type="number" class="co-amount" step="1" inputmode="decimal" aria-label="Change order amount in dollars" placeholder="0" autocomplete="off"></div>' +
+      '<div class="co-cell status"><span class="co-mini">Status</span><select class="co-status" aria-label="Change order status"><option>Approved</option><option>Pending</option><option>Disputed</option></select></div>' +
+      '<button type="button" class="co-del" aria-label="Remove change order" title="Remove change order">&times;</button>';
+    row.querySelector('.co-desc').value = r.desc || '';
+    row.querySelector('.co-source').value = r.source || 'Written';
+    row.querySelector('.co-amount').value = (typeof r.amount === 'number' && isFinite(r.amount)) ? String(r.amount) : '';
+    row.querySelector('.co-status').value = r.status || 'Pending';
+    return row;
+  }
+
+  function readRows() {
+    var out = [];
+    var nodes = elList.querySelectorAll('.co-row');
+    for (var i = 0; i < nodes.length; i++) {
+      var n = nodes[i];
+      var desc = n.querySelector('.co-desc').value.trim();
+      var source = n.querySelector('.co-source').value;
+      var rawAmt = n.querySelector('.co-amount').value;
+      var status = n.querySelector('.co-status').value;
+      var amt = parseFloat(rawAmt);
+      if (!isFinite(amt)) amt = 0;
+      if (amt > MAX_AMOUNT) amt = MAX_AMOUNT;
+      if (amt < -MAX_AMOUNT) amt = -MAX_AMOUNT;
+      var active = desc !== '' || (rawAmt !== '' && amt !== 0);
+      out.push({ desc: desc, source: source, amount: amt, status: status, active: active });
+    }
+    return out;
+  }
+
+  function compute() {
+    var original = parseFloat(elBudget.value);
+    if (!isFinite(original) || original < 0) original = 0;
+    if (original > MAX_AMOUNT) original = MAX_AMOUNT;
+
+    var contVal = parseFloat(elCont.value);
+    if (!isFinite(contVal) || contVal < 0) contVal = 0;
+    if (contVal > MAX_AMOUNT) contVal = MAX_AMOUNT;
+
+    var reserve = state.mode === 'pct' ? original * contVal / 100 : contVal;
+    var reservePct = original > 0 ? (reserve / original * 100) : 0;
+
+    var rows = readRows();
+    var active = rows.filter(function (r) { return r.active; });
+    var approved = 0, pending = 0, disputed = 0;
+    var approvedCount = 0, pendingCount = 0, disputedCount = 0;
+    var verbalCount = 0, verbalTotal = 0;
+    for (var i = 0; i < active.length; i++) {
+      var r = active[i];
+      if (r.status === 'Approved') { approved += r.amount; approvedCount++; }
+      else if (r.status === 'Pending') { pending += r.amount; pendingCount++; }
+      else if (r.status === 'Disputed') { disputed += r.amount; disputedCount++; }
+      if (r.source === 'Verbal') { verbalCount++; verbalTotal += r.amount; }
+    }
+    var openExposure = pending + disputed;
+    var revised = original + approved;
+    var reserveLeft = reserve - approved;
+    var burn = reserve > 0 ? approved / reserve * 100 : null;
+    var worst = revised + openExposure;
+    var worstDelta = worst - original;
+
+    return {
+      original: original, contVal: contVal, reserve: reserve, reservePct: reservePct,
+      rows: rows, activeCount: active.length,
+      approved: approved, pending: pending, disputed: disputed,
+      approvedCount: approvedCount, pendingCount: pendingCount, disputedCount: disputedCount,
+      verbalCount: verbalCount, verbalTotal: verbalTotal,
+      openExposure: openExposure, revised: revised, reserveLeft: reserveLeft,
+      burn: burn, worst: worst, worstDelta: worstDelta
+    };
+  }
+
+  function listItems(rows, status) {
+    var items = [];
+    var idx = 1;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r.active || r.status !== status) continue;
+      var d = r.desc || '(no description)';
+      items.push('  ' + idx + '. ' + d + ' \u2014 ' + money(r.amount) + ' (source: ' + r.source + ')');
+      idx++;
+    }
+    return items;
+  }
+
+  function buildSummary(m) {
+    var L = [];
+    L.push('SUBJECT: Change order confirmation \u2014 home remodel');
+    L.push('');
+    L.push('Hi [Contractor name],');
+    L.push('');
+    L.push('Here is the written record of the change orders for our home remodel. Please reply in writing to confirm or correct anything below.');
+    L.push('');
+
+    L.push('APPROVED \u2014 included in our revised budget');
+    var ap = listItems(m.rows, 'Approved');
+    if (ap.length) { L = L.concat(ap); L.push('  Total approved: ' + money(m.approved)); }
+    else { L.push('  None yet.'); }
+    L.push('');
+
+    L.push('PENDING \u2014 not approved yet; awaiting a written quote or sign-off');
+    var pe = listItems(m.rows, 'Pending');
+    if (pe.length) { L = L.concat(pe); L.push('  Total pending: ' + money(m.pending)); }
+    else { L.push('  None.'); }
+    L.push('');
+
+    L.push('DISPUTED \u2014 on hold and not approved; please do not bill');
+    var di = listItems(m.rows, 'Disputed');
+    if (di.length) { L = L.concat(di); L.push('  Total disputed: ' + money(m.disputed)); }
+    else { L.push('  None.'); }
+    L.push('');
+
+    L.push('BUDGET SNAPSHOT');
+    L.push('  Original budget: ' + money(m.original));
+    L.push('  Contingency reserve: ' + money(m.reserve) + (m.original > 0 ? ' (' + pct1(m.reservePct) + ' of original budget)' : ''));
+    L.push('  Approved change orders: ' + money(m.approved));
+    L.push('  Revised budget: ' + money(m.revised));
+    L.push('  Contingency reserve left: ' + money(m.reserveLeft) + (m.burn !== null ? ' (' + pct1(m.burn) + ' burned)' : ''));
+    L.push('  Open exposure, not in revised budget: ' + money(m.openExposure));
+    L.push('  Worst case if all open items are approved: ' + money(m.worst));
+    L.push('');
+    L.push('No work should begin on a pending or disputed item until it is confirmed here in writing. Verbal requests are not approved change orders.');
+    L.push('');
+    L.push('Thank you,');
+    L.push('[Your name]');
+    L.push('[Date]');
+    return L.join('\n');
+  }
+
+  function setText(id, txt) { var el = $(id); if (el && el.textContent !== txt) el.textContent = txt; }
+
+  function setBadge(id, show, html) {
+    var el = $(id);
+    if (!el) return;
+    if (show) {
+      el.hidden = false;
+      var span = el.querySelector('span:last-child');
+      if (span) span.innerHTML = html;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function render(m) {
+    setText('out-revised', money(m.revised));
+    setText('out-revised-sub', 'Original ' + money(m.original) + ' + approved change orders ' + money(m.approved));
+
+    setText('out-approved', money(m.approved));
+    setText('out-approved-sub', m.activeCount
+      ? m.approvedCount + ' of ' + m.activeCount + ' ' + (m.activeCount === 1 ? 'row' : 'rows') + ' \u00b7 in revised budget'
+      : 'No change orders logged yet');
+
+    setText('out-open', money(m.openExposure));
+    setText('out-open-sub', 'Pending ' + money(m.pending) + ' + disputed ' + money(m.disputed) + ' \u00b7 not in revised budget');
+
+    setText('out-reserve', money(m.reserveLeft));
+    setText('out-reserve-sub', 'of ' + money(m.reserve) + ' reserve' + (m.original > 0 ? ' (' + pct1(m.reservePct) + ' of original budget)' : ''));
+    var reserveStat = $('stat-reserve');
+    if (reserveStat) reserveStat.classList.toggle('neg', m.reserveLeft < 0);
+
+    if (m.burn === null) {
+      setText('out-burn', '\u2014');
+      setText('out-burn-sub', 'Add a contingency reserve to see the burn %');
+      setText('out-burn-bar-label', 'No reserve set');
+      var fill0 = $('out-burn-fill');
+      if (fill0) { fill0.style.width = '0%'; fill0.className = 'burn-fill'; }
+    } else {
+      setText('out-burn', pct1(m.burn));
+      setText('out-burn-sub', 'approved \u00f7 contingency reserve');
+      setText('out-burn-bar-label', pct1(m.burn) + ' of ' + money(m.reserve));
+      var fill = $('out-burn-fill');
+      if (fill) {
+        var w = Math.max(0, Math.min(100, m.burn));
+        fill.style.width = w + '%';
+        fill.className = 'burn-fill' + (m.burn > 100 ? ' over' : (m.burn >= 80 ? ' high' : ''));
+      }
+    }
+
+    var worstEl = $('out-worst');
+    if (worstEl) {
+      if (m.openExposure !== 0) {
+        worstEl.hidden = false;
+        var delta = m.worstDelta;
+        worstEl.textContent = 'Worst case if every open item is approved: ' + money(m.worst) +
+          ' \u2014 ' + (delta >= 0 ? money(delta) + ' above' : money(-delta) + ' below') + ' your original budget.';
+      } else {
+        worstEl.hidden = true;
+      }
+    }
+
+    // Warning badge: verbal or disputed change orders exist
+    var flagParts = [];
+    if (m.verbalCount > 0) {
+      flagParts.push(m.verbalCount + ' verbal change ' + (m.verbalCount === 1 ? 'order' : 'orders') + ' (' + money(m.verbalTotal) + ')');
+    }
+    if (m.disputedCount > 0) {
+      flagParts.push(m.disputedCount + ' disputed ' + (m.disputedCount === 1 ? 'order' : 'orders') + ' (' + money(m.disputed) + ')');
+    }
+    if (flagParts.length) {
+      var tail;
+      if (m.verbalCount > 0 && m.disputedCount > 0) {
+        tail = ' A verbal request is not a written approval, and a disputed item stays out of the revised budget until it is resolved in writing.';
+      } else if (m.verbalCount > 0) {
+        tail = ' A verbal request is not a written approval \u2014 confirm it by email or in a signed change order before work continues or you pay.';
+      } else {
+        tail = ' A disputed item stays out of the revised budget until it is resolved in writing.';
+      }
+      var msg = '<strong>Get it in writing:</strong> ' + esc(flagParts.join(' and ')) + ' in the log.' + esc(tail);
+      setBadge('warn-flag', true, msg);
+    } else {
+      setBadge('warn-flag', false, '');
+    }
+
+    // Reserve caution badge
+    if (m.reserveLeft < 0) {
+      setBadge('warn-reserve', true, '<strong>Over the reserve:</strong> approved change orders are ' + esc(money(-m.reserveLeft)) + ' more than your contingency reserve.');
+      var wr = $('warn-reserve');
+      if (wr) wr.classList.remove('caution');
+    } else if (m.burn !== null && m.burn >= 80 && m.approved > 0) {
+      setBadge('warn-reserve', true, '<strong>Reserve running low:</strong> ' + esc(pct1(m.burn)) + ' of the contingency reserve is used \u2014 ' + esc(money(m.reserveLeft)) + ' left.');
+      var wr2 = $('warn-reserve');
+      if (wr2) wr2.classList.add('caution');
+    } else {
+      setBadge('warn-reserve', false, '');
+    }
+
+    // contingency hint
+    var hint = $('contingency-hint');
+    if (hint) {
+      if (state.mode === 'pct') {
+        hint.textContent = pct1(m.contVal).replace('.0%', '%') + ' of ' + money(m.original) + ' = ' + money(m.reserve) +
+          '. Many people use 10\u201320% as a planning rule of thumb \u2014 a convention, not a prediction of your actual costs.';
+      } else {
+        hint.textContent = money(m.reserve) + (m.original > 0 ? ' = ' + pct1(m.reservePct) + ' of ' + money(m.original) : '') +
+          '. Many people use 10\u201320% of the budget as a planning rule of thumb \u2014 a convention, not a prediction of your actual costs.';
+      }
+    }
+
+    var sum = buildSummary(m);
+    if (elSummary && elSummary.textContent !== sum) elSummary.textContent = sum;
+  }
+
+  function update() { render(compute()); }
+
+  function syncModeUI() {
+    var isPct = state.mode === 'pct';
+    var sp = $('seg-pct'), sa = $('seg-amt');
+    if (sp) sp.setAttribute('aria-pressed', isPct ? 'true' : 'false');
+    if (sa) sa.setAttribute('aria-pressed', isPct ? 'false' : 'true');
+    var pre = $('cont-prefix'), suf = $('cont-suffix');
+    if (pre) pre.hidden = isPct;
+    if (suf) suf.hidden = !isPct;
+    if (elCont) {
+      elCont.setAttribute('step', isPct ? '0.5' : '100');
+      elCont.setAttribute('aria-label', isPct ? 'Contingency percentage' : 'Contingency amount in dollars');
+    }
+  }
+
+  function setMode(mode) {
+    if (mode === state.mode) return;
+    var original = parseFloat(elBudget.value) || 0;
+    if (original < 0) original = 0;
+    var val = parseFloat(elCont.value) || 0;
+    if (val < 0) val = 0;
+    if (mode === 'amt') {
+      val = Math.round(original * val / 100);
+    } else {
+      val = original > 0 ? Math.round((val / original * 100) * 10) / 10 : 0;
+    }
+    state.mode = mode;
+    elCont.value = String(val);
+    syncModeUI();
+    update();
+  }
+
+  function loadSample() {
+    elBudget.value = String(SAMPLE.original);
+    state.mode = 'pct';
+    elCont.value = String(SAMPLE.pct);
+    syncModeUI();
+    elList.innerHTML = '';
+    for (var i = 0; i < SAMPLE.rows.length; i++) elList.appendChild(makeRow(SAMPLE.rows[i]));
+    update();
+  }
+
+  function startBlank() {
+    elBudget.value = '';
+    state.mode = 'pct';
+    elCont.value = '10';
+    syncModeUI();
+    elList.innerHTML = '';
+    elList.appendChild(makeRow({}));
+    update();
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = elSummary.textContent || '';
+    var status = $('copy-status');
+    function done() {
+      if (!status) return;
+      status.textContent = 'Copied to your clipboard \u2713';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { if (status) status.textContent = ''; }, 3500);
+    }
+    function fail() {
+      if (!status) return;
+      status.textContent = 'Could not copy automatically \u2014 select the text above and copy it.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) done(); else fail(); });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  elList.addEventListener('input', update);
+  elList.addEventListener('change', update);
+  elList.addEventListener('click', function (e) {
+    var t = e.target;
+    var btn = (t && t.closest) ? t.closest('.co-del') : null;
+    if (!btn) return;
+    var row = btn.closest('.co-row');
+    if (row && row.parentNode) row.parentNode.removeChild(row);
+    if (!elList.querySelector('.co-row')) elList.appendChild(makeRow({}));
+    update();
+  });
+
+  elBudget.addEventListener('input', update);
+  elCont.addEventListener('input', update);
+  on('btn-add', 'click', function () { elList.appendChild(makeRow({})); update(); });
+  on('btn-sample', 'click', loadSample);
+  on('btn-blank', 'click', startBlank);
+  on('seg-pct', 'click', function () { setMode('pct'); });
+  on('seg-amt', 'click', function () { setMode('amt'); });
+  on('btn-copy', 'click', copySummary);
+
+  syncModeUI();
+  loadSample();
+})();
+</script>
+</body>
+</html>

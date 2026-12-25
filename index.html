@@ -681,6 +681,16 @@
     .starter-kit-cta .sk-btn { width: 100%; }
   }
   @media print { .starter-kit-cta { display: none !important; } }
+
+  /* ---------- Free remodel calculator banner (added 2026-12-25) ---------- */
+  .remodel-banner { max-width: var(--max); margin: 26px auto 0; padding: 0 24px; }
+  .remodel-banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; background: linear-gradient(135deg, #0e2036 0%, #243b55 100%); color: #ffffff; border-radius: 18px; padding: 22px 24px; box-shadow: 0 14px 34px rgba(14, 32, 54, .16); }
+  .remodel-banner-eyebrow { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .remodel-banner h2 { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(22px, 2.6vw, 28px); line-height: 1.18; color: #ffffff; }
+  .remodel-banner p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #dbe4ef; max-width: 760px; }
+  .remodel-banner .btn-cta { width: auto; flex: none; background: var(--gold); color: var(--navy); padding: 12px 18px; }
+  .remodel-banner .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  @media (max-width: 560px) { .remodel-banner { padding: 0 14px; } .remodel-banner-inner { padding: 18px 16px; } .remodel-banner .btn-cta { width: 100%; } }
 </style>
 </head>
 <body>
@@ -1054,6 +1064,18 @@
     </div>
   </div>
 
+  <!-- ===================== FREE REMODEL CALCULATOR ===================== -->
+  <aside class="remodel-banner" aria-label="Free home remodel change order calculator">
+    <div class="remodel-banner-inner">
+      <div>
+        <p class="remodel-banner-eyebrow">New free tool · home remodel</p>
+        <h2>Planning a home remodel? Track change orders before they change your budget.</h2>
+        <p>The free <strong>Home Remodel Change Order &amp; Contingency Calculator</strong> shows only approved change orders in your revised budget, with pending and disputed items kept in open exposure — plus contingency reserve left, contingency burn % and a copyable written approval summary.</p>
+      </div>
+      <a class="btn-cta" href="remodel-change-order-calculator/">Open the remodel calculator <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+
   <!-- ===================== TOOLKIT CTA ===================== -->
   <section class="toolkit-section" id="toolkit" aria-labelledby="toolkit-title">
     <div class="section-inner">
@@ -1150,6 +1172,7 @@
       </span>
       <nav class="footer-links" aria-label="Products">
         <a href="guides/">Guides</a>
+        <a href="remodel-change-order-calculator/">Remodel calculator</a>
         <a href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Free screening checklist</a>
         <a href="https://stayledger.gumroad.com/l/str-tax-deal-quick-check-kit" target="_blank" rel="noopener noreferrer">$5 Quick-Check Kit</a>
         <a href="https://stayledger.gumroad.com/l/short-term-rental-investor-spreadsheet-bundle?code=LAUNCH25" target="_blank" rel="noopener noreferrer">$79 Complete Bundle</a>
