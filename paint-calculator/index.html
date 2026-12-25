@@ -1,0 +1,1834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Paint Calculator — How Much Paint Do I Need? | StayLedger</title>
+<meta name="description" content="Free paint quantity calculator: enter room length, width and height, doors and windows, coats and coverage to get paintable area, gallons or litres needed, and the cans to buy (1-gal/5-gal or 1 L/5 L). Room-by-room, with ceiling, primer, waste buffer and optional cost estimate. No sign-up.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e2036">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/paint-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StayLedger">
+<meta property="og:title" content="Free Paint Calculator — How Much Paint Do I Need?">
+<meta property="og:description" content="Room-by-room paint quantity calculator: paintable area, paint needed with a waste buffer, recommended 1-gal/5-gal or 1 L/5 L cans, primer and optional cost. Free, no sign-up.">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/paint-calculator/">
+<meta property="og:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Paint Calculator — How Much Paint Do I Need?">
+<meta name="twitter:description" content="Enter room size, doors, windows and coats to get paintable area, paint needed and cans to buy (1-gal/5-gal or 1 L/5 L). Free and browser-only.">
+<meta name="twitter:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23e9c46a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%232a9d8f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Paint Quantity Calculator",
+  "url": "https://sin20261225-sudo.github.io/stayledger-calculator/paint-calculator/",
+  "description": "A free browser-based paint quantity calculator. Enter room length, width and wall height in feet or metres, doors and windows, coats, coverage per gallon or litre, optional ceiling and primer; see paintable area, paint needed with a waste buffer, cans to buy (1-gal/5-gal or 1 L/5 L) and an optional cost estimate, then copy or print a summary.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Room-by-room or single-room inputs",
+    "Feet/gallons or metres/litres toggle with automatic unit conversion",
+    "Doors and windows deducted with editable standard areas",
+    "1, 2 or 3 coats per room",
+    "Optional ceiling and primer coat per room",
+    "Editable paint coverage per gallon or litre with a clearly labelled planning default",
+    "Editable waste / touch-up buffer",
+    "Paintable area, paint needed, rounded-up cans and 1-gal/5-gal or 1 L/5 L container suggestion",
+    "Optional DIY cost estimate",
+    "Copy or print a plain-text paint quantity summary",
+    "Runs in the browser with no account, no cookies and no tracking"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sin20261225-sudo.github.io/stayledger-calculator/assets/stayledger-logo.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How much paint do I need for a room?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a rectangular room, multiply the perimeter (2 × (length + width)) by the wall height, subtract the area of the doors and windows, add the ceiling if you are painting it, multiply by the number of coats and divide by the paint's coverage per gallon or litre. Then add a 5–15% buffer for waste. Example: a 14 × 12 ft room with 8 ft walls, one door and two windows has 366 sq ft of paintable wall; two coats at 350 sq ft per gallon is 2.09 gal, or 2.30 gal with a 10% buffer — buy 3 gallons."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the typical paint coverage per gallon or litre?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many wall paints are labelled at roughly 300–400 sq ft per gallon (about 8–12 m² per litre) per coat. Coverage changes with the product, colour, surface texture and how you apply it, so enter the figure printed on your paint can label for a better estimate. The calculator's 350 sq ft/gal (10 m²/L) figure is only a planning default."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many coats of paint should I calculate?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Two coats is a common planning default for a colour change or a fresh room. One coat may be enough when repainting a similar colour; three or more can be needed when going from dark to light or when priming bare or patched surfaces. Use the 1 / 2 / 3 selector on each room."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I subtract doors and windows from the wall area?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The calculator deducts the door and window counts you enter, using the standard areas set in step 1 (defaults: 20 sq ft per door and 15 sq ft per window, or 1.9 m² and 1.4 m² in metric). Door faces, frames, baseboards and other trim are not included in the wall area."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much extra paint should I add for waste?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A buffer of 5–15% — 10% is the default here — covers roller loss, cutting in, touch-ups and small measurement errors. Textured walls, new drywall and deep colours can absorb more, so check the label guidance and keep a small labelled jar of each colour for later touch-ups."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the calculator suggest which cans to buy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It rounds the calculated need up to whole gallons or litres — never down — and shows a practical mix, such as 1 × 5 gal + 1 × 1 gal, next to the same volume in single-gallon cans. In metric it suggests 5 L and 1 L cans. A 5-gallon or 5-litre can holds one colour and finish only, so buy single cans room by room when rooms get different colours."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the calculator handle ceilings and primer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Tick 'Include ceiling' to add length × width to a room, and tick 'Add primer coat' to estimate one primer coat on that room's walls and ceiling. Primer is calculated with the same coverage figure and waste buffer as paint, so if your primer label gives a different spread rate, treat the primer figure as a planning estimate only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this paint calculator accurate? Is my data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is a planning estimate based only on the numbers you enter: real coverage depends on the paint, surface and application, so always check your paint can label. Everything runs in your browser — no sign-up, no cookies, no tracking — and nothing you type is sent or stored."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "StayLedger Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Paint Quantity Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/paint-calculator/"
+    }
+  ]
+}
+</script>
+<style>
+
+
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #7fb9f0; outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header (same as calculator) ---------- */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; white-space: nowrap; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--teal-ink); }
+  .site-nav a.nav-cta {
+    background: var(--navy); color: #ffffff; padding: 8px 13px; border-radius: 10px;
+  }
+  .site-nav a.nav-cta:hover { background: var(--navy-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff; padding: 46px 24px 88px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; margin: 0 0 16px; max-width: 780px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: #b8c6d8; margin: 0 0 18px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 12px 15px;
+    color: #f6edd8; font-size: 13.5px; line-height: 1.55;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Article shell ---------- */
+  .article-wrap { max-width: 920px; margin: -44px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+  .toc {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 22px 14px; box-shadow: var(--shadow); margin: 0 0 16px;
+  }
+  .toc-title {
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal-ink);
+  }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; font-size: 14px; font-weight: 700; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .article-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 34px 40px 38px;
+  }
+  .article-card h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.22;
+    color: var(--navy); margin: 42px 0 12px; letter-spacing: -0.01em; scroll-margin-top: 78px;
+  }
+  .article-card h2:first-child { margin-top: 0; }
+  .hnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin-right: 10px; border-radius: 9px;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; vertical-align: 3px;
+  }
+  .article-card h3 { font-size: 19px; color: var(--navy); margin: 26px 0 8px; line-height: 1.3; }
+  .article-card h4 { font-size: 15.5px; color: var(--navy); margin: 18px 0 6px; }
+  .article-card p, .article-card li { font-size: 16px; line-height: 1.72; }
+  .article-card p { margin: 0 0 14px; }
+  .article-card ul, .article-card ol { margin: 0 0 16px; padding-left: 22px; }
+  .article-card li { margin: 6px 0; }
+  .article-card strong { color: var(--navy); }
+  .article-card a { color: var(--teal-ink); font-weight: 600; }
+  .article-card code { overflow-wrap: anywhere; }
+  .lede { font-size: 17.5px !important; color: var(--navy-muted); }
+
+  /* Callouts */
+  .callout {
+    margin: 18px 0 22px; padding: 13px 16px; border-radius: 14px;
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: #5a3b00;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout p { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p:last-child { margin: 0; }
+  .callout .label {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink);
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #0b4a44; }
+  .callout.teal .label { color: var(--teal-ink); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: #6e2116; }
+  .callout.red .label { color: var(--red-ink); }
+  .callout.red strong, .callout.teal strong { color: inherit; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line);
+    border-radius: 14px; background: #ffffff;
+  }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  table.data th {
+    background: #f3f6f9; color: var(--navy); font-size: 11.5px; letter-spacing: .05em;
+    text-transform: uppercase; text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 10px 12px; border-bottom: 1px solid #edf1f6; vertical-align: top; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th.num { text-align: right; }
+  table.data tr.total td { font-weight: 800; color: var(--navy); background: #f8fafc; }
+  table.data td.cat { font-weight: 800; color: var(--navy); }
+  table.data td.pos { color: var(--teal-ink); font-weight: 800; }
+  table.data td.neg { color: var(--red-ink); font-weight: 800; }
+  .table-note { margin: -12px 0 22px; font-size: 12.5px; color: var(--muted); }
+
+  /* Numbered category list */
+  ol.cats { list-style: none; margin: 8px 0 20px; padding: 0; counter-reset: cat; }
+  ol.cats li {
+    position: relative; padding: 10px 0 10px 46px; margin: 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+    counter-increment: cat;
+  }
+  ol.cats li:last-child { border-bottom: none; }
+  ol.cats li::before {
+    content: counter(cat); position: absolute; left: 0; top: 11px;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  ol.cats li.capital::before { background: var(--gold-soft); border-color: #ecd9a8; color: var(--gold-ink); }
+  ol.cats .cat-name { font-weight: 800; color: var(--navy); }
+  ol.cats .cat-doc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* Metric formula cards */
+  .formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+  .formula {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  }
+  .formula .f-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  .formula .f-eq { display: block; margin: 6px 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+  .formula .f-val { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .formula .f-note { font-size: 12px; color: var(--muted); }
+
+  /* Step / checklist list */
+  .check-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 9px 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px;
+    border: 2px solid var(--teal); background: var(--teal-soft); display: inline-block;
+  }
+  .check-list strong { color: var(--navy); }
+
+  /* Month close grid */
+  .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+  .month-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+    background: #f8fafc; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .month-chip::after {
+    content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+    border: 2px solid var(--teal); background: var(--teal-soft);
+  }
+
+  /* Folder tree */
+  .folder-tree {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 14px;
+    background: var(--navy); color: #dbe4ef; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .folder-tree .dir { color: var(--gold); font-weight: 700; }
+  .folder-tree .cmt { color: #9fb0c5; }
+
+  /* Two-up cards */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .mini-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini-card h4 { margin: 0 0 6px; }
+  .mini-card p, .mini-card li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .mini-card ul { padding-left: 18px; margin: 0; }
+
+  /* Guide cards on hub */
+  .guide-list { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 8px; }
+  .guide-card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .guide-card:hover { transform: translateY(-2px); border-color: #b9dcd6; box-shadow: 0 14px 30px rgba(14, 32, 54, .10); }
+  .guide-card .g-tag {
+    display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .guide-card h2 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.22;
+    color: var(--navy);
+  }
+  .guide-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .guide-card .g-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .guide-card .g-more { color: var(--teal-ink); font-weight: 800; font-size: 14px; }
+  .guide-card .g-more::after { content: " →"; }
+
+  /* FAQ */
+  .faq-block { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .faq-block h2 { margin-top: 0 !important; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .faq-item { background: #fbfcfe; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 17px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 17px 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; font-size: 14.5px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  .article-disclaimer {
+    margin-top: 34px; padding: 15px 17px; border-radius: 14px;
+    background: #f3f6f9; border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.65; color: var(--muted);
+  }
+  .article-disclaimer p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; }
+  .article-disclaimer p:last-child { margin: 0; }
+
+  /* ---------- CTA / toolkit ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 52px 24px; }
+  .cta-inner { max-width: 1040px; margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 760px; margin-bottom: 24px; }
+  .toolkit-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #0e2036 0%, #243b55 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 32, 54, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dbe4ef; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #b8c6d8; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(233, 196, 106, .16); border: 1px dashed rgba(233, 196, 106, .7);
+    color: #f6e3b4; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(233, 196, 106, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #b8c6d8; }
+
+  /* ---------- Footer (same as calculator) ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-card { padding: 24px 18px 26px; }
+    .article-card p, .article-card li { font-size: 15.5px; }
+    .article-wrap { padding: 0 14px; margin-top: -40px; }
+    .toc { padding: 14px 16px 12px; }
+    table.stack { display: block; }
+    table.stack thead { display: none; }
+    table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 12px 8px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: none; }
+    table.stack td {
+      border: none; padding: 3px 0; display: grid; grid-template-columns: 38% minmax(0, 1fr);
+      align-items: baseline; gap: 2px 12px; text-align: left; font-size: 13.5px; line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    table.stack td::before {
+      content: attr(data-label); text-align: left; font-weight: 800;
+      color: var(--navy); font-size: 12px; letter-spacing: .02em; overflow-wrap: normal;
+    }
+    table.stack td:first-child {
+      display: block; text-align: left; font-weight: 800; color: var(--navy);
+      font-size: 14.5px; padding-bottom: 5px;
+    }
+    table.stack td:first-child::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub { display: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .site-nav { gap: 13px; font-size: 13px; }
+    .site-nav a.nav-cta { padding: 7px 10px; }
+    .hero { padding: 34px 16px 78px; }
+    .hero-lead { font-size: 16px; margin-bottom: 14px; }
+    .sample-notice { padding: 10px 11px; font-size: 12.5px; gap: 8px; }
+    .sample-notice .pill { font-size: 9.5px; padding: 3px 6px; }
+    .article-card h2 { margin-top: 34px; }
+    .hnum { width: 26px; height: 26px; font-size: 12.5px; margin-right: 8px; vertical-align: 2px; }
+    .toolkit-section { padding: 40px 16px; margin-top: 34px; }
+    .tool-card { padding: 20px; }
+    .guide-card { padding: 18px 16px; }
+    .guide-card h2 { font-size: 20px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .folder-tree { font-size: 11.5px; padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .site-nav { gap: 10px; font-size: 12.5px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  
+/* ---------- Home Remodel Change Order & Contingency Calculator (added 2026-12-25) ---------- */
+  .calculator-wrap { max-width: var(--max); margin: -44px auto 0; padding: 0 24px; position: relative; z-index: 2; }
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .calc-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 22px 20px; min-width: 0; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .panel-title { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 25px); line-height: 1.2; color: var(--navy); letter-spacing: -.01em; }
+  .step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink); font-family: var(--font-sans); font-size: 14px; font-weight: 800; }
+  .panel-sub { margin: 8px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .panel-sub strong { color: var(--navy); }
+  .sample-tag { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-ink); background: var(--gold-soft); border: 1px solid #ecd9a8; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .field label { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .field-hint { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .unit-field { position: relative; display: flex; align-items: center; min-width: 0; }
+  .unit-field input { width: 100%; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 34px 0 12px; font: inherit; font-size: 16px; font-weight: 700; color: var(--navy); background: #fff; font-variant-numeric: tabular-nums; }
+  .unit-field .cur { position: absolute; font-weight: 800; font-size: 15px; color: var(--muted); pointer-events: none; }
+  .unit-field .suffix { right: 12px; }
+  .unit-field .prefix { left: 12px; }
+  .unit-field .prefix:not([hidden]) ~ input { padding-left: 28px; }
+  .unit-field input:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .unit-field .cur[hidden] { display: none; }
+
+  .seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #eef2f6; }
+  .seg button { border: 0; background: transparent; padding: 6px 11px; border-radius: 7px; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--muted); cursor: pointer; line-height: 1.2; }
+  .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .seg button:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 1px; }
+
+  .co-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.15; }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal-ink); }
+  .btn-ghost:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 1px; }
+
+  .co-list { border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; margin: 0 0 0; background: #fbfcfe; }
+  .co-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 38px; grid-template-areas: "desc desc desc del" "src amt status del"; gap: 6px 10px; align-items: end; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .co-row:last-child { border-bottom: none; }
+  .co-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .co-cell.desc { grid-area: desc; }
+  .co-cell.src { grid-area: src; }
+  .co-cell.amt { grid-area: amt; }
+  .co-cell.status { grid-area: status; }
+  .co-mini { display: block; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .co-del { grid-area: del; align-self: end; }
+  .co-cell input, .co-cell select { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; min-width: 0; }
+  .co-cell input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; padding-right: 8px; }
+  .co-cell input:focus-visible, .co-cell select:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .co-cell input::placeholder { color: #9aabc0; font-weight: 500; }
+  .co-del { width: 38px; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--red-ink); font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; }
+  .co-del:hover { background: var(--red-soft); border-color: #e3b8b0; }
+  .co-add { margin-top: 14px; }
+
+  .stat-main { background: linear-gradient(160deg, #0e2036 0%, #243b55 100%); border-radius: 16px; padding: 18px 18px 16px; color: #fff; }
+  .stat-main .s-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .stat-main .s-value { font-family: var(--font-display); font-size: clamp(36px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .stat-main .s-sub { margin-top: 5px; font-size: 12.5px; color: #b8c6d8; line-height: 1.45; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+  .stat .s-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .stat .s-value { font-size: clamp(21px, 2.4vw, 25px); font-weight: 800; color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -.015em; line-height: 1.15; }
+  .stat .s-sub { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.42; overflow-wrap: anywhere; }
+  .stat.neg .s-value { color: var(--red-ink); }
+
+  .burn-row { margin-top: 14px; }
+  .burn-top { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .burn-bar { height: 10px; margin-top: 6px; border-radius: 999px; background: #e8eef5; overflow: hidden; }
+  .burn-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), #4bb5a7); transition: width .2s ease; }
+  .burn-fill.high { background: linear-gradient(90deg, #d99a2b, var(--gold)); }
+  .burn-fill.over { background: linear-gradient(90deg, #b3402f, #d0604f); }
+  .worst-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--navy-muted); }
+  .badge-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .warn-badge { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #ecc6bf; background: var(--red-soft); color: #6e2116; font-size: 13px; line-height: 1.45; font-weight: 600; }
+  .warn-badge[hidden] { display: none; }
+  .warn-badge.caution { border-color: #ecd9a8; background: var(--gold-soft); color: #5f4200; }
+  .warn-badge .w-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: #b3402f; color: #fff; font-size: 12px; font-weight: 800; line-height: 1; }
+  .warn-badge.caution .w-icon { background: #a06a00; }
+  .warn-badge strong { color: inherit; font-weight: 800; }
+  .line-note { margin: 14px 0 0; }
+
+  .summary-text { margin: 2px 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--navy); color: #dbe4ef; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow: auto; }
+  .btn-copy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-copy:hover { background: var(--teal-ink); }
+  .btn-copy:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 2px; }
+  .copy-status { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: var(--teal-ink); text-align: center; }
+
+  .cta-linklist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .cta-linklist li { font-size: 13.5px; line-height: 1.45; }
+  .cta-linklist a { font-weight: 800; color: var(--teal-ink); }
+
+  .faq-section { max-width: 1040px; margin: 0 auto; padding: 50px 24px 60px; }
+  .faq-section .toolkit-head { margin-bottom: 6px; }
+  .faq-section .faq-list { max-width: none; margin-top: 14px; }
+
+  @media (max-width: 960px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .co-row { gap: 6px 8px; }
+    .co-list { padding: 0 12px; }
+  }
+  @media (max-width: 560px) {
+    .calculator-wrap { padding: 0 14px; margin-top: -40px; }
+    .panel { padding: 18px 16px 16px; border-radius: 16px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .faq-section { padding: 36px 16px 44px; }
+  }
+  @media (max-width: 380px) {
+    .stat-grid { grid-template-columns: 1fr; }
+  }
+
+
+
+  /* ---------- Free Paint Quantity Calculator (added 2026-12-25) ---------- */
+  .room-list { display: flex; flex-direction: column; gap: 12px; margin: 2px 0 0; }
+  .room-card { border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe; padding: 14px 14px 12px; min-width: 0; }
+  .room-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .room-name { flex: 1 1 auto; min-width: 0; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 800; color: var(--navy); background: #fff; }
+  .room-name::placeholder { color: #9aabc0; font-weight: 600; }
+  .room-name:focus-visible, .room-cell input:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .room-del { flex: none; width: 40px; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--red-ink); font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; }
+  .room-del:hover { background: var(--red-soft); border-color: #e3b8b0; }
+  .room-del:disabled { opacity: .35; cursor: default; background: #fff; }
+  .room-dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .room-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .room-mini { display: block; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .room-cell input { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; text-align: right; font-variant-numeric: tabular-nums; min-width: 0; }
+  .room-cell input::placeholder { color: #9aabc0; font-weight: 500; }
+  .room-coats { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .seg-coats { display: flex; width: 100%; height: 42px; padding: 3px; }
+  .seg-coats button { flex: 1 1 0; height: 34px; padding: 0; font-size: 13px; }
+  .room-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 2px 0 8px; }
+  .chk { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; line-height: 1.3; }
+  .chk input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--teal); }
+  .room-line { margin: 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .room-line strong { color: var(--navy); }
+
+  .stat .s-value.sm { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.25; }
+  .breakdown-wrap { margin-top: 14px; }
+  .breakdown-title { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  table.breakdown { font-size: 13px; }
+  table.breakdown th { padding: 8px 9px; }
+  table.breakdown td { padding: 8px 9px; }
+  table.breakdown td.rm { font-weight: 800; color: var(--navy); }
+  table.breakdown td.num { white-space: nowrap; }
+
+  .guide-wrap { max-width: 920px; margin: 46px auto 0; padding: 0 24px; }
+  .btn-copy.btn-print { margin-top: 8px; background: #ffffff; color: var(--teal-ink); border: 1.5px solid var(--teal); }
+  .btn-copy.btn-print:hover { background: var(--teal-soft); }
+
+  /* ---------- Paint calculator print view ---------- */
+  @media print {
+    .site-header, .hero, .skip-link, .toolkit-section, .guide-wrap, .faq-section, .site-footer, .no-print { display: none !important; }
+    body { background: #ffffff; }
+    .calculator-wrap { max-width: none; margin: 0; padding: 0; }
+    .calc-grid { display: block; }
+    .calc-inputs { display: none !important; }
+    .calc-col { display: block; }
+    .panel { box-shadow: none; border: none; padding: 0 0 14px; border-radius: 0; }
+    .panel + .panel { border-top: 1px solid #cfd8e3; padding-top: 14px; }
+    .step-num { display: none; }
+    .stat-main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary-text { max-height: none; overflow: visible; white-space: pre-wrap; }
+    .btn-copy { display: none !important; }
+    .copy-status { display: none !important; }
+  }
+  @media (max-width: 560px) {
+    .room-card { padding: 12px 10px 10px; }
+    .room-dims { gap: 6px; }
+    .room-cell input { padding: 0 6px; font-size: 14px; }
+    .seg-coats button { font-size: 12.5px; }
+    table.breakdown th, table.breakdown td { padding: 8px 7px; }
+    .guide-wrap { padding: 0 14px; margin-top: 34px; }
+  }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark"><rect width="40" height="40" rx="10" fill="#0e2036"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#2a9d8f"></rect></svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">Paint Calculator</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../">Calculator</a>
+      <a href="../guides/">Guides</a>
+      <a href="../#toolkit">Toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Free paint quantity calculator</p>
+      <h1>How much paint do you need? <span class="accent">Plan your cans before you buy.</span></h1>
+      <p class="hero-lead">Enter each room&rsquo;s length, width and wall height, count the doors and windows, and choose your coats. The calculator shows the paintable area, the paint needed with a waste buffer, and the cans to buy in gallons or litres &mdash; with optional ceiling, primer and cost estimate. Free, no sign-up, and nothing you type leaves this browser tab.</p>
+      <div class="hero-meta"><span>Updated Dec 25, 2026 &middot; Free &middot; Runs in your browser &middot; Feet/gallons or metres/litres</span></div>
+      <div class="sample-notice" role="note">
+        <span class="pill">Sample</span>
+        <p><strong>Fictional sample rooms.</strong> The rooms below start as a made-up example (a living room and a bedroom). Replace them with your own measurements; results are planning estimates based only on what you enter.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="calculator-wrap" id="calculator">
+    <div class="calc-grid">
+
+      <div class="calc-col calc-inputs">
+        <!-- ===================== 1. UNITS & COVERAGE ===================== -->
+        <section class="panel" aria-labelledby="settings-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="settings-title"><span class="step-num">1</span>Units &amp; paint settings</h2>
+            <div class="seg" role="group" aria-label="Measurement system">
+              <button type="button" id="seg-imperial" aria-pressed="true">Feet &middot; gal</button>
+              <button type="button" id="seg-metric" aria-pressed="false">Metres &middot; L</button>
+            </div>
+          </div>
+          <p class="panel-sub">Pick your measurement system &mdash; room sizes, coverage and can sizes switch together. <strong>Coverage is a planning default only</strong>, so always check your paint can label.</p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="in-coverage">Coverage per <span class="lbl-vol">gallon</span></label>
+              <div class="unit-field">
+                <input id="in-coverage" type="number" inputmode="decimal" min="0" step="10" value="350" autocomplete="off">
+                <span class="cur suffix" id="suffix-coverage" aria-hidden="true">sq ft/gal</span>
+              </div>
+              <p class="field-hint" id="hint-coverage">Planning default: 350 sq ft per gallon. Many wall paints list roughly 300&ndash;400 sq ft per gallon per coat &mdash; your can label wins.</p>
+            </div>
+            <div class="field">
+              <label for="in-waste">Extra waste / touch-up buffer</label>
+              <div class="unit-field">
+                <input id="in-waste" type="number" inputmode="decimal" min="0" max="30" step="1" value="10" autocomplete="off">
+                <span class="cur suffix" aria-hidden="true">%</span>
+              </div>
+              <p class="field-hint">Added on top of the calculated paint need for roller loss, cutting in and touch-ups. A common planning range is 5&ndash;15%.</p>
+            </div>
+            <div class="field">
+              <label for="in-door-area">Default area per door</label>
+              <div class="unit-field">
+                <input id="in-door-area" type="number" inputmode="decimal" min="0" step="0.5" value="20" autocomplete="off">
+                <span class="cur suffix" id="suffix-door" aria-hidden="true">sq ft</span>
+              </div>
+              <p class="field-hint" id="hint-door">20 sq ft is a typical interior door (3 ft &times; 6 ft 8 in). Edit if yours is larger or smaller.</p>
+            </div>
+            <div class="field">
+              <label for="in-window-area">Default area per window</label>
+              <div class="unit-field">
+                <input id="in-window-area" type="number" inputmode="decimal" min="0" step="0.5" value="15" autocomplete="off">
+                <span class="cur suffix" id="suffix-window" aria-hidden="true">sq ft</span>
+              </div>
+              <p class="field-hint" id="hint-window">15 sq ft is a typical window (3 ft &times; 5 ft). Edit if yours is larger or smaller.</p>
+            </div>
+            <div class="field">
+              <label for="in-price-paint">Paint price per <span class="lbl-vol">gallon</span> (optional)</label>
+              <div class="unit-field">
+                <span class="cur prefix" aria-hidden="true">$</span>
+                <input id="in-price-paint" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 40" autocomplete="off">
+              </div>
+              <p class="field-hint" id="hint-price-paint">For a DIY cost estimate. Uses the rounded-up cans and the same price per gallon for any can size.</p>
+            </div>
+            <div class="field">
+              <label for="in-price-primer">Primer price per <span class="lbl-vol">gallon</span> (optional)</label>
+              <div class="unit-field">
+                <span class="cur prefix" aria-hidden="true">$</span>
+                <input id="in-price-primer" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 25" autocomplete="off">
+              </div>
+              <p class="field-hint">Only used when a room has &ldquo;Add primer coat&rdquo; ticked.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 2. ROOMS ===================== -->
+        <section class="panel" aria-labelledby="rooms-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="rooms-title"><span class="step-num">2</span>Rooms</h2>
+            <div class="co-tools">
+              <button type="button" class="btn-ghost" id="btn-sample">Reset sample</button>
+            </div>
+          </div>
+          <p class="panel-sub">Enter each room&rsquo;s <strong>length, width and wall height</strong> (decimals welcome &mdash; 10.5 ft = 10 ft 6 in). Door and window counts are deducted from the wall area. Leave one room for a single-room estimate, or add rooms to total a whole project.</p>
+
+          <div id="room-list" class="room-list"></div>
+          <button type="button" class="btn-ghost co-add" id="btn-add-room">+ Add room</button>
+        </section>
+      </div>
+
+      <div class="calc-col">
+        <!-- ===================== 3. RESULTS ===================== -->
+        <section class="panel results-panel" aria-labelledby="res-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="res-title"><span class="step-num">3</span>Paint quantity</h2>
+            <span class="sample-tag" id="res-units-tag">Imperial &middot; ft / gal</span>
+          </div>
+
+          <div aria-live="polite">
+            <div class="stat-main">
+              <div class="s-label">Cans to buy (rounded up)</div>
+              <div class="s-value" id="out-buy">6 gal</div>
+              <div class="s-sub" id="out-buy-sub">5.22 gal needed incl. 10% waste &middot; rounded up to whole gallons</div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="s-label">Paintable area</div>
+                <div class="s-value" id="out-area">831 sq ft</div>
+                <div class="s-sub" id="out-area-sub">Walls 699 sq ft &middot; Ceilings 132 sq ft</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Paint needed (incl. waste)</div>
+                <div class="s-value" id="out-need">5.22 gal</div>
+                <div class="s-sub" id="out-need-sub">before waste: 4.75 gal &middot; 2 coats</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Recommended cans</div>
+                <div class="s-value sm" id="out-cans">1 &times; 5 gal + 1 &times; 1 gal</div>
+                <div class="s-sub" id="out-cans-sub">or 6 &times; 1 gal &mdash; same volume</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Primer (1 coat)</div>
+                <div class="s-value" id="out-primer">2 gal</div>
+                <div class="s-sub" id="out-primer-sub">1.46 gal incl. 10% waste for 465 sq ft (1 coat)</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Openings deducted</div>
+                <div class="s-value" id="out-open">85 sq ft</div>
+                <div class="s-sub" id="out-open-sub">2 doors &times; 20 sq ft + 3 windows &times; 15 sq ft</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Estimated paint cost</div>
+                <div class="s-value" id="out-cost">&mdash;</div>
+                <div class="s-sub" id="out-cost-sub">Enter a price per gallon to estimate</div>
+              </div>
+            </div>
+
+            <div class="badge-stack">
+              <div class="warn-badge caution" id="warn-five" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-five-text"></span>
+              </div>
+              <div class="warn-badge" id="warn-open" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-open-text"></span>
+              </div>
+            </div>
+
+            <div class="breakdown-wrap">
+              <p class="breakdown-title">Room by room</p>
+              <div class="table-wrap">
+                <table class="data stack breakdown">
+                  <thead>
+                    <tr><th>Room</th><th class="num">Area</th><th class="num">Paint</th><th class="num">Buy</th></tr>
+                  </thead>
+                  <tbody id="breakdown-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="table-note line-note">Planning estimate only &mdash; actual coverage varies by paint, colour, surface and application. Check the paint can label. Not construction, financial or legal advice.</p>
+        </section>
+
+        <!-- ===================== 4. COPY / PRINT SUMMARY ===================== -->
+        <section class="panel" aria-labelledby="sum-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="sum-title"><span class="step-num">4</span>Copy or print your paint list</h2>
+          </div>
+          <p class="panel-sub">A plain-text summary of the rooms, settings, areas, cans to buy and optional cost &mdash; ready to paste into a note, send to whoever is buying materials, or print and take to the store.</p>
+          <pre class="summary-text" id="summary-text" aria-label="Paint quantity summary preview"></pre>
+          <button type="button" class="btn-copy no-print" id="btn-copy">Copy paint summary</button>
+          <button type="button" class="btn-copy btn-print no-print" id="btn-print">Print this summary</button>
+          <p class="copy-status no-print" id="copy-status" aria-live="polite"></p>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== TOOLKIT CTA ===================== -->
+  <section class="toolkit-section" id="tools" aria-labelledby="tools-title">
+    <div class="cta-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit for home projects</p>
+        <h2 id="tools-title">Keep the paint list, budget and receipts in one place.</h2>
+        <p>This paint calculator is free and stays that way. When the project grows into a full remodel, these StayLedger downloads pick up where the calculator stops.</p>
+      </div>
+
+      <!-- UPCOMING PRODUCT SLOT (swap in when live on Gumroad):
+           - Paint & Finish Log - $5.99 (launch $4.49): the paid companion to this calculator
+             (room, surface, colour name, code, sheen, leftover amount, touch-up record).
+           - Homeowner Punch List & Final Walkthrough Checklist - $6.99 (launch $5.24).
+           Add a .tool-card block below (or replace the free-kit card) with the real Gumroad link. -->
+
+      <div class="toolkit-grid">
+        <article class="tool-card featured">
+          <span class="tool-tag">8-tab tracker &middot; $14</span>
+          <h3>Home Renovation &amp; Remodel Budget Tracker</h3>
+          <p class="tool-desc">An 8-tab spreadsheet for Microsoft Excel &amp; Google Sheets: Start Here, Dashboard (12 cards, 2 charts), Room Budget, Expense Log, Change Orders, Contractor Bids, Selections &amp; Paint and Remodel Checklist &mdash; 1,400+ built-in formulas. Includes a fictional sample workbook, a blank workbook and a 4-page Quick-Start Guide (PDF).</p>
+          <div class="tool-price"><span class="amount">$14</span><span class="price-note">$10.50 with code REMODEL25</span></div>
+          <p class="promo-note">Launch offer: use code <code>REMODEL25</code> at checkout for 25% off &mdash; $10.50 instead of $14 (first 10 buyers).</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/home-renovation-remodel-budget-tracker?code=REMODEL25" target="_blank" rel="noopener noreferrer">Get the Remodel Budget Tracker <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad &middot; planning template only, not advice.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free &middot; $0 download</span>
+          <h3>Free Rental Tax &amp; Deal Starter Kit</h3>
+          <p class="tool-desc">Start with the 56-point Rental Deal Screening Checklist (free 3-page PDF) and our plain-English bookkeeping guides &mdash; a practical starting point for hosts, landlords and small rental investors. Useful if a remodel or a new property is part of your plan.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Get the free Starter Kit <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Delivered through Gumroad at $0 &middot; educational tool only.</p>
+          <ul class="cta-linklist" style="margin-top:12px">
+            <li><a href="../remodel-change-order-calculator/">Free Remodel Change Order &amp; Contingency Calculator <span aria-hidden="true">→</span></a></li>
+            <li><a href="../guides/">Free home &amp; rental guides <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GUIDE ===================== -->
+  <section class="guide-wrap" id="how-it-works" aria-labelledby="guide-title">
+    <article class="article-card">
+      <h2 id="guide-title">How to calculate how much paint you need</h2>
+      <p class="lede">Paint quantity comes down to one idea: find the paintable area, multiply by the number of coats, divide by the coverage printed on your can, then add a small waste buffer. Every number in the calculator above is that formula, applied room by room.</p>
+
+      <h3>The six-step paint quantity formula</h3>
+      <div class="formula-grid">
+        <div class="formula"><span class="f-label">1 &middot; Wall area</span><span class="f-eq">2 &times; (length + width) &times; height</span><span class="f-note">Room perimeter times the wall height.</span></div>
+        <div class="formula"><span class="f-label">2 &middot; Deduct openings</span><span class="f-eq">doors &times; door area + windows &times; window area</span><span class="f-note">Defaults: 20 sq ft per door (1.9 m&sup2;), 15 sq ft per window (1.4 m&sup2;). Edit to match yours.</span></div>
+        <div class="formula"><span class="f-label">3 &middot; Add the ceiling</span><span class="f-eq">length &times; width</span><span class="f-note">Only when the ceiling is included for that room.</span></div>
+        <div class="formula"><span class="f-label">4 &middot; Multiply by coats</span><span class="f-eq">paintable area &times; coats</span><span class="f-note">2 coats is a common planning default.</span></div>
+        <div class="formula"><span class="f-label">5 &middot; Divide by coverage</span><span class="f-eq">area &times; coats &divide; coverage per can</span><span class="f-note">Planning default: 350 sq ft/gal or 10 m&sup2;/L.</span></div>
+        <div class="formula"><span class="f-label">6 &middot; Add waste</span><span class="f-eq">paint &times; (1 + waste %)</span><span class="f-note">5&ndash;15% covers roller loss, cutting in and touch-ups.</span></div>
+      </div>
+
+      <h3>Worked example: a 14 &times; 12 ft living room</h3>
+      <p>Walls 8 ft high, one door and two windows, two coats, no ceiling:</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead><tr><th>Step</th><th class="num">Calculation</th><th class="num">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Wall area</td><td class="num" data-label="Calculation">2 &times; (14 + 12) &times; 8</td><td class="num" data-label="Result">416 sq ft</td></tr>
+            <tr><td>Openings</td><td class="num" data-label="Calculation">1 &times; 20 + 2 &times; 15</td><td class="num" data-label="Result">&minus;50 sq ft</td></tr>
+            <tr><td>Paintable wall</td><td class="num" data-label="Calculation">416 &minus; 50</td><td class="num" data-label="Result">366 sq ft</td></tr>
+            <tr><td>Two coats</td><td class="num" data-label="Calculation">366 &times; 2</td><td class="num" data-label="Result">732 sq ft</td></tr>
+            <tr><td>Paint needed</td><td class="num" data-label="Calculation">732 &divide; 350</td><td class="num" data-label="Result">2.09 gal</td></tr>
+            <tr class="total"><td>With 10% waste</td><td class="num" data-label="Calculation">2.09 &times; 1.10</td><td class="num" data-label="Result">2.30 gal &rarr; buy 3 &times; 1 gal</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Planning defaults used in this calculator</h3>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead><tr><th>Item</th><th class="num">Imperial</th><th class="num">Metric</th></tr></thead>
+          <tbody>
+            <tr><td>Coverage planning default</td><td class="num" data-label="Imperial">350 sq ft/gal</td><td class="num" data-label="Metric">10 m&sup2;/L</td></tr>
+            <tr><td>Typical label range for wall paint</td><td class="num" data-label="Imperial">roughly 300&ndash;400 sq ft/gal</td><td class="num" data-label="Metric">roughly 8&ndash;12 m&sup2;/L</td></tr>
+            <tr><td>Waste / touch-up buffer</td><td class="num" data-label="Imperial">5&ndash;15% (10% default)</td><td class="num" data-label="Metric">5&ndash;15% (10% default)</td></tr>
+            <tr><td>Interior door</td><td class="num" data-label="Imperial">20 sq ft</td><td class="num" data-label="Metric">1.9 m&sup2;</td></tr>
+            <tr><td>Window</td><td class="num" data-label="Imperial">15 sq ft</td><td class="num" data-label="Metric">1.4 m&sup2;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Planning defaults only &mdash; not a claim about any specific product. The number printed on your paint can label is the one to use.</p>
+
+      <h3>What changes how much paint you actually use</h3>
+      <ul>
+        <li><strong>Surface texture and porosity.</strong> Textured, porous or freshly patched drywall absorbs more paint; a primer coat on bare or patched surfaces usually evens it out.</li>
+        <li><strong>Colour change.</strong> Going from dark to light, or to a strong, saturated colour, can take an extra coat.</li>
+        <li><strong>How you apply it.</strong> Spraying loses more to overspray than rolling; a thicker roller nap holds and releases more paint.</li>
+        <li><strong>Conditions.</strong> Hot, dry or windy weather can make paint dry faster and go on thinner.</li>
+        <li><strong>Trim and door faces.</strong> This calculator deducts door and window openings from the wall area and does not add paint for door faces, frames, baseboards or crown moulding.</li>
+        <li><strong>Touch-ups later.</strong> Keep a small labelled jar of each colour &mdash; write the room, colour name, code, sheen and date on the lid so the next touch-up is easy.</li>
+      </ul>
+
+      <h3>Measuring tips for a better estimate</h3>
+      <ul>
+        <li>Measure room length and width at floor level, where the room is usually widest, and round up to the nearest 0.5 ft or 10 cm.</li>
+        <li>Measure wall height from floor to ceiling at the tallest point.</li>
+        <li>Count doors and windows per room; the calculator deducts them from that room&rsquo;s wall area.</li>
+        <li>Sloped or vaulted ceilings: tick &ldquo;Include ceiling&rdquo; and measure the ceiling as a rectangle, or add the sloped section to the wall area.</li>
+        <li>Painting several rooms the same colour? Add them as separate rooms and read the total cans at the top. For different colours, use each room&rsquo;s own can suggestion.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="toolkit-head">
+      <p class="section-eyebrow">Good to know</p>
+      <h2 id="faq-title">Paint quantity questions, answered.</h2>
+      <p>Eight questions people ask before buying paint for a room.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How much paint do I need for a room?</summary>
+        <div class="faq-a">
+          <p>For a rectangular room, multiply the perimeter (2 × (length + width)) by the wall height, subtract the area of the doors and windows, add the ceiling if you are painting it, multiply by the number of coats and divide by the paint's coverage per gallon or litre. Then add a 5–15% buffer for waste. Example: a 14 × 12 ft room with 8 ft walls, one door and two windows has 366 sq ft of paintable wall; two coats at 350 sq ft per gallon is 2.09 gal, or 2.30 gal with a 10% buffer — buy 3 gallons.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>What is the typical paint coverage per gallon or litre?</summary>
+        <div class="faq-a">
+          <p>Many wall paints are labelled at roughly 300–400 sq ft per gallon (about 8–12 m² per litre) per coat. Coverage changes with the product, colour, surface texture and how you apply it, so enter the figure printed on your paint can label for a better estimate. The calculator's 350 sq ft/gal (10 m²/L) figure is only a planning default.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How many coats of paint should I calculate?</summary>
+        <div class="faq-a">
+          <p>Two coats is a common planning default for a colour change or a fresh room. One coat may be enough when repainting a similar colour; three or more can be needed when going from dark to light or when priming bare or patched surfaces. Use the 1 / 2 / 3 selector on each room.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Should I subtract doors and windows from the wall area?</summary>
+        <div class="faq-a">
+          <p>Yes. The calculator deducts the door and window counts you enter, using the standard areas set in step 1 (defaults: 20 sq ft per door and 15 sq ft per window, or 1.9 m² and 1.4 m² in metric). Door faces, frames, baseboards and other trim are not included in the wall area.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much extra paint should I add for waste?</summary>
+        <div class="faq-a">
+          <p>A buffer of 5–15% — 10% is the default here — covers roller loss, cutting in, touch-ups and small measurement errors. Textured walls, new drywall and deep colours can absorb more, so check the label guidance and keep a small labelled jar of each colour for later touch-ups.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How does the calculator suggest which cans to buy?</summary>
+        <div class="faq-a">
+          <p>It rounds the calculated need up to whole gallons or litres — never down — and shows a practical mix, such as 1 × 5 gal + 1 × 1 gal, next to the same volume in single-gallon cans. In metric it suggests 5 L and 1 L cans. A 5-gallon or 5-litre can holds one colour and finish only, so buy single cans room by room when rooms get different colours.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Does the calculator handle ceilings and primer?</summary>
+        <div class="faq-a">
+          <p>Yes. Tick 'Include ceiling' to add length × width to a room, and tick 'Add primer coat' to estimate one primer coat on that room's walls and ceiling. Primer is calculated with the same coverage figure and waste buffer as paint, so if your primer label gives a different spread rate, treat the primer figure as a planning estimate only.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Is this paint calculator accurate? Is my data sent anywhere?</summary>
+        <div class="faq-a">
+          <p>It is a planning estimate based only on the numbers you enter: real coverage depends on the paint, surface and application, so always check your paint can label. Everything runs in your browser — no sign-up, no cookies, no tracking — and nothing you type is sent or stored.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e9c46a"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#0e2036" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#0e2036"></rect></svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../guides/">Guides</a>
+        <a href="../remodel-change-order-calculator/">Remodel calculator</a>
+        <a href="../">Rental Deal Calculator</a>
+        <a href="https://stayledger.gumroad.com/l/home-renovation-remodel-budget-tracker?code=REMODEL25" target="_blank" rel="noopener noreferrer">Remodel Tracker ($14)</a>
+        <a href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Free Starter Kit ($0)</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Planning and quantity estimate only &mdash; not construction, financial, tax or legal advice. Actual coverage varies by paint, product, colour, surface and application; always check the paint can label. All sample numbers are fictional and simplified. Results depend solely on the inputs you enter.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any paint manufacturer, retailer, software vendor, or government agency.</p>
+      <p>&copy; 2026 StayLedger. Free paint quantity calculator &amp; guides.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  'use strict';
+
+  var UNITS = {
+    imperial: {
+      key: 'imperial', label: 'Imperial \u00b7 ft / gal',
+      len: 'ft', area: 'sq ft', vol: 'gal', volPlural: 'gallons', covWord: 'gallon', covWordPlural: 'gallons',
+      covUnit: 'sq ft/gal', big: '5-gallon', small: '1-gallon', can5: '5 gal', can1: '1 gal', qt: 0.25,
+      covHint: 'Planning default: 350 sq ft per gallon. Many wall paints list roughly 300\u2013400 sq ft per gallon per coat \u2014 your can label wins.',
+      doorHint: '20 sq ft is a typical interior door (3 ft \u00d7 6 ft 8 in). Edit if yours is larger or smaller.',
+      windowHint: '15 sq ft is a typical window (3 ft \u00d7 5 ft). Edit if yours is larger or smaller.'
+    },
+    metric: {
+      key: 'metric', label: 'Metric \u00b7 m / L',
+      len: 'm', area: 'm\u00b2', vol: 'L', volPlural: 'litres', covWord: 'litre', covWordPlural: 'litres',
+      covUnit: 'm\u00b2/L', big: '5-litre', small: '1-litre', can5: '5 L', can1: '1 L', qt: null,
+      covHint: 'Planning default: 10 m\u00b2 per litre. Many wall paints list roughly 8\u201312 m\u00b2 per litre per coat \u2014 your can label wins.',
+      doorHint: '1.9 m\u00b2 is a typical interior door (about 20 sq ft). Edit if yours is larger or smaller.',
+      windowHint: '1.4 m\u00b2 is a typical window (about 15 sq ft). Edit if yours is larger or smaller.'
+    }
+  };
+
+  /* Fictional sample rooms (made-up example numbers, not any real home). */
+  var SAMPLE = {
+    imperial: {
+      coverage: 350, waste: 10, door: 20, window: 15,
+      rooms: [
+        { name: 'Living room', len: 14, wid: 12, hei: 8, doors: 1, wins: 2, coats: 2, ceiling: false, primer: false },
+        { name: 'Bedroom', len: 12, wid: 11, hei: 8, doors: 1, wins: 1, coats: 2, ceiling: true, primer: true }
+      ]
+    },
+    metric: {
+      coverage: 10, waste: 10, door: 1.9, window: 1.4,
+      rooms: [
+        { name: 'Living room', len: 4.27, wid: 3.66, hei: 2.44, doors: 1, wins: 2, coats: 2, ceiling: false, primer: false },
+        { name: 'Bedroom', len: 3.66, wid: 3.35, hei: 2.44, doors: 1, wins: 1, coats: 2, ceiling: true, primer: true }
+      ]
+    }
+  };
+
+  var state = { unit: 'imperial' };
+  var copyTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { var n = document.querySelectorAll(sel); for (var i = 0; i < n.length; i++) fn(n[i], i); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function r2(v) { return Math.round(v * 100) / 100; }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fmtArea(v, U) {
+    if (!isFinite(v) || v < 0) v = 0;
+    if (v >= 100) return Math.round(v).toLocaleString('en-US') + ' ' + U.area;
+    return r1(v).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' ' + U.area;
+  }
+
+  function fmtVol(v, U, d) {
+    if (!isFinite(v) || v < 0) v = 0;
+    if (d === undefined) d = 2;
+    return v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + ' ' + U.vol;
+  }
+
+  function fmtPlain(v) {
+    if (!isFinite(v)) v = 0;
+    return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function money(v) {
+    if (!isFinite(v)) v = 0;
+    v = Math.round(v * 100) / 100;
+    var cents = Math.round(v * 100) % 100;
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+  }
+
+  function canMix(whole, U) {
+    var five = Math.floor(whole / 5), one = whole % 5, parts = [];
+    if (five > 0) parts.push(five + ' \u00d7 ' + U.can5);
+    if (one > 0) parts.push(one + ' \u00d7 ' + U.can1);
+    if (!parts.length) parts.push('0 \u00d7 ' + U.can1);
+    return { five: five, one: one, label: parts.join(' + ') };
+  }
+
+  function singleMix(whole, U) { return whole + ' \u00d7 ' + U.can1; }
+
+  var roomList = $('room-list');
+  var elSummary = $('summary-text');
+
+  /* ---------------- Room cards ---------------- */
+
+  function syncCoats(card) {
+    var n = parseInt(card.getAttribute('data-coats'), 10) || 2;
+    var btns = card.querySelectorAll('.coat-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', (parseInt(btns[i].getAttribute('data-coats'), 10) === n) ? 'true' : 'false');
+    }
+  }
+
+  function makeRoom(r, idx) {
+    var U = UNITS[state.unit];
+    r = r || {};
+    var card = document.createElement('div');
+    card.className = 'room-card';
+    card.setAttribute('data-coats', String(r.coats || 2));
+    card.innerHTML =
+      '<div class="room-head">' +
+        '<input type="text" class="room-name" maxlength="40" aria-label="Room name" placeholder="Room ' + (idx + 1) + ' (e.g. Kitchen)" autocomplete="off">' +
+        '<button type="button" class="room-del" aria-label="Remove room" title="Remove room">&times;</button>' +
+      '</div>' +
+      '<div class="room-dims">' +
+        '<div class="room-cell"><span class="room-mini">Length (<span class="u-len">' + U.len + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="r-len" aria-label="Room length" placeholder="0" autocomplete="off"></div>' +
+        '<div class="room-cell"><span class="room-mini">Width (<span class="u-len">' + U.len + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="r-wid" aria-label="Room width" placeholder="0" autocomplete="off"></div>' +
+        '<div class="room-cell"><span class="room-mini">Height (<span class="u-len">' + U.len + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="r-hei" aria-label="Wall height" placeholder="0" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="room-dims">' +
+        '<div class="room-cell"><span class="room-mini">Doors</span><input type="number" inputmode="numeric" min="0" step="1" class="r-doors" aria-label="Number of doors" autocomplete="off"></div>' +
+        '<div class="room-cell"><span class="room-mini">Windows</span><input type="number" inputmode="numeric" min="0" step="1" class="r-wins" aria-label="Number of windows" autocomplete="off"></div>' +
+        '<div class="room-coats"><span class="room-mini">Coats</span><div class="seg seg-coats" role="group" aria-label="Number of coats">' +
+          '<button type="button" class="coat-btn" data-coats="1" aria-pressed="false">1</button>' +
+          '<button type="button" class="coat-btn" data-coats="2" aria-pressed="false">2</button>' +
+          '<button type="button" class="coat-btn" data-coats="3" aria-pressed="false">3</button>' +
+        '</div></div>' +
+      '</div>' +
+      '<div class="room-opts">' +
+        '<label class="chk"><input type="checkbox" class="r-ceiling"> Include ceiling</label>' +
+        '<label class="chk"><input type="checkbox" class="r-primer"> Add primer coat (1 coat)</label>' +
+      '</div>' +
+      '<p class="room-line"></p>';
+
+    card.querySelector('.room-name').value = (r.name !== undefined && r.name !== null) ? String(r.name) : '';
+    card.querySelector('.r-len').value = (r.len !== undefined && r.len !== null) ? String(r.len) : '';
+    card.querySelector('.r-wid').value = (r.wid !== undefined && r.wid !== null) ? String(r.wid) : '';
+    card.querySelector('.r-hei').value = (r.hei !== undefined && r.hei !== null) ? String(r.hei) : '';
+    card.querySelector('.r-doors').value = (r.doors !== undefined && r.doors !== null) ? String(r.doors) : '1';
+    card.querySelector('.r-wins').value = (r.wins !== undefined && r.wins !== null) ? String(r.wins) : '1';
+    card.querySelector('.r-ceiling').checked = !!r.ceiling;
+    card.querySelector('.r-primer').checked = !!r.primer;
+    syncCoats(card);
+    return card;
+  }
+
+  /* ---------------- Inputs ---------------- */
+
+  function readSettings() {
+    var cov = clamp(num($('in-coverage').value), 0, 100000);
+    var waste = clamp(num($('in-waste').value), 0, 50);
+    var doorA = clamp(num($('in-door-area').value), 0, 10000);
+    var winA = clamp(num($('in-window-area').value), 0, 10000);
+    var ppRaw = $('in-price-paint').value;
+    var prRaw = $('in-price-primer').value;
+    var ppN = parseFloat(ppRaw), prN = parseFloat(prRaw);
+    var pp = (ppRaw !== '' && isFinite(ppN) && ppN >= 0) ? ppN : null;
+    var pr = (prRaw !== '' && isFinite(prN) && prN >= 0) ? prN : null;
+    return { coverage: cov, waste: waste, doorA: doorA, winA: winA, pricePaint: pp, pricePrimer: pr };
+  }
+
+  function readRooms() {
+    var cards = roomList.querySelectorAll('.room-card');
+    var out = [];
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var coats = parseInt(c.getAttribute('data-coats'), 10);
+      if (!(coats >= 1 && coats <= 3)) coats = 2;
+      out.push({
+        name: c.querySelector('.room-name').value.trim(),
+        len: clamp(num(c.querySelector('.r-len').value), 0, 10000),
+        wid: clamp(num(c.querySelector('.r-wid').value), 0, 10000),
+        hei: clamp(num(c.querySelector('.r-hei').value), 0, 10000),
+        doors: clamp(Math.round(num(c.querySelector('.r-doors').value)), 0, 500),
+        wins: clamp(Math.round(num(c.querySelector('.r-wins').value)), 0, 500),
+        coats: coats,
+        ceiling: c.querySelector('.r-ceiling').checked,
+        primer: c.querySelector('.r-primer').checked
+      });
+    }
+    return out;
+  }
+
+  /* ---------------- Math ---------------- */
+
+  function compute() {
+    var U = UNITS[state.unit];
+    var s = readSettings();
+    var rooms = readRooms();
+    var calc = [];
+    var totalWall = 0, totalCeil = 0, totalArea = 0, totalAreaCoats = 0, totalOpening = 0;
+    var totalDoors = 0, totalWins = 0, primerArea = 0, overFlag = false;
+
+    for (var i = 0; i < rooms.length; i++) {
+      var r = rooms[i];
+      var perim = 2 * (r.len + r.wid);
+      var gross = perim * r.hei;
+      var opening = r.doors * s.doorA + r.wins * s.winA;
+      var over = gross > 0 && opening > gross + 1e-9;
+      var wall = Math.max(0, gross - opening);
+      var ceil = r.ceiling ? r.len * r.wid : 0;
+      var area = wall + ceil;
+      var areaCoats = area * r.coats;
+      var pre = s.coverage > 0 ? areaCoats / s.coverage : 0;
+      var need = pre * (1 + s.waste / 100);
+      var pArea = r.primer ? area : 0;
+      var pPre = s.coverage > 0 ? pArea / s.coverage : 0;
+      var pNeed = pPre * (1 + s.waste / 100);
+      var cans = need > 0 ? Math.ceil(need - 1e-9) : 0;
+      var pCans = pNeed > 0 ? Math.ceil(pNeed - 1e-9) : 0;
+
+      calc.push({
+        name: r.name, idx: i, len: r.len, wid: r.wid, hei: r.hei,
+        doors: r.doors, wins: r.wins, coats: r.coats, ceiling: r.ceiling, primer: r.primer,
+        perim: perim, gross: gross, opening: opening, over: over, wall: wall, ceil: ceil,
+        area: area, areaCoats: areaCoats, pre: pre, need: need, cans: cans,
+        pArea: pArea, pPre: pPre, pNeed: pNeed, pCans: pCans
+      });
+
+      totalWall += wall;
+      totalCeil += ceil;
+      totalArea += area;
+      totalAreaCoats += areaCoats;
+      totalOpening += opening;
+      totalDoors += r.doors;
+      totalWins += r.wins;
+      primerArea += pArea;
+      if (over) overFlag = true;
+    }
+
+    var preTotal = s.coverage > 0 ? totalAreaCoats / s.coverage : 0;
+    var needTotal = preTotal * (1 + s.waste / 100);
+    var cansTotal = needTotal > 0 ? Math.ceil(needTotal - 1e-9) : 0;
+    var pPreTotal = s.coverage > 0 ? primerArea / s.coverage : 0;
+    var pNeedTotal = pPreTotal * (1 + s.waste / 100);
+    var pCansTotal = pNeedTotal > 0 ? Math.ceil(pNeedTotal - 1e-9) : 0;
+
+    var coatLabel = '';
+    var withArea = [];
+    for (var j = 0; j < calc.length; j++) if (calc[j].area > 0) withArea.push(calc[j]);
+    if (withArea.length) {
+      var same = true;
+      for (var k = 1; k < withArea.length; k++) if (withArea[k].coats !== withArea[0].coats) same = false;
+      coatLabel = same ? (withArea[0].coats + (withArea[0].coats === 1 ? ' coat' : ' coats')) : 'mixed coat counts';
+    }
+
+    return {
+      U: U, s: s, rooms: calc, coatLabel: coatLabel,
+      totalWall: totalWall, totalCeil: totalCeil, totalArea: totalArea, totalAreaCoats: totalAreaCoats,
+      totalOpening: totalOpening, totalDoors: totalDoors, totalWins: totalWins,
+      primerArea: primerArea, overFlag: overFlag,
+      pre: preTotal, need: needTotal, cans: cansTotal, mix: canMix(cansTotal, U),
+      pPre: pPreTotal, pNeed: pNeedTotal, pCans: pCansTotal
+    };
+  }
+
+  /* ---------------- Rendering ---------------- */
+
+  function setText(id, txt) { var el = $(id); if (el && el.textContent !== txt) el.textContent = txt; }
+
+  function showBadge(id, show, html) {
+    var el = $(id);
+    if (!el) return;
+    if (show) {
+      el.hidden = false;
+      var span = el.querySelector('span:last-child');
+      if (span && span.innerHTML !== html) span.innerHTML = html;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function wasteLabel(w) { return w > 0 ? w + '% waste' : 'no waste buffer'; }
+
+  function buildSummary(m) {
+    var U = m.U, s = m.s;
+    var L = [];
+    L.push('PAINT QUANTITY SUMMARY \u2014 StayLedger free paint calculator');
+    L.push('Units: ' + (U.key === 'imperial' ? 'imperial (ft, sq ft, gallons)' : 'metric (m, m\u00b2, litres)') +
+      ' \u00b7 Coverage: ' + fmtPlain(s.coverage) + ' ' + U.covUnit + ' \u00b7 Waste buffer: ' + s.waste + '%');
+    L.push('');
+    L.push('ROOMS');
+    for (var i = 0; i < m.rooms.length; i++) {
+      var r = m.rooms[i];
+      var nm = r.name || ('Room ' + (i + 1));
+      L.push((i + 1) + '. ' + nm + ' \u2014 ' + fmtPlain(r.len) + ' \u00d7 ' + fmtPlain(r.wid) + ' ' + U.len +
+        ', wall height ' + fmtPlain(r.hei) + ' ' + U.len + ', ' +
+        r.doors + (r.doors === 1 ? ' door' : ' doors') + ', ' + r.wins + (r.wins === 1 ? ' window' : ' windows'));
+      L.push('   Openings deducted: ' + fmtArea(r.opening, U) + ' \u00b7 Walls: ' + fmtArea(r.wall, U) +
+        ' \u00b7 Ceiling: ' + (r.ceiling ? fmtArea(r.ceil, U) : 'not included'));
+      if (s.coverage > 0 && r.area > 0) {
+        L.push('   Coats: ' + r.coats + ' \u00b7 Paint needed: ' + fmtVol(r.need, U) + ' (before waste ' + fmtVol(r.pre, U) + ') \u2192 buy ' + canMix(r.cans, U).label);
+        if (r.primer) L.push('   Primer (1 coat): ' + fmtVol(r.pNeed, U) + ' (before waste ' + fmtVol(r.pPre, U) + ') \u2192 buy ' + canMix(r.pCans, U).label);
+      } else {
+        L.push('   Paint: add length, width and height (and a coverage figure) to calculate.');
+      }
+    }
+    L.push('');
+    L.push('TOTALS');
+    L.push('   Paintable area: ' + fmtArea(m.totalArea, U) + ' (walls ' + fmtArea(m.totalWall, U) + ', ceilings ' + fmtArea(m.totalCeil, U) + ')');
+    L.push('   Openings deducted: ' + fmtArea(m.totalOpening, U));
+    if (s.coverage > 0) {
+      L.push('   Paint needed incl. ' + s.waste + '% waste: ' + fmtVol(m.need, U));
+      L.push('   Cans to buy: ' + (m.cans > 0 ? m.mix.label + ' (' + m.cans + ' ' + U.vol + ' total)' + (m.mix.five > 0 ? ' \u2014 or ' + singleMix(m.cans, U) : '') : '\u2014'));
+      L.push('   Primer (1 coat): ' + (m.pCans > 0 ? fmtVol(m.pNeed, U) + ' incl. ' + s.waste + '% waste \u2192 ' + m.pCans + ' ' + U.vol : 'none'));
+      var pp = [];
+      if (s.pricePaint !== null && m.cans > 0) pp.push('paint ' + m.cans + ' ' + U.vol + ' \u00d7 ' + money(s.pricePaint) + ' = ' + money(m.cans * s.pricePaint));
+      if (s.pricePrimer !== null && m.pCans > 0) pp.push('primer ' + m.pCans + ' ' + U.vol + ' \u00d7 ' + money(s.pricePrimer) + ' = ' + money(m.pCans * s.pricePrimer));
+      if (pp.length) L.push('   Estimated paint cost: ' + pp.join(' + '));
+      if (m.mix.five > 0) L.push('   Note: a ' + U.big + ' can is one colour only \u2014 use ' + U.small + ' cans room by room for different colours.');
+    } else {
+      L.push('   Paint: enter a coverage figure in step 1 to calculate.');
+    }
+    L.push('');
+    L.push('Estimate only \u2014 actual coverage varies by paint, colour, surface and application. Always check the paint can label.');
+    return L.join('\n');
+  }
+
+  function render() {
+    var m = compute();
+    var U = m.U, s = m.s;
+
+    /* --- per-room line + remove button state --- */
+    var cards = roomList.querySelectorAll('.room-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var rc = m.rooms[i];
+      var del = c.querySelector('.room-del');
+      if (del) del.disabled = cards.length <= 1;
+      var line = c.querySelector('.room-line');
+      var txt;
+      if (rc && rc.over && rc.area <= 0) {
+        txt = 'Check openings: doors and windows (' + fmtArea(rc.opening, U) + ') add up to more than the wall area (' + fmtArea(rc.gross, U) + '), so the wall was treated as 0.';
+      } else if (!rc || rc.area <= 0) {
+        txt = 'Enter length, width and height to see this room\u2019s area and paint.';
+      } else if (s.coverage <= 0) {
+        txt = 'Enter a coverage figure in step 1 to calculate paint.';
+      } else {
+        var rmix = canMix(rc.cans, U);
+        txt = 'Walls ' + fmtArea(rc.wall, U) + ' \u00b7 Ceiling ' + (rc.ceiling ? fmtArea(rc.ceil, U) : 'off') +
+          ' \u00b7 ' + rc.coats + (rc.coats === 1 ? ' coat' : ' coats') + ' \u2192 ' + fmtVol(rc.need, U) +
+          ' \u00b7 buy ' + rmix.label + (rc.primer ? ' \u00b7 primer on' : '') + (rc.over ? ' \u00b7 check openings' : '');
+      }
+      if (line && line.textContent !== txt) line.textContent = txt;
+    }
+
+    /* --- headline --- */
+    if (s.coverage <= 0) {
+      setText('out-buy', '\u2014');
+      setText('out-buy-sub', 'Enter a valid coverage figure (' + U.covUnit + ') in step 1.');
+    } else if (m.cans <= 0) {
+      setText('out-buy', '0 ' + U.vol);
+      setText('out-buy-sub', 'Enter room measurements to see how much paint you need.');
+    } else {
+      setText('out-buy', m.cans.toLocaleString('en-US') + ' ' + U.vol);
+      setText('out-buy-sub', fmtVol(m.need, U) + ' needed incl. ' + wasteLabel(s.waste) + ' \u00b7 rounded up to whole ' + U.volPlural);
+    }
+
+    /* --- stat cards --- */
+    setText('out-area', fmtArea(m.totalArea, U));
+    setText('out-area-sub', 'Walls ' + fmtArea(m.totalWall, U) + ' \u00b7 Ceilings ' + fmtArea(m.totalCeil, U));
+
+    setText('out-need', s.coverage > 0 ? fmtVol(m.need, U) : '\u2014');
+    setText('out-need-sub', s.coverage > 0
+      ? 'before waste: ' + fmtVol(m.pre, U) + (m.coatLabel ? ' \u00b7 ' + m.coatLabel : '')
+      : 'Set coverage in step 1');
+
+    if (m.cans <= 0) {
+      setText('out-cans', '\u2014');
+      setText('out-cans-sub', 'No cans to suggest yet');
+    } else {
+      setText('out-cans', m.mix.label);
+      var cs;
+      if (m.mix.five > 0) cs = 'or ' + singleMix(m.cans, U) + ' \u2014 same volume';
+      else if (U.qt && m.need <= 1) cs = 'or ' + Math.ceil(m.need / U.qt - 1e-9) + ' \u00d7 1 qt (0.25 gal each) \u2014 ask if sold';
+      else cs = 'all in ' + U.small + ' cans';
+      setText('out-cans-sub', cs);
+    }
+
+    if (m.pCans > 0) {
+      setText('out-primer', m.pCans.toLocaleString('en-US') + ' ' + U.vol);
+      setText('out-primer-sub', fmtVol(m.pNeed, U) + ' incl. ' + wasteLabel(s.waste) + ' for ' + fmtArea(m.primerArea, U) + ' (1 coat)');
+    } else if (m.primerArea > 0 && s.coverage <= 0) {
+      setText('out-primer', '\u2014');
+      setText('out-primer-sub', 'Set coverage in step 1');
+    } else {
+      setText('out-primer', '\u2014');
+      setText('out-primer-sub', 'No primer coat selected');
+    }
+
+    if (m.totalOpening > 0) {
+      setText('out-open', fmtArea(m.totalOpening, U));
+      setText('out-open-sub', m.totalDoors + (m.totalDoors === 1 ? ' door' : ' doors') + ' \u00d7 ' + fmtArea(s.doorA, U) +
+        ' + ' + m.totalWins + (m.totalWins === 1 ? ' window' : ' windows') + ' \u00d7 ' + fmtArea(s.winA, U));
+    } else {
+      setText('out-open', '\u2014');
+      setText('out-open-sub', 'No doors or windows entered');
+    }
+
+    /* --- optional cost --- */
+    var costParts = [], costTotal = 0;
+    var havePaint = s.pricePaint !== null && m.cans > 0;
+    var havePrimer = s.pricePrimer !== null && m.pCans > 0;
+    if (havePaint) { costTotal += m.cans * s.pricePaint; costParts.push('paint ' + m.cans + ' \u00d7 ' + money(s.pricePaint)); }
+    if (havePrimer) { costTotal += m.pCans * s.pricePrimer; costParts.push('primer ' + m.pCans + ' \u00d7 ' + money(s.pricePrimer)); }
+    if (havePaint || havePrimer) {
+      setText('out-cost', money(costTotal));
+      var costSub = costParts.join(' + ');
+      if (havePaint && !havePrimer && m.pCans > 0 && s.pricePrimer === null) costSub += ' \u00b7 primer price not entered';
+      costSub += ' \u00b7 same $/' + U.vol + ' for any can size';
+      setText('out-cost-sub', costSub);
+    } else {
+      setText('out-cost', '\u2014');
+      setText('out-cost-sub', s.pricePaint === null
+        ? 'Enter a price per ' + U.covWord + ' to estimate'
+        : (s.coverage <= 0 || m.cans <= 0 ? 'Enter room measurements to estimate' : 'Enter a price per ' + U.covWord + ' to estimate'));
+    }
+
+    /* --- reference cost note when only primer price is set --- */
+    if (!havePaint && havePrimer) {
+      setText('out-cost-sub', costParts.join(' + ') + ' \u00b7 paint price not entered');
+    }
+
+    /* --- badges --- */
+    if (m.mix.five > 0) {
+      showBadge('warn-five', true, '<strong>' + U.big + ' cans are one colour:</strong> a ' + U.big +
+        ' can only be used when every room in this total gets the same colour and finish. Painting rooms in different colours? Buy ' +
+        U.small + ' cans room by room (see the table below).');
+    } else {
+      showBadge('warn-five', false, '');
+    }
+    if (m.overFlag) {
+      showBadge('warn-open', true, '<strong>Check room measurements:</strong> in at least one room the doors and windows add up to more than the wall area, so that wall was treated as 0. Check the counts and the door &amp; window areas in step 1.');
+    } else {
+      showBadge('warn-open', false, '');
+    }
+
+    /* --- room breakdown table --- */
+    var rows = '';
+    for (var k = 0; k < m.rooms.length; k++) {
+      var rr = m.rooms[k];
+      var nm = rr.name || ('Room ' + (k + 1));
+      rows += '<tr>' +
+        '<td class="rm" data-label="Room">' + esc(nm) + '</td>' +
+        '<td class="num" data-label="Area">' + fmtArea(rr.area, U) + '</td>' +
+        '<td class="num" data-label="Paint">' + (s.coverage > 0 && rr.area > 0 ? fmtVol(rr.need, U) : '\u2014') + '</td>' +
+        '<td class="num" data-label="Buy">' + (rr.cans > 0 ? canMix(rr.cans, U).label : '\u2014') + '</td>' +
+        '</tr>';
+    }
+    rows += '<tr class="total">' +
+      '<td class="rm" data-label="Total">Total</td>' +
+      '<td class="num" data-label="Area">' + fmtArea(m.totalArea, U) + '</td>' +
+      '<td class="num" data-label="Paint">' + (s.coverage > 0 ? fmtVol(m.need, U) : '\u2014') + '</td>' +
+      '<td class="num" data-label="Buy">' + (m.cans > 0 ? m.cans.toLocaleString('en-US') + ' ' + U.vol : '\u2014') + '</td>' +
+      '</tr>';
+    var tbody = $('breakdown-body');
+    if (tbody && tbody.innerHTML !== rows) tbody.innerHTML = rows;
+
+    /* --- summary text --- */
+    var sum = buildSummary(m);
+    if (elSummary && elSummary.textContent !== sum) elSummary.textContent = sum;
+  }
+
+  /* ---------------- Units ---------------- */
+
+  function applyUnitLabels() {
+    var U = UNITS[state.unit];
+    each('.lbl-vol', function (el) { el.textContent = U.covWord; });
+    setText('suffix-coverage', U.covUnit);
+    setText('suffix-door', U.area);
+    setText('suffix-window', U.area);
+    setText('hint-coverage', U.covHint);
+    setText('hint-door', U.doorHint);
+    setText('hint-window', U.windowHint);
+    setText('hint-price-paint', 'For a DIY cost estimate. Uses the rounded-up cans and the same price per ' + U.covWord + ' for any can size.');
+    each('.u-len', function (el) { el.textContent = U.len; });
+    setText('res-units-tag', U.label);
+    var si = $('seg-imperial'), sm = $('seg-metric');
+    if (si) si.setAttribute('aria-pressed', state.unit === 'imperial' ? 'true' : 'false');
+    if (sm) sm.setAttribute('aria-pressed', state.unit === 'metric' ? 'true' : 'false');
+  }
+
+  function switchUnit(target) {
+    if (target === state.unit) return;
+    var toMetric = target === 'metric';
+
+    var cov = num($('in-coverage').value);
+    $('in-coverage').value = String(toMetric
+      ? (Math.abs(cov - 350) < 0.01 ? 10 : r2(cov * 0.092903 / 3.785411784))
+      : (Math.abs(cov - 10) < 0.005 ? 350 : r2(cov / 0.092903 * 3.785411784)));
+
+    var door = num($('in-door-area').value);
+    var win = num($('in-window-area').value);
+    if (toMetric) {
+      $('in-door-area').value = String(Math.abs(door - 20) < 0.05 ? 1.9 : r2(door * 0.092903));
+      $('in-window-area').value = String(Math.abs(win - 15) < 0.05 ? 1.4 : r2(win * 0.092903));
+    } else {
+      $('in-door-area').value = String(Math.abs(door - 1.9) < 0.011 ? 20 : r2(door / 0.092903));
+      $('in-window-area').value = String(Math.abs(win - 1.4) < 0.011 ? 15 : r2(win / 0.092903));
+    }
+
+    ['in-price-paint', 'in-price-primer'].forEach(function (id) {
+      var el = $(id);
+      if (!el || el.value === '') return;
+      var n = parseFloat(el.value);
+      if (!isFinite(n)) return;
+      el.value = String(toMetric ? r2(n / 3.785411784) : r2(n * 3.785411784));
+    });
+
+    var f = toMetric ? 0.3048 : 1 / 0.3048;
+    var cards = roomList.querySelectorAll('.room-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      ['r-len', 'r-wid', 'r-hei'].forEach(function (cls) {
+        var inp = c.querySelector('.' + cls);
+        if (!inp || inp.value === '') return;
+        var n = parseFloat(inp.value);
+        if (!isFinite(n)) return;
+        inp.value = String(r2(n * f));
+      });
+    }
+
+    state.unit = target;
+    applyUnitLabels();
+    render();
+  }
+
+  /* ---------------- Sample / rooms ---------------- */
+
+  function loadSample() {
+    var sm = SAMPLE[state.unit];
+    $('in-coverage').value = String(sm.coverage);
+    $('in-waste').value = String(sm.waste);
+    $('in-door-area').value = String(sm.door);
+    $('in-window-area').value = String(sm.window);
+    $('in-price-paint').value = '';
+    $('in-price-primer').value = '';
+    roomList.innerHTML = '';
+    for (var i = 0; i < sm.rooms.length; i++) roomList.appendChild(makeRoom(sm.rooms[i], i));
+    render();
+  }
+
+  function addRoom() {
+    var n = roomList.querySelectorAll('.room-card').length;
+    roomList.appendChild(makeRoom({ name: '', len: '', wid: '', hei: '', doors: 1, wins: 1, coats: 2, ceiling: false, primer: false }, n));
+    applyUnitLabels();
+    render();
+    var cards = roomList.querySelectorAll('.room-card');
+    var last = cards[cards.length - 1];
+    if (last) {
+      var nm = last.querySelector('.room-name');
+      if (nm) nm.focus();
+    }
+  }
+
+  /* ---------------- Copy ---------------- */
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = elSummary ? (elSummary.textContent || '') : '';
+    var status = $('copy-status');
+    function done() {
+      if (!status) return;
+      status.textContent = 'Copied to your clipboard \u2713';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { if (status) status.textContent = ''; }, 3500);
+    }
+    function fail() {
+      if (!status) return;
+      status.textContent = 'Could not copy automatically \u2014 select the text above and copy it.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) done(); else fail(); });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  /* ---------------- Events ---------------- */
+
+  roomList.addEventListener('input', render);
+  roomList.addEventListener('change', render);
+  roomList.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var del = t.closest('.room-del');
+    if (del) {
+      if (roomList.querySelectorAll('.room-card').length > 1) {
+        var card = del.closest('.room-card');
+        if (card && card.parentNode) card.parentNode.removeChild(card);
+        render();
+      }
+      return;
+    }
+    var cb = t.closest('.coat-btn');
+    if (cb) {
+      var card2 = cb.closest('.room-card');
+      if (card2) {
+        card2.setAttribute('data-coats', cb.getAttribute('data-coats'));
+        syncCoats(card2);
+        render();
+      }
+    }
+  });
+
+  ['in-coverage', 'in-waste', 'in-door-area', 'in-window-area', 'in-price-paint', 'in-price-primer'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', render);
+  });
+
+  var segI = $('seg-imperial'), segM = $('seg-metric');
+  if (segI) segI.addEventListener('click', function () { switchUnit('imperial'); });
+  if (segM) segM.addEventListener('click', function () { switchUnit('metric'); });
+
+  var btnAdd = $('btn-add-room');
+  if (btnAdd) btnAdd.addEventListener('click', addRoom);
+  var btnSample = $('btn-sample');
+  if (btnSample) btnSample.addEventListener('click', loadSample);
+  var btnCopy = $('btn-copy');
+  if (btnCopy) btnCopy.addEventListener('click', copySummary);
+  var btnPrint = $('btn-print');
+  if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+
+  applyUnitLabels();
+  loadSample();
+})();
+
+</script>
+</body>
+</html>
