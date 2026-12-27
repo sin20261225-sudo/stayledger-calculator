@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Tile Calculator — How Many Boxes of Tile Do I Need? | StayLedger</title>
+<meta name="description" content="Free tile &amp; flooring calculator: enter room size, pattern waste and box coverage to see boxes to buy, grout and thinset bags. No sign-up.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e2036">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/tile-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StayLedger">
+<meta property="og:title" content="Free Tile Calculator — How Many Boxes of Tile Do I Need?">
+<meta property="og:description" content="Multi-zone tile &amp; flooring calculator: enter each area by length × width or directly, add pattern waste, get boxes rounded up, actual overage, and approximate grout and thinset. Free, no sign-up.">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/tile-calculator/">
+<meta property="og:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Tile Calculator — How Many Boxes of Tile Do I Need?">
+<meta name="twitter:description" content="Enter zone sizes, layout pattern waste and box coverage to get boxes to buy, actual overage and approximate grout and thinset. Free and browser-only.">
+<meta name="twitter:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230e2036'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23e9c46a' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%232a9d8f'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Free Tile & Flooring Quantity Calculator",
+  "url": "https://sin20261225-sudo.github.io/stayledger-calculator/tile-calculator/",
+  "description": "A free browser-based tile and flooring quantity calculator. Add zones (floor, shower walls, entryway) as length x width or a measured area, deduct fixed objects, pick a layout pattern for the waste allowance, enter the coverage per box, and see boxes to buy rounded up, actual overage, approximate grout and thinset quantities and an optional tile cost; then copy or print a plain-text summary.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any web browser",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "featureList": [
+    "Multi-zone tile area list (floor, walls, backsplash, entryway) with add and remove",
+    "Feet/inches or metres/centimetres toggle with automatic unit conversion",
+    "Enter each zone as length x width or as a measured area, with a deducted area for tubs, vanities and cabinets",
+    "Layout pattern waste presets: straight 10%, offset/brick 12%, diagonal 15%, herringbone 20%, or custom",
+    "Editable box coverage (sq ft or m2 per box) with boxes rounded up and optional reserve boxes",
+    "Actual overage percentage versus net tile area",
+    "Approximate grout quantity from tile size, joint width and tile thickness with bag count",
+    "Approximate thinset quantity from trowel notch and coverage per bag",
+    "Optional tile cost estimate from price per box",
+    "Copy or print a plain-text tile and material summary",
+    "Runs in the browser with no account, no cookies and no tracking"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sin20261225-sudo.github.io/stayledger-calculator/assets/stayledger-logo.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many boxes of tile do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Measure the area, subtract fixed objects the tile will not cover, add the waste allowance for your layout pattern, then divide by the coverage printed on the tile box and round up. Example: a 10 x 12 ft floor is 120 sq ft; with 10% waste for a straight layout that becomes 132 sq ft; at 15 sq ft per box, 132 / 15 = 8.8, so buy 9 boxes. Add an optional reserve box only if you want a spare from the same dye lot."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much tile waste should I add for each layout pattern?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Common planning defaults are: straight (grid) layout 10%, offset or brick (running bond) 12%, diagonal 15% (15-20% for large-format tile or irregular rooms) and herringbone or chevron 20%. These are planning figures from tile-ordering guidance, not a promise; your installer's advice and the manufacturer's instructions take priority. You can type any waste percentage for each zone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where do I find the tile coverage per box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every tile box lists the coverage, usually in square feet or square metres per box and the number of pieces per box. Enter that number in step 1. If your product is listed only in pieces per box, multiply pieces per box by the area of one tile. The calculator's 15 sq ft/box (about 1.39 m2/box) figure is only a planning example."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why round up, and should I buy an extra reserve box?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Boxes are always rounded up, never down, because the calculated requirement is the minimum you need. A reserve box (usually 1) covers cuts, breakage and future repairs, and tile colour can vary between dye lots (batches), so order every box for the project at once from the same lot and check the lot code on each box label. The calculator shows any reserve box separately from the rounded-up calculation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the grout quantity calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Grout fills the joints between tiles, so the amount depends on tile size, joint width and tile thickness. The calculator uses the standard joint-volume method: joint length per area = (length + width) / (length x width), multiplied by joint width, tile thickness and a cement-grout density of about 100 lb per cubic foot (1.6 kg per litre), then adds 10% for mixing and clean-up. Example: 119 sq ft of 12 x 24 in tile with 1/8 in joints and 3/8 in thickness takes about 6.4 lb of grout, or one 25 lb bag. Grout makers' coverage charts differ by about 15% for the same joint, so always check the bag. The estimate uses the single tile size entered in step 1."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much thinset (tile mortar) do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Thinset coverage depends on the trowel notch and the mortar. Common planning figures for a 50 lb (20 kg) bag are about 95 sq ft (8.8 m2) with a 1/4 x 1/4 in (6 x 6 mm) square notch, about 63 sq ft (5.9 m2) with 3/8 x 3/8 in (10 x 10 mm), and about 47 sq ft (4.4 m2) with 1/2 x 1/2 in (13 x 13 mm). Large-format tile, back-buttering and uneven surfaces use more. Your mortar bag's coverage chart wins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I deduct a bathtub, vanity, cabinet or shower niche?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Deduct any fixed object in that zone that the tile will not cover, such as a bathtub, vanity, cabinet run or appliance footprint. Do not deduct small obstructions like a toilet flange or door stop. For a shower, measure each wall as its own zone (length x height) and deduct a niche or window if you want a tighter estimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this tile calculator accurate? Is my data sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an approximate planning estimate based only on the numbers you enter: real coverage and waste depend on the tile, layout, substrate and installation, so always verify against manufacturer coverage specs and the labels on the tile box, grout bag and mortar bag. Everything runs in your browser - no sign-up, no cookies, no tracking - and nothing you type is sent or stored."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "StayLedger Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Free Tile & Flooring Quantity Calculator",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/tile-calculator/"
+    }
+  ]
+}
+</script>
+<style>
+
+
+  :root {
+    --navy: #0e2036;
+    --navy-soft: #243b55;
+    --navy-muted: #33475f;
+    --gold: #e9c46a;
+    --gold-soft: #fbf1d9;
+    --gold-ink: #7a4f00;
+    --teal: #2a9d8f;
+    --teal-ink: #0f6b62;
+    --teal-soft: #e6f4f1;
+    --red: #b3402f;
+    --red-ink: #8f2a1c;
+    --red-soft: #fbe9e6;
+    --text: #33475f;
+    --muted: #5b6b80;
+    --line: #dbe3ed;
+    --bg: #f3f6f9;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(14, 32, 54, .08), 0 2px 6px rgba(14, 32, 54, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #7fb9f0; outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header (same as calculator) ---------- */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #bfe0da;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; white-space: nowrap; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--teal-ink); }
+  .site-nav a.nav-cta {
+    background: var(--navy); color: #ffffff; padding: 8px 13px; border-radius: 10px;
+  }
+  .site-nav a.nav-cta:hover { background: var(--navy-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(233, 196, 106, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(42, 157, 143, .24), transparent 62%),
+      linear-gradient(135deg, #0e2036 0%, #243b55 100%);
+    color: #ffffff; padding: 46px 24px 88px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dbe4ef; margin: 0 0 16px; max-width: 780px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: #b8c6d8; margin: 0 0 18px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(233, 196, 106, .13); border: 1px solid rgba(233, 196, 106, .44);
+    border-radius: 14px; padding: 12px 15px;
+    color: #f6edd8; font-size: 13.5px; line-height: 1.55;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Article shell ---------- */
+  .article-wrap { max-width: 920px; margin: -44px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+  .toc {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 22px 14px; box-shadow: var(--shadow); margin: 0 0 16px;
+  }
+  .toc-title {
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal-ink);
+  }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; font-size: 14px; font-weight: 700; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .article-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 34px 40px 38px;
+  }
+  .article-card h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.22;
+    color: var(--navy); margin: 42px 0 12px; letter-spacing: -0.01em; scroll-margin-top: 78px;
+  }
+  .article-card h2:first-child { margin-top: 0; }
+  .hnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin-right: 10px; border-radius: 9px;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; vertical-align: 3px;
+  }
+  .article-card h3 { font-size: 19px; color: var(--navy); margin: 26px 0 8px; line-height: 1.3; }
+  .article-card h4 { font-size: 15.5px; color: var(--navy); margin: 18px 0 6px; }
+  .article-card p, .article-card li { font-size: 16px; line-height: 1.72; }
+  .article-card p { margin: 0 0 14px; }
+  .article-card ul, .article-card ol { margin: 0 0 16px; padding-left: 22px; }
+  .article-card li { margin: 6px 0; }
+  .article-card strong { color: var(--navy); }
+  .article-card a { color: var(--teal-ink); font-weight: 600; }
+  .article-card code { overflow-wrap: anywhere; }
+  .lede { font-size: 17.5px !important; color: var(--navy-muted); }
+
+  /* Callouts */
+  .callout {
+    margin: 18px 0 22px; padding: 13px 16px; border-radius: 14px;
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: #5a3b00;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout p { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p:last-child { margin: 0; }
+  .callout .label {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink);
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #0b4a44; }
+  .callout.teal .label { color: var(--teal-ink); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: #6e2116; }
+  .callout.red .label { color: var(--red-ink); }
+  .callout.red strong, .callout.teal strong { color: inherit; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line);
+    border-radius: 14px; background: #ffffff;
+  }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  table.data th {
+    background: #f3f6f9; color: var(--navy); font-size: 11.5px; letter-spacing: .05em;
+    text-transform: uppercase; text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 10px 12px; border-bottom: 1px solid #edf1f6; vertical-align: top; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th.num { text-align: right; }
+  table.data tr.total td { font-weight: 800; color: var(--navy); background: #f8fafc; }
+  table.data td.cat { font-weight: 800; color: var(--navy); }
+  table.data td.pos { color: var(--teal-ink); font-weight: 800; }
+  table.data td.neg { color: var(--red-ink); font-weight: 800; }
+  .table-note { margin: -12px 0 22px; font-size: 12.5px; color: var(--muted); }
+
+  /* Numbered category list */
+  ol.cats { list-style: none; margin: 8px 0 20px; padding: 0; counter-reset: cat; }
+  ol.cats li {
+    position: relative; padding: 10px 0 10px 46px; margin: 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+    counter-increment: cat;
+  }
+  ol.cats li:last-child { border-bottom: none; }
+  ol.cats li::before {
+    content: counter(cat); position: absolute; left: 0; top: 11px;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  ol.cats li.capital::before { background: var(--gold-soft); border-color: #ecd9a8; color: var(--gold-ink); }
+  ol.cats .cat-name { font-weight: 800; color: var(--navy); }
+  ol.cats .cat-doc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* Metric formula cards */
+  .formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+  .formula {
+    background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  }
+  .formula .f-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  .formula .f-eq { display: block; margin: 6px 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+  .formula .f-val { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .formula .f-note { font-size: 12px; color: var(--muted); }
+
+  /* Step / checklist list */
+  .check-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 9px 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px;
+    border: 2px solid var(--teal); background: var(--teal-soft); display: inline-block;
+  }
+  .check-list strong { color: var(--navy); }
+
+  /* Month close grid */
+  .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+  .month-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+    background: #f8fafc; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .month-chip::after {
+    content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+    border: 2px solid var(--teal); background: var(--teal-soft);
+  }
+
+  /* Folder tree */
+  .folder-tree {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 14px;
+    background: var(--navy); color: #dbe4ef; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .folder-tree .dir { color: var(--gold); font-weight: 700; }
+  .folder-tree .cmt { color: #9fb0c5; }
+
+  /* Two-up cards */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .mini-card { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini-card h4 { margin: 0 0 6px; }
+  .mini-card p, .mini-card li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .mini-card ul { padding-left: 18px; margin: 0; }
+
+  /* Guide cards on hub */
+  .guide-list { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 8px; }
+  .guide-card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .guide-card:hover { transform: translateY(-2px); border-color: #b9dcd6; box-shadow: 0 14px 30px rgba(14, 32, 54, .10); }
+  .guide-card .g-tag {
+    display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .guide-card h2 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.22;
+    color: var(--navy);
+  }
+  .guide-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .guide-card .g-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .guide-card .g-more { color: var(--teal-ink); font-weight: 800; font-size: 14px; }
+  .guide-card .g-more::after { content: " →"; }
+
+  /* FAQ */
+  .faq-block { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .faq-block h2 { margin-top: 0 !important; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .faq-item { background: #fbfcfe; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 17px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 17px 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; font-size: 14.5px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  .article-disclaimer {
+    margin-top: 34px; padding: 15px 17px; border-radius: 14px;
+    background: #f3f6f9; border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.65; color: var(--muted);
+  }
+  .article-disclaimer p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; }
+  .article-disclaimer p:last-child { margin: 0; }
+
+  /* ---------- CTA / toolkit ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 52px 24px; }
+  .cta-inner { max-width: 1040px; margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 760px; margin-bottom: 24px; }
+  .toolkit-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(14, 32, 54, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #0e2036 0%, #243b55 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(14, 32, 54, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #bfe0da;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dbe4ef; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #b8c6d8; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(233, 196, 106, .16); border: 1px dashed rgba(233, 196, 106, .7);
+    color: #f6e3b4; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(233, 196, 106, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(14, 32, 54, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f3d27f; box-shadow: 0 8px 20px rgba(233, 196, 106, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #b8c6d8; }
+
+  /* ---------- Footer (same as calculator) ---------- */
+  .site-footer { background: var(--navy); color: #c7d3e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dbe4ef; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dbe4ef; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb0c5; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-card { padding: 24px 18px 26px; }
+    .article-card p, .article-card li { font-size: 15.5px; }
+    .article-wrap { padding: 0 14px; margin-top: -40px; }
+    .toc { padding: 14px 16px 12px; }
+    table.stack { display: block; }
+    table.stack thead { display: none; }
+    table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 12px 8px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: none; }
+    table.stack td {
+      border: none; padding: 3px 0; display: grid; grid-template-columns: 38% minmax(0, 1fr);
+      align-items: baseline; gap: 2px 12px; text-align: left; font-size: 13.5px; line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    table.stack td::before {
+      content: attr(data-label); text-align: left; font-weight: 800;
+      color: var(--navy); font-size: 12px; letter-spacing: .02em; overflow-wrap: normal;
+    }
+    table.stack td:first-child {
+      display: block; text-align: left; font-weight: 800; color: var(--navy);
+      font-size: 14.5px; padding-bottom: 5px;
+    }
+    table.stack td:first-child::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub { display: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .site-nav { gap: 13px; font-size: 13px; }
+    .site-nav a.nav-cta { padding: 7px 10px; }
+    .hero { padding: 34px 16px 78px; }
+    .hero-lead { font-size: 16px; margin-bottom: 14px; }
+    .sample-notice { padding: 10px 11px; font-size: 12.5px; gap: 8px; }
+    .sample-notice .pill { font-size: 9.5px; padding: 3px 6px; }
+    .article-card h2 { margin-top: 34px; }
+    .hnum { width: 26px; height: 26px; font-size: 12.5px; margin-right: 8px; vertical-align: 2px; }
+    .toolkit-section { padding: 40px 16px; margin-top: 34px; }
+    .tool-card { padding: 20px; }
+    .guide-card { padding: 18px 16px; }
+    .guide-card h2 { font-size: 20px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .folder-tree { font-size: 11.5px; padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .site-nav { gap: 10px; font-size: 12.5px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  
+/* ---------- Home Remodel Change Order & Contingency Calculator (added 2026-12-25) ---------- */
+  .calculator-wrap { max-width: var(--max); margin: -44px auto 0; padding: 0 24px; position: relative; z-index: 2; }
+  .calc-grid { display: grid; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: 22px; align-items: start; }
+  .calc-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 22px 22px 20px; min-width: 0; }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .panel-title { display: flex; align-items: center; gap: 10px; margin: 0; font-family: var(--font-display); font-size: clamp(21px, 2.2vw, 25px); line-height: 1.2; color: var(--navy); letter-spacing: -.01em; }
+  .step-num { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; background: var(--teal-soft); border: 1px solid #bfe0da; color: var(--teal-ink); font-family: var(--font-sans); font-size: 14px; font-weight: 800; }
+  .panel-sub { margin: 8px 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+  .panel-sub strong { color: var(--navy); }
+  .sample-tag { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-ink); background: var(--gold-soft); border: 1px solid #ecd9a8; border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+
+  .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .field-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .field label { font-size: 13px; font-weight: 800; color: var(--navy); }
+  .field-hint { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .unit-field { position: relative; display: flex; align-items: center; min-width: 0; }
+  .unit-field input { width: 100%; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 34px 0 12px; font: inherit; font-size: 16px; font-weight: 700; color: var(--navy); background: #fff; font-variant-numeric: tabular-nums; }
+  .unit-field .cur { position: absolute; font-weight: 800; font-size: 15px; color: var(--muted); pointer-events: none; }
+  .unit-field .suffix { right: 12px; }
+  .unit-field .prefix { left: 12px; }
+  .unit-field .prefix:not([hidden]) ~ input { padding-left: 28px; }
+  .unit-field input:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .unit-field .cur[hidden] { display: none; }
+
+  .seg { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 10px; background: #eef2f6; }
+  .seg button { border: 0; background: transparent; padding: 6px 11px; border-radius: 7px; font: inherit; font-size: 12.5px; font-weight: 800; color: var(--muted); cursor: pointer; line-height: 1.2; }
+  .seg button[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .seg button:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 1px; }
+
+  .co-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; line-height: 1.15; }
+  .btn-ghost:hover { border-color: var(--teal); color: var(--teal-ink); }
+  .btn-ghost:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 1px; }
+
+  .co-list { border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; margin: 0 0 0; background: #fbfcfe; }
+  .co-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 38px; grid-template-areas: "desc desc desc del" "src amt status del"; gap: 6px 10px; align-items: end; padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .co-row:last-child { border-bottom: none; }
+  .co-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .co-cell.desc { grid-area: desc; }
+  .co-cell.src { grid-area: src; }
+  .co-cell.amt { grid-area: amt; }
+  .co-cell.status { grid-area: status; }
+  .co-mini { display: block; font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+  .co-del { grid-area: del; align-self: end; }
+  .co-cell input, .co-cell select { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; min-width: 0; }
+  .co-cell input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; padding-right: 8px; }
+  .co-cell input:focus-visible, .co-cell select:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .co-cell input::placeholder { color: #9aabc0; font-weight: 500; }
+  .co-del { width: 38px; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--red-ink); font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; }
+  .co-del:hover { background: var(--red-soft); border-color: #e3b8b0; }
+  .co-add { margin-top: 14px; }
+
+  .stat-main { background: linear-gradient(160deg, #0e2036 0%, #243b55 100%); border-radius: 16px; padding: 18px 18px 16px; color: #fff; }
+  .stat-main .s-label { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .stat-main .s-value { font-family: var(--font-display); font-size: clamp(36px, 4.4vw, 46px); font-weight: 700; line-height: 1.1; margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+  .stat-main .s-sub { margin-top: 5px; font-size: 12.5px; color: #b8c6d8; line-height: 1.45; }
+  .stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .stat { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-width: 0; }
+  .stat .s-label { font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+  .stat .s-value { font-size: clamp(21px, 2.4vw, 25px); font-weight: 800; color: var(--navy); margin-top: 3px; font-variant-numeric: tabular-nums; letter-spacing: -.015em; line-height: 1.15; }
+  .stat .s-sub { margin-top: 3px; font-size: 11.5px; color: var(--muted); line-height: 1.42; overflow-wrap: anywhere; }
+  .stat.neg .s-value { color: var(--red-ink); }
+
+  .burn-row { margin-top: 14px; }
+  .burn-top { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); }
+  .burn-bar { height: 10px; margin-top: 6px; border-radius: 999px; background: #e8eef5; overflow: hidden; }
+  .burn-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--teal), #4bb5a7); transition: width .2s ease; }
+  .burn-fill.high { background: linear-gradient(90deg, #d99a2b, var(--gold)); }
+  .burn-fill.over { background: linear-gradient(90deg, #b3402f, #d0604f); }
+  .worst-note { margin: 12px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--navy-muted); }
+  .badge-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .warn-badge { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #ecc6bf; background: var(--red-soft); color: #6e2116; font-size: 13px; line-height: 1.45; font-weight: 600; }
+  .warn-badge[hidden] { display: none; }
+  .warn-badge.caution { border-color: #ecd9a8; background: var(--gold-soft); color: #5f4200; }
+  .warn-badge .w-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: #b3402f; color: #fff; font-size: 12px; font-weight: 800; line-height: 1; }
+  .warn-badge.caution .w-icon { background: #a06a00; }
+  .warn-badge strong { color: inherit; font-weight: 800; }
+  .line-note { margin: 14px 0 0; }
+
+  .summary-text { margin: 2px 0 12px; padding: 14px 16px; border-radius: 14px; background: var(--navy); color: #dbe4ef; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow: auto; }
+  .btn-copy { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 13px 16px; border: 0; border-radius: 12px; background: var(--teal); color: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .btn-copy:hover { background: var(--teal-ink); }
+  .btn-copy:focus-visible { outline: 3px solid rgba(42, 157, 143, .35); outline-offset: 2px; }
+  .copy-status { min-height: 18px; margin: 8px 0 0; font-size: 12.5px; font-weight: 700; color: var(--teal-ink); text-align: center; }
+
+  .cta-linklist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .cta-linklist li { font-size: 13.5px; line-height: 1.45; }
+  .cta-linklist a { font-weight: 800; color: var(--teal-ink); }
+
+  .faq-section { max-width: 1040px; margin: 0 auto; padding: 50px 24px 60px; }
+  .faq-section .toolkit-head { margin-bottom: 6px; }
+  .faq-section .faq-list { max-width: none; margin-top: 14px; }
+
+  @media (max-width: 960px) {
+    .calc-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .co-row { gap: 6px 8px; }
+    .co-list { padding: 0 12px; }
+  }
+  @media (max-width: 560px) {
+    .calculator-wrap { padding: 0 14px; margin-top: -40px; }
+    .panel { padding: 18px 16px 16px; border-radius: 16px; }
+    .field-grid { grid-template-columns: 1fr; }
+    .faq-section { padding: 36px 16px 44px; }
+  }
+  @media (max-width: 380px) {
+    .stat-grid { grid-template-columns: 1fr; }
+  }
+
+
+
+  /* ---------- Free Paint Quantity Calculator (added 2026-12-25) ---------- */
+  .room-list { display: flex; flex-direction: column; gap: 12px; margin: 2px 0 0; }
+  .room-card { border: 1px solid var(--line); border-radius: 14px; background: #fbfcfe; padding: 14px 14px 12px; min-width: 0; }
+  .room-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .room-name { flex: 1 1 auto; min-width: 0; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; font-size: 15px; font-weight: 800; color: var(--navy); background: #fff; }
+  .room-name::placeholder { color: #9aabc0; font-weight: 600; }
+  .room-name:focus-visible, .room-cell input:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .room-del { flex: none; width: 40px; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--red-ink); font-size: 21px; font-weight: 700; line-height: 1; cursor: pointer; }
+  .room-del:hover { background: var(--red-soft); border-color: #e3b8b0; }
+  .room-del:disabled { opacity: .35; cursor: default; background: #fff; }
+  .room-dims { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .room-cell { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .room-mini { display: block; font-size: 10px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .room-cell input { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; text-align: right; font-variant-numeric: tabular-nums; min-width: 0; }
+  .room-cell input::placeholder { color: #9aabc0; font-weight: 500; }
+  .room-coats { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .seg-coats { display: flex; width: 100%; height: 42px; padding: 3px; }
+  .seg-coats button { flex: 1 1 0; height: 34px; padding: 0; font-size: 13px; }
+  .room-opts { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 2px 0 8px; }
+  .chk { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; color: var(--navy); cursor: pointer; line-height: 1.3; }
+  .chk input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--teal); }
+  .room-line { margin: 0; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12px; line-height: 1.5; color: var(--muted); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .room-line strong { color: var(--navy); }
+
+  .stat .s-value.sm { font-size: clamp(17px, 1.9vw, 20px); line-height: 1.25; }
+  .breakdown-wrap { margin-top: 14px; }
+  .breakdown-title { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  table.breakdown { font-size: 13px; }
+  table.breakdown th { padding: 8px 9px; }
+  table.breakdown td { padding: 8px 9px; }
+  table.breakdown td.rm { font-weight: 800; color: var(--navy); }
+  table.breakdown td.num { white-space: nowrap; }
+
+  .guide-wrap { max-width: 920px; margin: 46px auto 0; padding: 0 24px; }
+  .btn-copy.btn-print { margin-top: 8px; background: #ffffff; color: var(--teal-ink); border: 1.5px solid var(--teal); }
+  .btn-copy.btn-print:hover { background: var(--teal-soft); }
+
+  /* ---------- Paint calculator print view ---------- */
+  @media print {
+    .site-header, .hero, .skip-link, .toolkit-section, .guide-wrap, .faq-section, .site-footer, .no-print { display: none !important; }
+    body { background: #ffffff; }
+    .calculator-wrap { max-width: none; margin: 0; padding: 0; }
+    .calc-grid { display: block; }
+    .calc-inputs { display: none !important; }
+    .calc-col { display: block; }
+    .panel { box-shadow: none; border: none; padding: 0 0 14px; border-radius: 0; }
+    .panel + .panel { border-top: 1px solid #cfd8e3; padding-top: 14px; }
+    .step-num { display: none; }
+    .stat-main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary-text { max-height: none; overflow: visible; white-space: pre-wrap; }
+    .btn-copy { display: none !important; }
+    .copy-status { display: none !important; }
+  }
+  @media (max-width: 560px) {
+    .room-card { padding: 12px 10px 10px; }
+    .room-dims { gap: 6px; }
+    .room-cell input { padding: 0 6px; font-size: 14px; }
+    .seg-coats button { font-size: 12.5px; }
+    table.breakdown th, table.breakdown td { padding: 8px 7px; }
+    .guide-wrap { padding: 0 14px; margin-top: 34px; }
+  }
+
+
+
+  /* ---------- Free Tile & Flooring Quantity Calculator (added 2026-12-27) ---------- */
+  .zone-bar { display: grid; grid-template-columns: auto minmax(0, 1fr) 86px; grid-template-areas: "mode pat waste"; gap: 8px; align-items: end; margin-bottom: 8px; }
+  .zone-mode-cell { grid-area: mode; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .zone-pat-cell { grid-area: pat; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .zone-waste-cell { grid-area: waste; display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .seg-mode { display: flex; height: 42px; padding: 3px; }
+  .seg-mode button { height: 34px; padding: 0 10px; font-size: 12.5px; white-space: nowrap; }
+  .zone-pat-cell select { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 6px; font: inherit; font-size: 13px; font-weight: 700; color: var(--navy); background: #fff; min-width: 0; }
+  .field select { width: 100%; height: 46px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 10px; font: inherit; font-size: 14px; font-weight: 700; color: var(--navy); background: #fff; min-width: 0; }
+  .zone-pat-cell select:focus-visible, .field select:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .zone-waste-cell input { width: 100%; height: 42px; border: 1.5px solid var(--line); border-radius: 10px; padding: 0 8px; font: inherit; font-size: 15px; font-weight: 700; color: var(--navy); background: #fff; text-align: right; font-variant-numeric: tabular-nums; min-width: 0; }
+  .zone-waste-cell input:focus-visible { outline: 3px solid rgba(42, 157, 143, .28); outline-offset: 1px; border-color: var(--teal); }
+  .zone-dims .z-area-cell { display: none; }
+  .zone-dims.area-mode { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .zone-dims.area-mode .z-len-cell, .zone-dims.area-mode .z-wid-cell { display: none; }
+  .zone-dims.area-mode .z-area-cell { display: flex; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .unit-field.long input { padding-right: 88px; }
+  .unit-field.long .suffix { font-size: 13px; }
+  .seg-reserve { display: flex; width: 100%; height: 46px; padding: 3px; }
+  .seg-reserve button { flex: 1 1 0; height: 38px; padding: 0; font-size: 13px; }
+  .guide-wrap { max-width: 920px; margin: 46px auto 0; padding: 0 24px; }
+  .btn-copy.btn-print { margin-top: 8px; background: #ffffff; color: var(--teal-ink); border: 1.5px solid var(--teal); }
+  .btn-copy.btn-print:hover { background: var(--teal-soft); }
+  .breakdown-wrap { margin-top: 14px; }
+  .breakdown-title { margin: 0 0 6px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  table.breakdown { font-size: 13px; }
+  table.breakdown th, table.breakdown td { padding: 8px 9px; }
+  table.breakdown td.rm { font-weight: 800; color: var(--navy); }
+  table.breakdown td.num { white-space: nowrap; }
+  .stat .s-value.sm2 { font-size: clamp(15px, 1.7vw, 18px); line-height: 1.3; }
+
+  /* ---------- Tile calculator print view ---------- */
+  @media print {
+    .site-header, .hero, .skip-link, .toolkit-section, .guide-wrap, .faq-section, .site-footer, .no-print { display: none !important; }
+    body { background: #ffffff; }
+    .calculator-wrap { max-width: none; margin: 0; padding: 0; }
+    .calc-grid { display: block; }
+    .calc-inputs { display: none !important; }
+    .calc-col { display: block; }
+    .panel { box-shadow: none; border: none; padding: 0 0 14px; border-radius: 0; }
+    .panel + .panel { border-top: 1px solid #cfd8e3; padding-top: 14px; }
+    .step-num { display: none; }
+    .stat-main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .summary-text { max-height: none; overflow: visible; white-space: pre-wrap; }
+    .btn-copy { display: none !important; }
+    .copy-status { display: none !important; }
+  }
+  @media (max-width: 560px) {
+    .zone-bar { grid-template-columns: minmax(0, 1fr) 84px; grid-template-areas: "mode waste" "pat pat"; }
+    .guide-wrap { padding: 0 14px; margin-top: 34px; }
+    table.breakdown th, table.breakdown td { padding: 8px 7px; }
+    .unit-field.long input { padding-right: 80px; }
+  }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark"><rect width="40" height="40" rx="10" fill="#0e2036"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#e9c46a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#2a9d8f"></rect></svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">Tile Calculator</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../">Calculator</a>
+      <a href="../guides/">Guides</a>
+      <a href="../#toolkit">Toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Free tile &amp; flooring quantity calculator</p>
+      <h1>How many boxes of tile do you need? <span class="accent">Plan boxes, grout and thinset before you buy.</span></h1>
+      <p class="hero-lead">Add each area &mdash; bathroom floor, shower walls, entryway &mdash; as length &times; width or a measured area, pick a layout pattern for the waste allowance, and enter the coverage printed on the tile box. The calculator rounds up to whole boxes, adds any reserve box you choose, and gives approximate grout and thinset quantities plus an optional cost. Free, no sign-up, and nothing you type leaves this browser tab.</p>
+      <div class="hero-meta"><span>Updated Dec 27, 2026 &middot; Free &middot; Runs in your browser &middot; Feet/inches or metres/centimetres</span></div>
+      <div class="sample-notice" role="note">
+        <span class="pill">Sample</span>
+        <p><strong>Fictional sample zones.</strong> The zones below start as a made-up example (a bathroom floor, shower walls and an entryway). Replace them with your own measurements; results are planning estimates based only on what you enter.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="calculator-wrap" id="calculator">
+    <div class="calc-grid">
+
+      <div class="calc-col calc-inputs">
+        <!-- ===================== 1. UNITS & TILE ORDER ===================== -->
+        <section class="panel" aria-labelledby="settings-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="settings-title"><span class="step-num">1</span>Units &amp; tile order</h2>
+            <div class="seg" role="group" aria-label="Measurement system">
+              <button type="button" id="seg-imperial" aria-pressed="true">Feet &middot; in</button>
+              <button type="button" id="seg-metric" aria-pressed="false">Metres &middot; cm</button>
+            </div>
+          </div>
+          <p class="panel-sub">Pick your measurement system &mdash; room sizes, tile size, joints and box coverage switch together. <strong>Box coverage is printed on your tile box</strong>, so copy that number for the best estimate.</p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="in-box-cov">Tile coverage per box</label>
+              <div class="unit-field long">
+                <input id="in-box-cov" type="number" inputmode="decimal" min="0" step="0.5" value="15" autocomplete="off">
+                <span class="cur suffix" id="suffix-boxcov" aria-hidden="true">sq ft/box</span>
+              </div>
+              <p class="field-hint" id="hint-boxcov">Copy the sq ft per box from the tile box label. 15 sq ft/box is a planning example only &mdash; the box label wins.</p>
+            </div>
+            <div class="field">
+              <label for="in-price-box">Tile price per box (optional)</label>
+              <div class="unit-field">
+                <span class="cur prefix" aria-hidden="true">$</span>
+                <input id="in-price-box" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 35" autocomplete="off">
+              </div>
+              <p class="field-hint">Uses the boxes to buy (calculated boxes plus any reserve box) at the same price per box.</p>
+            </div>
+            <div class="field">
+              <label for="in-tile-w">Tile size &mdash; width &times; height</label>
+              <div class="pair">
+                <div class="unit-field"><input id="in-tile-w" type="number" inputmode="decimal" min="0" step="0.5" value="12" autocomplete="off" aria-label="Tile width"><span class="cur suffix u-tile" aria-hidden="true">in</span></div>
+                <div class="unit-field"><input id="in-tile-h" type="number" inputmode="decimal" min="0" step="0.5" value="24" autocomplete="off" aria-label="Tile height"><span class="cur suffix u-tile" aria-hidden="true">in</span></div>
+              </div>
+              <p class="field-hint">Used only for the grout estimate. Enter the face size (width, then height) printed on the tile box.</p>
+            </div>
+            <div class="field">
+              <label>Reserve boxes</label>
+              <div class="seg seg-reserve" role="group" aria-label="Reserve boxes to add">
+                <button type="button" class="res-btn" data-reserve="0" aria-pressed="true">None</button>
+                <button type="button" class="res-btn" data-reserve="1" aria-pressed="false">+1 box</button>
+                <button type="button" class="res-btn" data-reserve="2" aria-pressed="false">+2 boxes</button>
+              </div>
+              <p class="field-hint">Optional extra box for cuts, breakage and future repairs &mdash; from the same dye lot. Shown separately from the rounded-up calculation.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 2. GROUT & THINSET SETTINGS ===================== -->
+        <section class="panel" aria-labelledby="mix-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="mix-title"><span class="step-num">2</span>Grout &amp; thinset settings</h2>
+          </div>
+          <p class="panel-sub">Optional <strong>approximate planning estimates</strong> for grout and thinset (tile mortar). Always verify against the manufacturer coverage specs printed on the bag.</p>
+
+          <div class="field-grid">
+            <div class="field">
+              <label for="in-joint">Grout joint width</label>
+              <div class="unit-field">
+                <input id="in-joint" type="number" inputmode="decimal" min="0" step="0.0625" value="0.125" autocomplete="off">
+                <span class="cur suffix" id="suffix-joint" aria-hidden="true">in</span>
+              </div>
+              <p class="field-hint" id="hint-joint">1/8 in is a common joint. Joints up to 1/8 in can use unsanded grout; wider joints generally call for sanded grout &mdash; check the grout label.</p>
+            </div>
+            <div class="field">
+              <label for="in-thick">Tile thickness (grout depth)</label>
+              <div class="unit-field">
+                <input id="in-thick" type="number" inputmode="decimal" min="0" step="0.0625" value="0.375" autocomplete="off">
+                <span class="cur suffix" id="suffix-thick" aria-hidden="true">in</span>
+              </div>
+              <p class="field-hint" id="hint-thick">Grout is estimated to fill the joint to about the tile&rsquo;s thickness: floor tile is often 3/8 in, wall tile 1/4&ndash;5/16 in.</p>
+            </div>
+            <div class="field">
+              <label for="in-grout-bag">Grout bag size</label>
+              <div class="unit-field">
+                <input id="in-grout-bag" type="number" inputmode="decimal" min="0" step="1" value="25" autocomplete="off">
+                <span class="cur suffix" id="suffix-groutbag" aria-hidden="true">lb bag</span>
+              </div>
+              <p class="field-hint" id="hint-groutbag">Enter the bag size you plan to buy (common sizes: 10 lb or 25 lb). Metric bags are about 5 kg or 11.3 kg.</p>
+            </div>
+            <div class="field">
+              <label for="in-trowel">Thinset trowel notch</label>
+              <select id="in-trowel">
+                <option value="0" selected>1/4 &times; 1/4 in (6 &times; 6 mm) &mdash; ~95 sq ft</option>
+                <option value="1">3/8 &times; 3/8 in (10 &times; 10 mm) &mdash; ~63 sq ft</option>
+                <option value="2">1/2 &times; 1/2 in (13 &times; 13 mm) &mdash; ~47 sq ft</option>
+              </select>
+              <p class="field-hint">Larger notches spread more mortar per square foot. The coverage field below updates when you change the notch; you can still edit it.</p>
+            </div>
+            <div class="field">
+              <label for="in-thinset-cov">Thinset coverage per bag</label>
+              <div class="unit-field long">
+                <input id="in-thinset-cov" type="number" inputmode="decimal" min="0" step="1" value="95" autocomplete="off">
+                <span class="cur suffix" id="suffix-thinset" aria-hidden="true">sq ft/bag</span>
+              </div>
+              <p class="field-hint" id="hint-thinset">Planning default: 95 sq ft per 50 lb bag with a 1/4 &times; 1/4 in trowel. Coverage changes with notch, tile size and mortar &mdash; your bag&rsquo;s spec wins.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== 3. ZONES ===================== -->
+        <section class="panel" aria-labelledby="zones-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="zones-title"><span class="step-num">3</span>Tile areas (zones)</h2>
+            <div class="co-tools">
+              <button type="button" class="btn-ghost" id="btn-sample">Reset sample</button>
+            </div>
+          </div>
+          <p class="panel-sub">Add one zone per area to tile &mdash; for example bathroom floor, each shower wall and entryway. Enter <strong>length &times; width</strong> or tap <strong>Area</strong> to type a measured area directly, and subtract fixed objects (tub, vanity, cabinet) in <strong>Deduct</strong>. Pick the layout pattern to set a waste allowance, or edit the waste % yourself.</p>
+
+          <div id="zone-list" class="room-list"></div>
+          <button type="button" class="btn-ghost co-add" id="btn-add-zone">+ Add zone</button>
+        </section>
+      </div>
+
+      <div class="calc-col">
+        <!-- ===================== 4. RESULTS ===================== -->
+        <section class="panel results-panel" aria-labelledby="res-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="res-title"><span class="step-num">4</span>Tile &amp; material quantity</h2>
+            <span class="sample-tag" id="res-units-tag">Imperial &middot; ft / in</span>
+          </div>
+
+          <div aria-live="polite">
+            <div class="stat-main">
+              <div class="s-label">Boxes to buy (rounded up)</div>
+              <div class="s-value" id="out-boxes">9 boxes</div>
+              <div class="s-sub" id="out-boxes-sub">9 boxes calculated &middot; covers 135 sq ft</div>
+            </div>
+
+            <div class="stat-grid">
+              <div class="stat">
+                <div class="s-label">Net tile area</div>
+                <div class="s-value" id="out-net">119 sq ft</div>
+                <div class="s-sub" id="out-net-sub">Gross 124 sq ft &middot; deducted 5 sq ft</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Required w/ waste</div>
+                <div class="s-value" id="out-req">134.2 sq ft</div>
+                <div class="s-sub" id="out-req-sub">before waste 119 sq ft &middot; waste +15.2 sq ft</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Actual overage</div>
+                <div class="s-value" id="out-over">13.4%</div>
+                <div class="s-sub" id="out-over-sub">135 sq ft bought (9 &times; 15 sq ft/box) vs 119 sq ft net</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Grout (approx.)</div>
+                <div class="s-value sm2" id="out-grout">6.4 lb</div>
+                <div class="s-sub" id="out-grout-sub">&asymp; 1 &times; 25 lb bag &middot; joint 1/8 in &middot; depth 3/8 in</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Thinset (approx.)</div>
+                <div class="s-value sm2" id="out-thinset">2 bags</div>
+                <div class="s-sub" id="out-thinset-sub">&asymp; 100 lb &middot; 1/4 &times; 1/4 in trowel &middot; 95 sq ft/bag</div>
+              </div>
+              <div class="stat">
+                <div class="s-label">Estimated tile cost</div>
+                <div class="s-value" id="out-cost">&mdash;</div>
+                <div class="s-sub" id="out-cost-sub">Enter a price per box to estimate</div>
+              </div>
+            </div>
+
+            <div class="badge-stack">
+              <div class="warn-badge" id="warn-deduct" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-deduct-text"></span>
+              </div>
+              <div class="warn-badge caution" id="warn-waste" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-waste-text"></span>
+              </div>
+              <div class="warn-badge caution" id="warn-lot" role="status" hidden>
+                <span class="w-icon" aria-hidden="true">!</span>
+                <span id="warn-lot-text"></span>
+              </div>
+            </div>
+
+            <div class="breakdown-wrap">
+              <p class="breakdown-title">Zone by zone</p>
+              <div class="table-wrap">
+                <table class="data stack breakdown">
+                  <thead>
+                    <tr><th>Zone</th><th class="num">Net area</th><th class="num">Waste</th><th class="num">Required</th></tr>
+                  </thead>
+                  <tbody id="breakdown-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <p class="table-note line-note">Approximate planning estimate only &mdash; always verify against manufacturer coverage specs and the tile, grout and thinset labels. Not construction, financial or legal advice.</p>
+        </section>
+
+        <!-- ===================== 5. COPY / PRINT SUMMARY ===================== -->
+        <section class="panel" aria-labelledby="sum-title">
+          <div class="panel-head">
+            <h2 class="panel-title" id="sum-title"><span class="step-num">5</span>Copy or print your tile order list</h2>
+          </div>
+          <p class="panel-sub">A plain-text summary of the zones, settings, boxes to buy, overage, grout and thinset &mdash; ready to paste into a note, send to whoever is ordering or installing, or print and take to the store.</p>
+          <pre class="summary-text" id="summary-text" aria-label="Tile quantity summary preview"></pre>
+          <button type="button" class="btn-copy no-print" id="btn-copy">Copy tile summary</button>
+          <button type="button" class="btn-copy btn-print no-print" id="btn-print">Print this summary</button>
+          <p class="copy-status no-print" id="copy-status" aria-live="polite"></p>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===================== TOOLKIT CTA ===================== -->
+  <section class="toolkit-section" id="tools" aria-labelledby="tools-title">
+    <div class="cta-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit for home projects</p>
+        <h2 id="tools-title">Keep the tile order, budget and receipts in one place.</h2>
+        <p>This tile calculator is free and stays that way. When the project grows into a full remodel, these StayLedger downloads pick up where the calculator stops.</p>
+      </div>
+
+      <!-- UPCOMING PRODUCT SLOT (swap in when live on Gumroad):
+           - Tile & Flooring Quantity Calculator Spreadsheet - $8.99 (launch $6.74): box count, waste by pattern,
+             actual overage, grout & thinset and an order log (Excel & Google Sheets).
+           Add a .tool-card block below (or replace the free-kit card) with the real Gumroad link. -->
+
+      <div class="toolkit-grid">
+        <article class="tool-card featured">
+          <span class="tool-tag">8-tab tracker &middot; $14</span>
+          <h3>Home Renovation &amp; Remodel Budget Tracker</h3>
+          <p class="tool-desc">An 8-tab spreadsheet for Microsoft Excel &amp; Google Sheets: Start Here, Dashboard (12 cards, 2 charts), Room Budget, Expense Log, Change Orders, Contractor Bids, Selections &amp; Paint and Remodel Checklist &mdash; 1,400+ built-in formulas. Includes a fictional sample workbook, a blank workbook and a 4-page Quick-Start Guide (PDF).</p>
+          <div class="tool-price"><span class="amount">$14</span><span class="price-note">$10.50 with code REMODEL25</span></div>
+          <p class="promo-note">Launch offer: use code <code>REMODEL25</code> at checkout for 25% off &mdash; $10.50 instead of $14 (first 10 buyers).</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/home-renovation-remodel-budget-tracker?code=REMODEL25" target="_blank" rel="noopener noreferrer">Get the Remodel Budget Tracker <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad &middot; planning template only, not advice.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free &middot; $0 download</span>
+          <h3>Free Rental Tax &amp; Deal Starter Kit</h3>
+          <p class="tool-desc">Start with the 56-point Rental Deal Screening Checklist (free 3-page PDF) and our plain-English bookkeeping guides &mdash; a practical starting point for hosts, landlords and small rental investors. Useful if a remodel or a new property is part of your plan.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free download</span></div>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Get the free Starter Kit <span aria-hidden="true">→</span></a>
+          <p class="tool-foot">Delivered through Gumroad at $0 &middot; educational tool only.</p>
+          <ul class="cta-linklist" style="margin-top:12px">
+            <li><a href="../paint-calculator/">Free Paint Quantity Calculator <span aria-hidden="true">→</span></a></li>
+            <li><a href="../remodel-change-order-calculator/">Free Remodel Change Order &amp; Contingency Calculator <span aria-hidden="true">→</span></a></li>
+            <li><a href="../guides/">Free home &amp; rental guides <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== GUIDE ===================== -->
+  <section class="guide-wrap" id="how-it-works" aria-labelledby="guide-title">
+    <article class="article-card">
+      <h2 id="guide-title">How many tiles or boxes do you need?</h2>
+      <p class="lede">Tile ordering comes down to one idea: measure the net area, add a waste allowance for your layout pattern, then divide by the coverage printed on the box and round up. Every number in the calculator above is that formula, applied zone by zone.</p>
+
+      <h3>The six-step tile quantity formula</h3>
+      <div class="formula-grid">
+        <div class="formula"><span class="f-label">1 &middot; Zone area</span><span class="f-eq">length &times; width (or measured area)</span><span class="f-note">Add one zone per separate surface: floor, each shower wall, backsplash.</span></div>
+        <div class="formula"><span class="f-label">2 &middot; Deduct fixed objects</span><span class="f-eq">gross area &minus; deducted area</span><span class="f-note">Tub, vanity, cabinets or appliances the tile will not cover.</span></div>
+        <div class="formula"><span class="f-label">3 &middot; Pattern waste</span><span class="f-eq">net area &times; (1 + waste %)</span><span class="f-note">Straight 10% &middot; offset/brick 12% &middot; diagonal 15% &middot; herringbone 20%.</span></div>
+        <div class="formula"><span class="f-label">4 &middot; Required area</span><span class="f-eq">sum of every zone&rsquo;s required area</span><span class="f-note">Each zone can have its own pattern and waste %.</span></div>
+        <div class="formula"><span class="f-label">5 &middot; Boxes</span><span class="f-eq">required area &divide; coverage per box, rounded up</span><span class="f-note">Always rounded up, never down. Reserve boxes are added separately.</span></div>
+        <div class="formula"><span class="f-label">6 &middot; Actual overage</span><span class="f-eq">(coverage bought &minus; net area) &divide; net area</span><span class="f-note">Box rounding (and any reserve box) makes real overage higher than the waste %.</span></div>
+      </div>
+
+      <h3>Worked example: a 10 &times; 12 ft floor, straight layout</h3>
+      <p>No deducted area, 10% waste for a straight (grid) layout, and a tile box that covers 15 sq ft:</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead><tr><th>Step</th><th class="num">Calculation</th><th class="num">Result</th></tr></thead>
+          <tbody>
+            <tr><td>Gross area</td><td class="num" data-label="Calculation">10 &times; 12</td><td class="num" data-label="Result">120 sq ft</td></tr>
+            <tr><td>Waste (straight)</td><td class="num" data-label="Calculation">120 &times; 10%</td><td class="num" data-label="Result">+12 sq ft</td></tr>
+            <tr><td>Required area</td><td class="num" data-label="Calculation">120 &times; 1.10</td><td class="num" data-label="Result">132 sq ft</td></tr>
+            <tr><td>Box coverage</td><td class="num" data-label="Calculation">from the tile box label</td><td class="num" data-label="Result">15 sq ft/box</td></tr>
+            <tr><td>Boxes</td><td class="num" data-label="Calculation">132 &divide; 15 = 8.8 &rarr; round up</td><td class="num" data-label="Result">9 boxes</td></tr>
+            <tr><td>Coverage bought</td><td class="num" data-label="Calculation">9 &times; 15</td><td class="num" data-label="Result">135 sq ft</td></tr>
+            <tr class="total"><td>Actual overage</td><td class="num" data-label="Calculation">(135 &minus; 120) &divide; 120</td><td class="num" data-label="Result">12.5% over net area</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Planning defaults used in this calculator</h3>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead><tr><th>Item</th><th class="num">Imperial</th><th class="num">Metric</th></tr></thead>
+          <tbody>
+            <tr><td>Straight (grid) layout waste</td><td class="num" data-label="Imperial">10%</td><td class="num" data-label="Metric">10%</td></tr>
+            <tr><td>Offset / brick (running bond) waste</td><td class="num" data-label="Imperial">12%</td><td class="num" data-label="Metric">12%</td></tr>
+            <tr><td>Diagonal layout waste</td><td class="num" data-label="Imperial">15%</td><td class="num" data-label="Metric">15%</td></tr>
+            <tr><td>Herringbone / chevron waste</td><td class="num" data-label="Imperial">20%</td><td class="num" data-label="Metric">20%</td></tr>
+            <tr><td>Common grout joint width</td><td class="num" data-label="Imperial">1/8 in</td><td class="num" data-label="Metric">3 mm</td></tr>
+            <tr><td>Typical floor tile thickness</td><td class="num" data-label="Imperial">3/8 in</td><td class="num" data-label="Metric">10 mm</td></tr>
+            <tr><td>Grout density (planning)</td><td class="num" data-label="Imperial">about 100 lb/ft&sup3;</td><td class="num" data-label="Metric">about 1.6 kg/L</td></tr>
+            <tr><td>Grout mixing allowance</td><td class="num" data-label="Imperial">10%</td><td class="num" data-label="Metric">10%</td></tr>
+            <tr><td>Thinset &mdash; 1/4 &times; 1/4 in (6 &times; 6 mm) notch</td><td class="num" data-label="Imperial">~95 sq ft per 50 lb bag</td><td class="num" data-label="Metric">~8.8 m&sup2; per 20 kg bag</td></tr>
+            <tr><td>Thinset &mdash; 3/8 &times; 3/8 in (10 &times; 10 mm) notch</td><td class="num" data-label="Imperial">~63 sq ft per 50 lb bag</td><td class="num" data-label="Metric">~5.9 m&sup2; per 20 kg bag</td></tr>
+            <tr><td>Thinset &mdash; 1/2 &times; 1/2 in (13 &times; 13 mm) notch</td><td class="num" data-label="Imperial">~47 sq ft per 50 lb bag</td><td class="num" data-label="Metric">~4.4 m&sup2; per 20 kg bag</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Planning defaults only &mdash; not a claim about any specific product. Always check the tile box, grout bag and mortar bag labels.</p>
+
+      <h3>What changes how much tile you actually use</h3>
+      <ul>
+        <li><strong>Room shape and cuts.</strong> Out-of-square rooms, alcoves, doorway transitions and lots of edges mean more cuts and more offcuts that cannot be reused.</li>
+        <li><strong>Layout pattern.</strong> Diagonal and herringbone layouts cut more tile at every edge, which is why they carry a higher waste allowance.</li>
+        <li><strong>Tile size and format.</strong> Large-format tile usually needs wider joints and more careful cutting; small mosaic sheets can leave more partial pieces.</li>
+        <li><strong>Breakage and defects.</strong> A few tiles can arrive chipped or cracked, and installation breakage happens. A reserve box covers it.</li>
+        <li><strong>Dye lot (batch).</strong> Tile colour can vary from batch to batch, so order every box for the project at once from the same lot and check the lot code on each box label.</li>
+        <li><strong>Trim and edge pieces.</strong> Bullnose, edge trim, steps and thresholds are usually sold separately and are not included in this area calculation.</li>
+      </ul>
+
+      <h3>How the grout and thinset estimates work</h3>
+      <p><strong>Grout.</strong> Grout fills the joints between tiles, so the quantity depends on tile size, joint width and tile thickness. The calculator uses the standard joint-volume method that grout makers print: per square foot, grout (lb) = (length + width) &divide; (length &times; width) &times; joint width &times; tile thickness &times; 144 &times; 100 &divide; 1,728. In metric: grout (kg/m&sup2;) = (A + B) &divide; (A &times; B) &times; joint width &times; depth &times; 1.6, with tile, joint and depth in millimetres. It then adds 10% for mixing and clean-up and rounds up to your grout bag size. Smaller tile and wider joints use much more grout &mdash; a 2 &times; 2 in mosaic has six times as much joint per square foot as a 12 &times; 12 in tile.</p>
+      <p>Joints up to about 1/8 in (3 mm) can use unsanded grout, while wider joints generally call for sanded grout; check the grout label. The estimate uses the single tile size entered in step 1 for all zones, and assumes cement-based grout filled to the tile thickness &mdash; ready-mixed, epoxy and premixed grouts are usually sold and figured differently.</p>
+      <p><strong>Thinset (tile mortar).</strong> Thinset is estimated as the net tile area divided by the coverage per bag you enter, rounded up. Coverage depends on the trowel notch: a 1/4 &times; 1/4 in (6 &times; 6 mm) square notch spreads about 95 sq ft (8.8 m&sup2;) per 50 lb (20 kg) bag, a 3/8 &times; 3/8 in (10 &times; 10 mm) notch about 63 sq ft (5.9 m&sup2;), and a 1/2 &times; 1/2 in (13 &times; 13 mm) notch about 47 sq ft (4.4 m&sup2;). Back-buttering large-format tile, uneven substrates and exterior or wet areas use more &mdash; your mortar bag&rsquo;s coverage chart wins.</p>
+
+      <h3>Measuring tips for a better tile order</h3>
+      <ul>
+        <li>Measure each surface separately and round up to the nearest 0.5 ft (or 10 cm). Rooms are rarely perfectly square &mdash; note the widest consistent figures.</li>
+        <li>For shower walls, measure each wall as height &times; width and add each one as its own zone; deduct a niche or window if you want a tighter figure.</li>
+        <li>Deduct fixed objects like a bathtub, vanity or cabinet run, but do not deduct tiny fixtures such as a toilet flange or door stop.</li>
+        <li>Spending a little extra on an extra half-bag of grout or thinset is cheap insurance; running short mid-install and mixing a second batch can cause colour variation.</li>
+        <li>Order all boxes at once from the same lot, check the lot code when they arrive, and keep any spare tile in the original box for future repairs.</li>
+      </ul>
+    </article>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="faq-section" id="faq" aria-labelledby="faq-title">
+    <div class="toolkit-head">
+      <p class="section-eyebrow">Good to know</p>
+      <h2 id="faq-title">Tile, grout and thinset questions, answered.</h2>
+      <p>Eight questions people ask before ordering tile for a floor, wall or shower.</p>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary>How many boxes of tile do I need?</summary>
+        <div class="faq-a">
+          <p>Measure the area, subtract fixed objects the tile will not cover, add the waste allowance for your layout pattern, then divide by the coverage printed on the tile box and round up. Example: a 10 × 12 ft floor is 120 sq ft; with 10% waste for a straight layout that becomes 132 sq ft; at 15 sq ft per box, 132 ÷ 15 = 8.8, so buy 9 boxes. Add an optional reserve box only if you want a spare from the same dye lot.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much tile waste should I add for each layout pattern?</summary>
+        <div class="faq-a">
+          <p>Common planning defaults are: straight (grid) layout 10%, offset or brick (running bond) 12%, diagonal 15% (15–20% for large-format tile or irregular rooms) and herringbone or chevron 20%. These are planning figures from tile-ordering guidance, not a promise; your installer's advice and the manufacturer's instructions take priority. You can type any waste percentage for each zone.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Where do I find the tile coverage per box?</summary>
+        <div class="faq-a">
+          <p>Every tile box lists the coverage, usually in square feet or square metres per box and the number of pieces per box. Enter that number in step 1. If your product is listed only in pieces per box, multiply pieces per box by the area of one tile. The calculator's 15 sq ft/box (about 1.39 m²/box) figure is only a planning example.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Why round up, and should I buy an extra reserve box?</summary>
+        <div class="faq-a">
+          <p>Boxes are always rounded up, never down, because the calculated requirement is the minimum you need. A reserve box (usually 1) covers cuts, breakage and future repairs, and tile colour can vary between dye lots (batches), so order every box for the project at once from the same lot and check the lot code on each box label. The calculator shows any reserve box separately from the rounded-up calculation.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How is the grout quantity calculated?</summary>
+        <div class="faq-a">
+          <p>Grout fills the joints between tiles, so the amount depends on tile size, joint width and tile thickness. The calculator uses the standard joint-volume method: joint length per area = (length + width) / (length × width), multiplied by joint width, tile thickness and a cement-grout density of about 100 lb per cubic foot (1.6 kg per litre), then adds 10% for mixing and clean-up. Example: 119 sq ft of 12 × 24 in tile with 1/8 in joints and 3/8 in thickness takes about 6.4 lb of grout, or one 25 lb bag. Grout makers' coverage charts differ by about 15% for the same joint, so always check the bag. The estimate uses the single tile size entered in step 1.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>How much thinset (tile mortar) do I need?</summary>
+        <div class="faq-a">
+          <p>Thinset coverage depends on the trowel notch and the mortar. Common planning figures for a 50 lb (20 kg) bag are about 95 sq ft (8.8 m²) with a 1/4 × 1/4 in (6 × 6 mm) square notch, about 63 sq ft (5.9 m²) with 3/8 × 3/8 in (10 × 10 mm), and about 47 sq ft (4.4 m²) with 1/2 × 1/2 in (13 × 13 mm). Large-format tile, back-buttering and uneven surfaces use more. Your mortar bag's coverage chart wins.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Should I deduct a bathtub, vanity, cabinet or shower niche?</summary>
+        <div class="faq-a">
+          <p>Yes. Deduct any fixed object in that zone that the tile will not cover, such as a bathtub, vanity, cabinet run or appliance footprint. Do not deduct small obstructions like a toilet flange or door stop. For a shower, measure each wall as its own zone (length × height) and deduct a niche or window if you want a tighter estimate.</p>
+        </div>
+      </details>
+      <details class="faq-item">
+        <summary>Is this tile calculator accurate? Is my data sent anywhere?</summary>
+        <div class="faq-a">
+          <p>It is an approximate planning estimate based only on the numbers you enter: real coverage and waste depend on the tile, layout, substrate and installation, so always verify against manufacturer coverage specs and the labels on the tile box, grout bag and mortar bag. Everything runs in your browser — no sign-up, no cookies, no tracking — and nothing you type is sent or stored.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#e9c46a"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#0e2036" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#0e2036"></rect></svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../guides/">Guides</a>
+        <a href="../remodel-change-order-calculator/">Remodel calculator</a>
+        <a href="../paint-calculator/">Paint calculator</a>
+        <a href="../">Rental Deal Calculator</a>
+        <a href="https://stayledger.gumroad.com/l/home-renovation-remodel-budget-tracker?code=REMODEL25" target="_blank" rel="noopener noreferrer">Remodel Tracker ($14)</a>
+        <a href="https://stayledger.gumroad.com/l/free-rental-deal-screening-checklist" target="_blank" rel="noopener noreferrer">Free Starter Kit ($0)</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Approximate planning and quantity estimate only &mdash; not construction, financial, tax or legal advice. Actual tile, grout and thinset needs vary by product, layout, substrate and installation; always verify against manufacturer coverage specs and the labels on the tile box, grout bag and mortar bag. All sample numbers are fictional and simplified. Results depend solely on the inputs you enter.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any tile, grout, mortar manufacturer, retailer, software vendor, or government agency.</p>
+      <p>&copy; 2026 StayLedger. Free tile &amp; flooring quantity calculator &amp; guides.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var UNITS = {
+    imperial: {
+      key: 'imperial', label: 'Imperial \u00b7 ft / in',
+      len: 'ft', area: 'sq ft', tile: 'in',
+      boxCov: 'sq ft/box', thinsetCov: 'sq ft/bag', bagUnit: 'lb', thinsetBagWt: 50,
+      boxHint: 'Copy the sq ft per box from the tile box label. 15 sq ft/box is a planning example only \u2014 the box label wins.',
+      jointHint: '1/8 in is a common joint. Joints up to 1/8 in can use unsanded grout; wider joints generally call for sanded grout \u2014 check the grout label.',
+      thickHint: 'Grout is estimated to fill the joint to about the tile\u2019s thickness: floor tile is often 3/8 in, wall tile 1/4\u20135/16 in.',
+      groutBagHint: 'Enter the bag size you plan to buy (common sizes: 10 lb or 25 lb). Metric bags are about 5 kg or 11.3 kg.',
+      thinsetHint: 'Planning default: 95 sq ft per 50 lb bag with a 1/4 \u00d7 1/4 in trowel. Coverage changes with notch, tile size and mortar \u2014 your bag\u2019s spec wins.'
+    },
+    metric: {
+      key: 'metric', label: 'Metric \u00b7 m / cm',
+      len: 'm', area: 'm\u00b2', tile: 'cm',
+      boxCov: 'm\u00b2/box', thinsetCov: 'm\u00b2/bag', bagUnit: 'kg', thinsetBagWt: 20,
+      boxHint: 'Copy the m\u00b2 per box from the tile box label. 1.39 m\u00b2/box (about 15 sq ft) is a planning example only \u2014 the box label wins.',
+      jointHint: '3 mm is a common joint. Joints up to 3 mm can use unsanded grout; wider joints generally call for sanded grout \u2014 check the grout label.',
+      thickHint: 'Grout is estimated to fill the joint to about the tile\u2019s thickness: floor tile is often 10 mm, wall tile 6\u20138 mm.',
+      groutBagHint: 'Enter the bag size you plan to buy (common sizes: 5 kg or 11.3 kg).',
+      thinsetHint: 'Planning default: 8.8 m\u00b2 per 20 kg bag with a 1/4 \u00d7 1/4 in (6 \u00d7 6 mm) trowel. Coverage changes with notch, tile size and mortar \u2014 your bag\u2019s spec wins.'
+    }
+  };
+
+  var PAT_WASTE = { straight: 10, offset: 12, diagonal: 15, herringbone: 20 };
+  var PAT_LABEL = { straight: 'Straight', offset: 'Offset / brick', diagonal: 'Diagonal', herringbone: 'Herringbone', custom: 'Custom' };
+  var TROWEL_LABELS = {
+    imperial: ['1/4 \u00d7 1/4 in (6 \u00d7 6 mm) \u2014 ~95 sq ft', '3/8 \u00d7 3/8 in (10 \u00d7 10 mm) \u2014 ~63 sq ft', '1/2 \u00d7 1/2 in (13 \u00d7 13 mm) \u2014 ~47 sq ft'],
+    metric: ['1/4 \u00d7 1/4 in (6 \u00d7 6 mm) \u2014 ~8.8 m\u00b2', '3/8 \u00d7 3/8 in (10 \u00d7 10 mm) \u2014 ~5.9 m\u00b2', '1/2 \u00d7 1/2 in (13 \u00d7 13 mm) \u2014 ~4.4 m\u00b2']
+  };
+  var TROWEL_COV = { imperial: [95, 63, 47], metric: [8.8, 5.9, 4.4] };
+  var TROWEL_SHORT = { imperial: ['1/4 \u00d7 1/4 in', '3/8 \u00d7 3/8 in', '1/2 \u00d7 1/2 in'], metric: ['6 \u00d7 6 mm', '10 \u00d7 10 mm', '13 \u00d7 13 mm'] };
+  var FRAC = [[0.0625, '1/16'], [0.125, '1/8'], [0.1875, '3/16'], [0.25, '1/4'], [0.3125, '5/16'], [0.375, '3/8'], [0.5, '1/2'], [0.625, '5/8'], [0.75, '3/4'], [0.875, '7/8']];
+
+  /* Fictional sample zones (made-up example numbers, not any real home). */
+  var SAMPLE = {
+    imperial: {
+      boxCov: 15, price: '', reserve: 0, tileW: 12, tileH: 24, joint: 0.125, thick: 0.375,
+      groutBag: 25, trowel: 0, thinsetCov: 95,
+      zones: [
+        { name: 'Bathroom floor', mode: 'dims', len: 5, wid: 8, area: '', deduct: 2, pat: 'straight', waste: 10 },
+        { name: 'Shower walls', mode: 'dims', len: 8, wid: 7.5, area: '', deduct: 3, pat: 'diagonal', waste: 15 },
+        { name: 'Entryway', mode: 'dims', len: 4, wid: 6, area: '', deduct: 0, pat: 'offset', waste: 12 }
+      ]
+    },
+    metric: {
+      boxCov: 1.39, price: '', reserve: 0, tileW: 30.5, tileH: 61, joint: 3, thick: 10,
+      groutBag: 11.3, trowel: 0, thinsetCov: 8.8,
+      zones: [
+        { name: 'Bathroom floor', mode: 'dims', len: 1.52, wid: 2.44, area: '', deduct: 0.19, pat: 'straight', waste: 10 },
+        { name: 'Shower walls', mode: 'dims', len: 2.44, wid: 2.29, area: '', deduct: 0.28, pat: 'diagonal', waste: 15 },
+        { name: 'Entryway', mode: 'dims', len: 1.22, wid: 1.83, area: '', deduct: 0, pat: 'offset', waste: 12 }
+      ]
+    }
+  };
+
+  var state = { unit: 'imperial', reserve: 0 };
+  var copyTimer = null;
+
+  function $(id) { return document.getElementById(id); }
+  function each(sel, fn) { var n = document.querySelectorAll(sel); for (var i = 0; i < n.length; i++) fn(n[i], i); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function r2(v) { return Math.round(v * 100) / 100; }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fmtArea(v, U) {
+    if (!isFinite(v) || v < 0) v = 0;
+    if (v >= 1000) return Math.round(v).toLocaleString('en-US') + ' ' + U.area;
+    return r1(v).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' ' + U.area;
+  }
+
+  function fmtPlain(v) {
+    if (!isFinite(v)) v = 0;
+    return v.toLocaleString('en-US', { maximumFractionDigits: 2 });
+  }
+
+  function fmtWeight(v, U) {
+    if (!isFinite(v) || v < 0) v = 0;
+    if (v >= 100) return Math.round(v).toLocaleString('en-US') + ' ' + U.bagUnit;
+    return (Math.round(v * 10) / 10).toLocaleString('en-US') + ' ' + U.bagUnit;
+  }
+
+  function fmtPct(v) {
+    if (!isFinite(v)) v = 0;
+    return (Math.round(v * 10) / 10).toLocaleString('en-US') + '%';
+  }
+
+  function money(v) {
+    if (!isFinite(v)) v = 0;
+    v = Math.round(v * 100) / 100;
+    var cents = Math.round(v * 100) % 100;
+    return '$' + v.toLocaleString('en-US', { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 });
+  }
+
+  function fracIn(v) {
+    for (var i = 0; i < FRAC.length; i++) if (Math.abs(v - FRAC[i][0]) < 0.004) return FRAC[i][1];
+    return fmtPlain(r2(v));
+  }
+
+  function fmtJoint(v, U) {
+    return U.key === 'imperial' ? fracIn(v) + ' in' : fmtPlain(v) + ' mm';
+  }
+
+  var zoneList = $('zone-list');
+  var elSummary = $('summary-text');
+
+  /* ---------------- Zone cards ---------------- */
+
+  function makeZone(z, idx) {
+    var U = UNITS[state.unit];
+    z = z || {};
+    var mode = z.mode === 'area' ? 'area' : 'dims';
+    var card = document.createElement('div');
+    card.className = 'room-card zone-card';
+    card.setAttribute('data-mode', mode);
+    card.innerHTML =
+      '<div class="room-head">' +
+        '<input type="text" class="room-name z-name" maxlength="40" aria-label="Zone name" placeholder="Zone ' + (idx + 1) + ' (e.g. Kitchen floor)" autocomplete="off">' +
+        '<button type="button" class="room-del z-del" aria-label="Remove zone" title="Remove zone">&times;</button>' +
+      '</div>' +
+      '<div class="zone-bar">' +
+        '<div class="zone-mode-cell"><span class="room-mini">Measure by</span><div class="seg seg-mode" role="group" aria-label="How to enter this zone">' +
+          '<button type="button" class="mode-btn" data-mode="dims" aria-pressed="' + (mode === 'dims' ? 'true' : 'false') + '">L &times; W</button>' +
+          '<button type="button" class="mode-btn" data-mode="area" aria-pressed="' + (mode === 'area' ? 'true' : 'false') + '">Area</button>' +
+        '</div></div>' +
+        '<div class="zone-pat-cell"><span class="room-mini">Layout pattern</span><select class="z-pat" aria-label="Layout pattern">' +
+          '<option value="straight">Straight &mdash; 10% waste</option>' +
+          '<option value="offset">Offset / brick &mdash; 12%</option>' +
+          '<option value="diagonal">Diagonal &mdash; 15%</option>' +
+          '<option value="herringbone">Herringbone &mdash; 20%</option>' +
+          '<option value="custom">Custom waste %</option>' +
+        '</select></div>' +
+        '<div class="zone-waste-cell"><span class="room-mini">Waste %</span><input type="number" inputmode="decimal" min="0" max="50" step="1" class="z-waste" aria-label="Waste percentage" autocomplete="off"></div>' +
+      '</div>' +
+      '<div class="zone-dims room-dims z-dims' + (mode === 'area' ? ' area-mode' : '') + '">' +
+        '<div class="room-cell z-len-cell"><span class="room-mini">Length (<span class="u-len">' + U.len + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="z-len" aria-label="Zone length" placeholder="0" autocomplete="off"></div>' +
+        '<div class="room-cell z-wid-cell"><span class="room-mini">Width (<span class="u-len">' + U.len + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="z-wid" aria-label="Zone width" placeholder="0" autocomplete="off"></div>' +
+        '<div class="room-cell z-area-cell"><span class="room-mini">Area (<span class="u-area">' + U.area + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="z-area" aria-label="Zone area" placeholder="0" autocomplete="off"></div>' +
+        '<div class="room-cell z-deduct-cell"><span class="room-mini">Deduct (<span class="u-area">' + U.area + '</span>)</span><input type="number" inputmode="decimal" min="0" step="0.5" class="z-deduct" aria-label="Deducted area" placeholder="0" autocomplete="off"></div>' +
+      '</div>' +
+      '<p class="room-line"></p>';
+
+    card.querySelector('.z-name').value = (z.name !== undefined && z.name !== null) ? String(z.name) : '';
+    card.querySelector('.z-len').value = (z.len !== undefined && z.len !== null && z.len !== '') ? String(z.len) : '';
+    card.querySelector('.z-wid').value = (z.wid !== undefined && z.wid !== null && z.wid !== '') ? String(z.wid) : '';
+    card.querySelector('.z-area').value = (z.area !== undefined && z.area !== null && z.area !== '') ? String(z.area) : '';
+    card.querySelector('.z-deduct').value = (z.deduct !== undefined && z.deduct !== null && z.deduct !== '') ? String(z.deduct) : '';
+    card.querySelector('.z-pat').value = (z.pat && (z.pat === 'custom' || PAT_WASTE[z.pat] != null)) ? z.pat : 'straight';
+    card.querySelector('.z-waste').value = (z.waste !== undefined && z.waste !== null && z.waste !== '') ? String(z.waste) : '10';
+    return card;
+  }
+
+  function setMode(card, mode) {
+    card.setAttribute('data-mode', mode);
+    var btns = card.querySelectorAll('.mode-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-mode') === mode ? 'true' : 'false');
+    }
+    var dims = card.querySelector('.z-dims');
+    if (dims) dims.classList.toggle('area-mode', mode === 'area');
+  }
+
+  function syncPattern(card) {
+    var sel = card.querySelector('.z-pat');
+    var wInp = card.querySelector('.z-waste');
+    var w = clamp(num(wInp.value), 0, 50);
+    if (sel.value !== 'custom') {
+      if (PAT_WASTE[sel.value] !== w) sel.value = 'custom';
+    } else {
+      for (var k in PAT_WASTE) {
+        if (Object.prototype.hasOwnProperty.call(PAT_WASTE, k) && PAT_WASTE[k] === w) { sel.value = k; break; }
+      }
+    }
+  }
+
+  /* ---------------- Inputs ---------------- */
+
+  function readSettings() {
+    var prRaw = $('in-price-box').value;
+    var prN = parseFloat(prRaw);
+    return {
+      boxCov: clamp(num($('in-box-cov').value), 0, 100000),
+      price: (prRaw !== '' && isFinite(prN) && prN >= 0) ? prN : null,
+      reserve: state.reserve,
+      tileW: clamp(num($('in-tile-w').value), 0, 10000),
+      tileH: clamp(num($('in-tile-h').value), 0, 10000),
+      joint: clamp(num($('in-joint').value), 0, 1000),
+      thick: clamp(num($('in-thick').value), 0, 1000),
+      groutBag: clamp(num($('in-grout-bag').value), 0, 10000),
+      trowel: clamp(parseInt($('in-trowel').value, 10) || 0, 0, 2),
+      thinsetCov: clamp(num($('in-thinset-cov').value), 0, 100000)
+    };
+  }
+
+  function readZones() {
+    var cards = zoneList.querySelectorAll('.zone-card');
+    var out = [];
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      out.push({
+        name: c.querySelector('.z-name').value.trim(),
+        mode: c.getAttribute('data-mode') === 'area' ? 'area' : 'dims',
+        len: clamp(num(c.querySelector('.z-len').value), 0, 10000),
+        wid: clamp(num(c.querySelector('.z-wid').value), 0, 10000),
+        areaIn: clamp(num(c.querySelector('.z-area').value), 0, 1000000),
+        deduct: clamp(num(c.querySelector('.z-deduct').value), 0, 1000000),
+        pat: c.querySelector('.z-pat').value,
+        waste: clamp(num(c.querySelector('.z-waste').value), 0, 50)
+      });
+    }
+    return out;
+  }
+
+  /* ---------------- Math ---------------- */
+
+  function compute() {
+    var U = UNITS[state.unit];
+    var s = readSettings();
+    var zones = readZones();
+    var calc = [];
+    var totalGross = 0, totalDeduct = 0, totalNet = 0, totalReq = 0;
+    var overFlag = false, lowWasteFlag = false;
+
+    for (var i = 0; i < zones.length; i++) {
+      var z = zones[i];
+      var gross = z.mode === 'area' ? z.areaIn : z.len * z.wid;
+      var over = gross > 0 && z.deduct > gross + 1e-9;
+      var deduct = Math.min(z.deduct, gross);
+      var net = Math.max(0, gross - deduct);
+      var req = net * (1 + z.waste / 100);
+      if (over) overFlag = true;
+      if (net > 0 && z.waste < 10) lowWasteFlag = true;
+      calc.push({ name: z.name, idx: i, mode: z.mode, len: z.len, wid: z.wid, gross: gross, deduct: deduct, over: over, net: net, pat: z.pat, waste: z.waste, req: req });
+      totalGross += gross;
+      totalDeduct += deduct;
+      totalNet += net;
+      totalReq += req;
+    }
+
+    var boxesBase = (s.boxCov > 0 && totalReq > 0) ? Math.ceil(totalReq / s.boxCov - 1e-9) : 0;
+    var boxesBuy = boxesBase > 0 ? boxesBase + s.reserve : 0;
+    var coverageBought = boxesBuy * s.boxCov;
+    var overagePct = totalNet > 0 ? (coverageBought - totalNet) / totalNet * 100 : 0;
+
+    /* Grout: joint-volume method. Imperial: lb/sq ft = (L+W)/(L*W) * joint * depth * 144 * 100 / 1728.
+       Metric: kg/m2 = (A+B)/(A*B) * joint(mm) * depth(mm) * 1.6. Both add 10% mixing allowance. */
+    var grout = 0, groutBags = 0, groutOk = false;
+    if (totalNet > 0 && s.tileW > 0 && s.tileH > 0 && s.joint > 0 && s.thick > 0) {
+      if (U.key === 'imperial') {
+        var lbPerSqft = ((s.tileW + s.tileH) / (s.tileW * s.tileH)) * s.joint * s.thick * 144 * 100 / 1728;
+        grout = totalNet * lbPerSqft * 1.10;
+      } else {
+        var A = s.tileW * 10, B = s.tileH * 10; /* cm -> mm */
+        var kgPerM2 = ((A + B) / (A * B)) * s.joint * s.thick * 1.6;
+        grout = totalNet * kgPerM2 * 1.10;
+      }
+      groutOk = true;
+      groutBags = (s.groutBag > 0 && grout > 0) ? Math.ceil(grout / s.groutBag - 1e-9) : 0;
+    }
+
+    var thinsetBags = (s.thinsetCov > 0 && totalNet > 0) ? Math.ceil(totalNet / s.thinsetCov - 1e-9) : 0;
+    var cost = (s.price !== null && boxesBuy > 0) ? boxesBuy * s.price : null;
+
+    return {
+      U: U, s: s, zones: calc,
+      totalGross: totalGross, totalDeduct: totalDeduct, totalNet: totalNet, totalReq: totalReq,
+      overFlag: overFlag, lowWasteFlag: lowWasteFlag,
+      boxesBase: boxesBase, boxesBuy: boxesBuy, coverageBought: coverageBought, overagePct: overagePct,
+      grout: grout, groutOk: groutOk, groutBags: groutBags,
+      thinsetBags: thinsetBags, cost: cost
+    };
+  }
+
+  /* ---------------- Summary text ---------------- */
+
+  function buildSummary(m) {
+    var U = m.U, s = m.s;
+    var L = [];
+    L.push('TILE & FLOORING QUANTITY SUMMARY \u2014 StayLedger free tile calculator');
+    L.push('Units: ' + (U.key === 'imperial' ? 'imperial (ft, in, sq ft, lb)' : 'metric (m, cm, m\u00b2, kg)') +
+      ' \u00b7 Box coverage: ' + fmtPlain(s.boxCov) + ' ' + U.boxCov + ' \u00b7 Reserve: ' + s.reserve + (s.reserve === 1 ? ' box' : ' boxes'));
+    L.push('Tile: ' + fmtPlain(s.tileW) + ' \u00d7 ' + fmtPlain(s.tileH) + ' ' + U.tile + ' \u00b7 Joint: ' + fmtJoint(s.joint, U) + ' \u00b7 Thickness: ' + fmtJoint(s.thick, U));
+    L.push('');
+    L.push('ZONES');
+    for (var i = 0; i < m.zones.length; i++) {
+      var z = m.zones[i];
+      var nm = z.name || ('Zone ' + (i + 1));
+      var dims = z.mode === 'area' ? fmtArea(z.gross, U) + ' area' : fmtPlain(z.len) + ' \u00d7 ' + fmtPlain(z.wid) + ' ' + U.len;
+      L.push((i + 1) + '. ' + nm + ' \u2014 ' + dims + ', deduct ' + fmtArea(z.deduct, U) + ' \u00b7 net ' + fmtArea(z.net, U));
+      if (z.net > 0) L.push('   Pattern: ' + PAT_LABEL[z.pat] + ' \u00b7 waste ' + z.waste + '% \u2192 required ' + fmtArea(z.req, U));
+      else L.push('   Enter size (and check deduct) to calculate this zone.');
+    }
+    L.push('');
+    L.push('TOTALS');
+    L.push('   Gross area: ' + fmtArea(m.totalGross, U) + ' \u00b7 deducted: ' + fmtArea(m.totalDeduct, U));
+    L.push('   Net tile area: ' + fmtArea(m.totalNet, U));
+    L.push('   Required incl. waste: ' + fmtArea(m.totalReq, U));
+    if (s.boxCov > 0) {
+      if (m.boxesBase > 0) {
+        L.push('   Boxes calculated: ' + m.boxesBase + ' (' + fmtArea(m.totalReq, U) + ' \u00f7 ' + fmtPlain(s.boxCov) + ' ' + U.boxCov + ', rounded up)');
+        L.push('   Boxes to buy' + (s.reserve > 0 ? ' (incl. ' + s.reserve + ' reserve)' : '') + ': ' + m.boxesBuy);
+        L.push('   Coverage bought: ' + fmtArea(m.coverageBought, U) + ' \u2014 actual overage ' + fmtPct(m.overagePct) + ' over the net area');
+      } else {
+        L.push('   Boxes: enter zone sizes to calculate.');
+      }
+    } else {
+      L.push('   Boxes: enter tile coverage per box in step 1.');
+    }
+    if (m.groutOk) {
+      L.push('   Grout (approx.): ' + fmtWeight(m.grout, U) + ' incl. 10% mixing allowance' +
+        (m.groutBags > 0 ? ' \u2192 ' + m.groutBags + ' \u00d7 ' + fmtPlain(s.groutBag) + ' ' + U.bagUnit + ' bag' : ''));
+    } else {
+      L.push('   Grout (approx.): enter tile size, joint width and thickness in step 1.');
+    }
+    if (m.thinsetBags > 0) {
+      L.push('   Thinset (approx.): ' + m.thinsetBags + ' \u00d7 ' + U.thinsetBagWt + ' ' + U.bagUnit + ' bag' + (m.thinsetBags === 1 ? '' : 's') +
+        ' (' + fmtArea(m.totalNet, U) + ' \u00f7 ' + fmtArea(s.thinsetCov, U) + ' per bag)');
+    } else {
+      L.push('   Thinset (approx.): enter a zone size and thinset coverage in step 2.');
+    }
+    if (m.cost !== null) L.push('   Estimated tile cost: ' + m.boxesBuy + ' boxes \u00d7 ' + money(s.price) + ' = ' + money(m.cost));
+    L.push('');
+    L.push('Approximate planning estimate only \u2014 always verify against manufacturer coverage specs and the tile, grout and thinset labels.');
+    return L.join('\n');
+  }
+
+  /* ---------------- Rendering ---------------- */
+
+  function setText(id, txt) { var el = $(id); if (el && el.textContent !== txt) el.textContent = txt; }
+
+  function showBadge(id, show, html) {
+    var el = $(id);
+    if (!el) return;
+    if (show) {
+      el.hidden = false;
+      var span = el.querySelector('span:last-child');
+      if (span && span.innerHTML !== html) span.innerHTML = html;
+    } else {
+      el.hidden = true;
+    }
+  }
+
+  function render() {
+    var m = compute();
+    var U = m.U, s = m.s;
+
+    /* --- per-zone line + remove button state --- */
+    var cards = zoneList.querySelectorAll('.zone-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var zc = m.zones[i];
+      var del = c.querySelector('.z-del');
+      if (del) del.disabled = cards.length <= 1;
+      var line = c.querySelector('.room-line');
+      var txt;
+      if (zc && zc.over) {
+        txt = 'Check deduct: the deducted area is larger than the zone area (' + fmtArea(zc.gross, U) + '), so this zone was treated as 0.';
+      } else if (!zc || zc.net <= 0) {
+        txt = zc && zc.mode === 'area'
+          ? 'Enter the measured area (and check deduct) to see this zone\u2019s tile.'
+          : 'Enter length and width (or switch to Area) to see this zone\u2019s tile.';
+      } else {
+        txt = 'Net ' + fmtArea(zc.net, U) + ' (' + fmtArea(zc.gross, U) + ' \u2212 ' + fmtArea(zc.deduct, U) + ') \u00b7 ' +
+          PAT_LABEL[zc.pat] + ' ' + zc.waste + '% waste \u2192 ' + fmtArea(zc.req, U) + ' required';
+      }
+      if (line && line.textContent !== txt) line.textContent = txt;
+    }
+
+    /* --- headline --- */
+    if (s.boxCov <= 0) {
+      setText('out-boxes', '\u2014');
+      setText('out-boxes-sub', 'Enter the tile coverage per box (' + U.boxCov + ') in step 1.');
+    } else if (m.boxesBuy <= 0) {
+      setText('out-boxes', '0 boxes');
+      setText('out-boxes-sub', 'Enter zone measurements to see how many boxes you need.');
+    } else {
+      setText('out-boxes', m.boxesBuy.toLocaleString('en-US') + (m.boxesBuy === 1 ? ' box' : ' boxes'));
+      var hsub = m.boxesBase.toLocaleString('en-US') + (m.boxesBase === 1 ? ' box' : ' boxes') + ' calculated' +
+        (s.reserve > 0 ? ' + ' + s.reserve + ' reserve' : '') +
+        ' \u00b7 covers ' + fmtArea(m.coverageBought, U);
+      setText('out-boxes-sub', hsub);
+    }
+
+    /* --- stat cards --- */
+    setText('out-net', fmtArea(m.totalNet, U));
+    setText('out-net-sub', 'Gross ' + fmtArea(m.totalGross, U) + ' \u00b7 deducted ' + fmtArea(m.totalDeduct, U));
+
+    setText('out-req', fmtArea(m.totalReq, U));
+    setText('out-req-sub', m.totalNet > 0
+      ? 'before waste ' + fmtArea(m.totalNet, U) + ' \u00b7 waste +' + fmtArea(m.totalReq - m.totalNet, U)
+      : 'Enter a zone size and waste % to calculate');
+
+    if (m.totalNet > 0 && m.boxesBuy > 0 && s.boxCov > 0) {
+      setText('out-over', fmtPct(m.overagePct));
+      setText('out-over-sub', fmtArea(m.coverageBought, U) + ' bought (' + m.boxesBuy + ' \u00d7 ' + fmtArea(s.boxCov, U) + ') vs ' + fmtArea(m.totalNet, U) + ' net');
+    } else {
+      setText('out-over', '\u2014');
+      setText('out-over-sub', 'Rounded-up boxes make actual overage higher than the waste %');
+    }
+
+    if (m.groutOk) {
+      setText('out-grout', fmtWeight(m.grout, U));
+      setText('out-grout-sub', (m.groutBags > 0 ? '\u2248 ' + m.groutBags + ' \u00d7 ' + fmtPlain(s.groutBag) + ' ' + U.bagUnit + ' bag' + (m.groutBags === 1 ? '' : 's') : 'Enter a grout bag size') +
+        ' \u00b7 joint ' + fmtJoint(s.joint, U) + ' \u00b7 depth ' + fmtJoint(s.thick, U) + ' \u00b7 incl. 10% allowance');
+    } else {
+      setText('out-grout', '\u2014');
+      setText('out-grout-sub', 'Enter tile size, joint width and thickness in step 1 / 2');
+    }
+
+    if (m.thinsetBags > 0) {
+      setText('out-thinset', m.thinsetBags + (m.thinsetBags === 1 ? ' bag' : ' bags'));
+      setText('out-thinset-sub', '\u2248 ' + fmtPlain(m.thinsetBags * U.thinsetBagWt) + ' ' + U.bagUnit + ' \u00b7 ' + TROWEL_SHORT[U.key][s.trowel] + ' trowel \u00b7 ' + fmtArea(s.thinsetCov, U) + '/bag');
+    } else {
+      setText('out-thinset', '\u2014');
+      setText('out-thinset-sub', 'Enter a zone size and thinset coverage in step 2');
+    }
+
+    if (m.cost !== null) {
+      setText('out-cost', money(m.cost));
+      setText('out-cost-sub', m.boxesBuy + (m.boxesBuy === 1 ? ' box' : ' boxes') + ' \u00d7 ' + money(s.price) + ' per box');
+    } else {
+      setText('out-cost', '\u2014');
+      setText('out-cost-sub', m.boxesBuy > 0 ? 'Enter a price per box to estimate' : 'Enter a zone size and a price per box to estimate');
+    }
+
+    /* --- badges --- */
+    if (m.overFlag) {
+      showBadge('warn-deduct', true, '<strong>Check a deduct field:</strong> in at least one zone the deducted area is larger than the zone area, so that zone was treated as 0. Check the measurements.');
+    } else {
+      showBadge('warn-deduct', false, '');
+    }
+    if (m.lowWasteFlag) {
+      showBadge('warn-waste', true, '<strong>Low waste allowance:</strong> most layouts use at least 10% waste (straight 10%, offset/brick 12%, diagonal 15%, herringbone 20%). Consider raising the waste % for that zone, or check with your installer.');
+    } else {
+      showBadge('warn-waste', false, '');
+    }
+    if (m.totalNet > 0) {
+      showBadge('warn-lot', true, '<strong>Same dye lot (batch):</strong> tile colour can vary from batch to batch. Order all boxes for the project together from one lot, check the lot code on each box label when it arrives, and keep any spare box for future repairs.');
+    } else {
+      showBadge('warn-lot', false, '');
+    }
+
+    /* --- zone breakdown table --- */
+    var rows = '';
+    for (var k = 0; k < m.zones.length; k++) {
+      var rz = m.zones[k];
+      var nm = rz.name || ('Zone ' + (k + 1));
+      rows += '<tr>' +
+        '<td class="rm" data-label="Zone">' + esc(nm) + '</td>' +
+        '<td class="num" data-label="Net area">' + fmtArea(rz.net, U) + '</td>' +
+        '<td class="num" data-label="Waste">' + rz.waste + '% (' + PAT_LABEL[rz.pat] + ')</td>' +
+        '<td class="num" data-label="Required">' + fmtArea(rz.req, U) + '</td>' +
+        '</tr>';
+    }
+    rows += '<tr class="total">' +
+      '<td class="rm" data-label="Total">Total</td>' +
+      '<td class="num" data-label="Net area">' + fmtArea(m.totalNet, U) + '</td>' +
+      '<td class="num" data-label="Waste">\u2014</td>' +
+      '<td class="num" data-label="Required">' + fmtArea(m.totalReq, U) + '</td>' +
+      '</tr>';
+    var tbody = $('breakdown-body');
+    if (tbody && tbody.innerHTML !== rows) tbody.innerHTML = rows;
+
+    /* --- summary text --- */
+    var sum = buildSummary(m);
+    if (elSummary && elSummary.textContent !== sum) elSummary.textContent = sum;
+  }
+
+  /* ---------------- Units ---------------- */
+
+  function applyUnitLabels() {
+    var U = UNITS[state.unit];
+    each('.u-len', function (el) { el.textContent = U.len; });
+    each('.u-area', function (el) { el.textContent = U.area; });
+    each('.u-tile', function (el) { el.textContent = U.tile; });
+    setText('suffix-boxcov', U.boxCov);
+    setText('suffix-joint', U.key === 'imperial' ? 'in' : 'mm');
+    setText('suffix-thick', U.key === 'imperial' ? 'in' : 'mm');
+    setText('suffix-groutbag', U.bagUnit + ' bag');
+    setText('suffix-thinset', U.thinsetCov);
+    setText('hint-boxcov', U.boxHint);
+    setText('hint-joint', U.jointHint);
+    setText('hint-thick', U.thickHint);
+    setText('hint-groutbag', U.groutBagHint);
+    setText('hint-thinset', U.thinsetHint);
+    setText('res-units-tag', U.label);
+    var tsel = $('in-trowel');
+    if (tsel) {
+      var opts = tsel.options;
+      for (var i = 0; i < opts.length && i < 3; i++) opts[i].textContent = TROWEL_LABELS[U.key][i];
+    }
+    var si = $('seg-imperial'), sm = $('seg-metric');
+    if (si) si.setAttribute('aria-pressed', state.unit === 'imperial' ? 'true' : 'false');
+    if (sm) sm.setAttribute('aria-pressed', state.unit === 'metric' ? 'true' : 'false');
+  }
+
+  function setVal(id, v) { var el = $(id); if (el) el.value = String(v); }
+  function conv(id, f, snapFrom, snapTo) {
+    var el = $(id);
+    if (!el || el.value === '') return;
+    var n = parseFloat(el.value);
+    if (!isFinite(n)) return;
+    if (snapFrom !== undefined && Math.abs(n - snapFrom) < 0.011) { el.value = String(snapTo); return; }
+    el.value = String(r2(n * f));
+  }
+
+  function switchUnit(target) {
+    if (target === state.unit) return;
+    var toMetric = target === 'metric';
+
+    /* tile size: in <-> cm */
+    conv('in-tile-w', toMetric ? 2.54 : 1 / 2.54);
+    conv('in-tile-h', toMetric ? 2.54 : 1 / 2.54);
+
+    /* joint & thickness: in <-> mm (snap the common 1/8 in = 3 mm and 3/8 in = 10 mm) */
+    if (toMetric) {
+      conv('in-joint', 25.4, 0.125, 3);
+      conv('in-thick', 25.4, 0.375, 10);
+    } else {
+      conv('in-joint', 1 / 25.4, 3, 0.125);
+      conv('in-thick', 1 / 25.4, 10, 0.375);
+    }
+
+    /* box coverage: sq ft <-> m2 (snap 15 sq ft = 1.39 m2) */
+    if (toMetric) conv('in-box-cov', 0.092903, 15, 1.39);
+    else conv('in-box-cov', 1 / 0.092903, 1.39, 15);
+
+    /* grout bag: lb <-> kg (snap 25 lb = 11.3 kg) */
+    if (toMetric) conv('in-grout-bag', 0.453592, 25, 11.3);
+    else conv('in-grout-bag', 1 / 0.453592, 11.3, 25);
+
+    /* thinset coverage: sq ft/bag <-> m2/bag (snap trowel presets) */
+    var tsel = $('in-trowel');
+    var ti = tsel ? clamp(parseInt(tsel.value, 10) || 0, 0, 2) : 0;
+    var oldPresets = TROWEL_COV[toMetric ? 'imperial' : 'metric'];
+    var newPresets = TROWEL_COV[toMetric ? 'metric' : 'imperial'];
+    var tc = num($('in-thinset-cov').value);
+    var snapped = false;
+    for (var j = 0; j < 3; j++) if (Math.abs(tc - oldPresets[j]) < 0.05) { setVal('in-thinset-cov', newPresets[j]); snapped = true; break; }
+    if (!snapped) conv('in-thinset-cov', toMetric ? 0.092903 : 1 / 0.092903);
+
+    /* zone dimensions */
+    var lf = toMetric ? 0.3048 : 1 / 0.3048;
+    var af = toMetric ? 0.092903 : 1 / 0.092903;
+    var cards = zoneList.querySelectorAll('.zone-card');
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      ['z-len', 'z-wid'].forEach(function (cls) {
+        var inp = c.querySelector('.' + cls);
+        if (!inp || inp.value === '') return;
+        var n = parseFloat(inp.value);
+        if (!isFinite(n)) return;
+        inp.value = String(r2(n * lf));
+      });
+      ['z-area', 'z-deduct'].forEach(function (cls) {
+        var inp = c.querySelector('.' + cls);
+        if (!inp || inp.value === '') return;
+        var n = parseFloat(inp.value);
+        if (!isFinite(n)) return;
+        inp.value = String(r2(n * af));
+      });
+    }
+
+    state.unit = target;
+    applyUnitLabels();
+    render();
+  }
+
+  /* ---------------- Sample / zones ---------------- */
+
+  function applyReserve() {
+    each('.res-btn', function (b) {
+      b.setAttribute('aria-pressed', (parseInt(b.getAttribute('data-reserve'), 10) === state.reserve) ? 'true' : 'false');
+    });
+  }
+
+  function loadSample() {
+    var sm = SAMPLE[state.unit];
+    $('in-box-cov').value = String(sm.boxCov);
+    $('in-price-box').value = sm.price;
+    $('in-tile-w').value = String(sm.tileW);
+    $('in-tile-h').value = String(sm.tileH);
+    $('in-joint').value = String(sm.joint);
+    $('in-thick').value = String(sm.thick);
+    $('in-grout-bag').value = String(sm.groutBag);
+    $('in-trowel').value = String(sm.trowel);
+    $('in-thinset-cov').value = String(sm.thinsetCov);
+    state.reserve = sm.reserve;
+    applyReserve();
+    zoneList.innerHTML = '';
+    for (var i = 0; i < sm.zones.length; i++) zoneList.appendChild(makeZone(sm.zones[i], i));
+    applyUnitLabels();
+    render();
+  }
+
+  function addZone() {
+    var n = zoneList.querySelectorAll('.zone-card').length;
+    zoneList.appendChild(makeZone({ name: '', mode: 'dims', len: '', wid: '', area: '', deduct: '', pat: 'straight', waste: 10 }, n));
+    applyUnitLabels();
+    render();
+    var cards = zoneList.querySelectorAll('.zone-card');
+    var last = cards[cards.length - 1];
+    if (last) {
+      var nm = last.querySelector('.z-name');
+      if (nm) nm.focus();
+    }
+  }
+
+  /* ---------------- Copy ---------------- */
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copySummary() {
+    var text = elSummary ? (elSummary.textContent || '') : '';
+    var status = $('copy-status');
+    function done() {
+      if (!status) return;
+      status.textContent = 'Copied to your clipboard \u2713';
+      if (copyTimer) clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { if (status) status.textContent = ''; }, 3500);
+    }
+    function fail() {
+      if (!status) return;
+      status.textContent = 'Could not copy automatically \u2014 select the text above and copy it.';
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { if (legacyCopy(text)) done(); else fail(); });
+    } else if (legacyCopy(text)) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  /* ---------------- Events ---------------- */
+
+  zoneList.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('z-waste')) syncPattern(t.closest('.zone-card'));
+    render();
+  });
+  zoneList.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('z-pat')) {
+      var card = t.closest('.zone-card');
+      if (card && t.value !== 'custom' && PAT_WASTE[t.value] != null) card.querySelector('.z-waste').value = String(PAT_WASTE[t.value]);
+    }
+    render();
+  });
+  zoneList.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var del = t.closest('.z-del');
+    if (del) {
+      if (zoneList.querySelectorAll('.zone-card').length > 1) {
+        var card = del.closest('.zone-card');
+        if (card && card.parentNode) card.parentNode.removeChild(card);
+        render();
+      }
+      return;
+    }
+    var mb = t.closest('.mode-btn');
+    if (mb) {
+      var card2 = mb.closest('.zone-card');
+      if (card2) {
+        setMode(card2, mb.getAttribute('data-mode'));
+        render();
+      }
+    }
+  });
+
+  ['in-box-cov', 'in-price-box', 'in-tile-w', 'in-tile-h', 'in-joint', 'in-thick', 'in-grout-bag', 'in-thinset-cov'].forEach(function (id) {
+    var el = $(id);
+    if (el) el.addEventListener('input', render);
+  });
+
+  var trowelSel = $('in-trowel');
+  if (trowelSel) trowelSel.addEventListener('change', function () {
+    var ti = clamp(parseInt(trowelSel.value, 10) || 0, 0, 2);
+    $('in-thinset-cov').value = String(TROWEL_COV[state.unit][ti]);
+    render();
+  });
+
+  each('.res-btn', function (b) {
+    b.addEventListener('click', function () {
+      state.reserve = clamp(parseInt(b.getAttribute('data-reserve'), 10) || 0, 0, 2);
+      applyReserve();
+      render();
+    });
+  });
+
+  var segI = $('seg-imperial'), segM = $('seg-metric');
+  if (segI) segI.addEventListener('click', function () { switchUnit('imperial'); });
+  if (segM) segM.addEventListener('click', function () { switchUnit('metric'); });
+
+  var btnAdd = $('btn-add-zone');
+  if (btnAdd) btnAdd.addEventListener('click', addZone);
+  var btnSample = $('btn-sample');
+  if (btnSample) btnSample.addEventListener('click', loadSample);
+  var btnCopy = $('btn-copy');
+  if (btnCopy) btnCopy.addEventListener('click', copySummary);
+  var btnPrint = $('btn-print');
+  if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+
+  applyUnitLabels();
+  loadSample();
+})();
+</script>
+</body>
+</html>
