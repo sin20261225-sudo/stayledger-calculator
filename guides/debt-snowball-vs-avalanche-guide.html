@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt Snowball vs. Avalanche Payoff: Which Saves More? (Worked Example) | StayLedger</title>
+<meta name="description" content="Debt snowball vs. avalanche compared: how both work, a worked 7-debt example ($42,760) with months to debt-free and total interest, and how to choose.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1e3a5f">
+<link rel="canonical" href="https://sin20261225-sudo.github.io/stayledger-calculator/guides/debt-snowball-vs-avalanche-guide.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="StayLedger">
+<meta property="og:title" content="Debt Snowball vs. Avalanche Payoff: Which Saves More? (Worked Example)">
+<meta property="og:description" content="Debt snowball vs. avalanche compared: how both work, a worked 7-debt example ($42,760) with months to debt-free and total interest, and how to choose.">
+<meta property="og:url" content="https://sin20261225-sudo.github.io/stayledger-calculator/guides/debt-snowball-vs-avalanche-guide.html">
+<meta property="og:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta property="article:section" content="Debt Payoff">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Debt Snowball vs. Avalanche Payoff: Which Saves More? (Worked Example)">
+<meta name="twitter:description" content="Debt snowball vs. avalanche compared: how both work, a worked 7-debt example ($42,760) with months to debt-free and total interest, and how to choose.">
+<meta name="twitter:image" content="https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231e3a5f'/%3E%3Cpath d='M9 26 L16 19 L21 23 L31 12' stroke='%23f08b72' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='9' y='29' width='22' height='3' rx='1.5' fill='%23ffffff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Debt Snowball vs. Debt Avalanche: Which Payoff Method Saves More? (With a Worked Example)",
+  "description": "Debt snowball vs. avalanche compared: how both work, a worked 7-debt example ($42,760) with months to debt-free and total interest, and how to choose.",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "inLanguage": "en",
+  "articleSection": "Debt Payoff",
+  "author": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "StayLedger",
+    "url": "https://sin20261225-sudo.github.io/stayledger-calculator/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://sin20261225-sudo.github.io/stayledger-calculator/assets/stayledger-logo.png"
+    }
+  },
+  "image": [
+    "https://sin20261225-sudo.github.io/stayledger-calculator/assets/og-stayledger-guides.png"
+  ],
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/debt-snowball-vs-avalanche-guide.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the debt snowball method?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The debt snowball pays the minimum on every debt, then sends all extra money to the debt with the smallest balance. When that debt is paid off, its minimum payment rolls onto the next-smallest debt, so your total monthly payment stays the same and grows like a snowball. In the fictional sample, the snowball clears the $1,040 medical bill in month 4 and finishes all $42,760 of debt in 35 months with $7,684 of interest."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the debt avalanche method?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The debt avalanche pays the minimum on every debt, then sends all extra money to the debt with the highest APR. When it is paid off, its payment rolls onto the next-highest-rate debt. Because it attacks the most expensive interest first, it usually costs the least in total interest: in the sample, the avalanche finishes in 34 months with $7,347 of interest — $338 less than the snowball."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the debt snowball or the debt avalanche better?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mathematically the avalanche usually costs less in interest because it targets the highest rate first. The snowball gives faster wins — in the sample the first debt is gone in month 4 instead of month 10 — which helps some people keep going. If the interest gap is small, the method you will actually stick with every month is the better one. Run both on your own debts and compare the gap before deciding."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does the avalanche save compared with the snowball?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It depends on how different your APRs are. In the fictional 7-debt sample, the avalanche saves $338 in interest and one month. The extra payment matters far more than the order: adding $250 a month to $1,230 of minimums took the payoff from 104 months (minimums only) to 34–35 months and cut total interest from $14,892 to about $7,300–$7,700."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should I pay off debt or save at the same time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most planners suggest a small emergency fund first (enough to cover a basic surprise so you do not reach for a credit card), then put extra money toward debt while keeping any employer retirement match. The right balance depends on your rates, your job stability and your own situation — this is general information, not financial advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What if my minimum payment is less than the monthly interest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Then the balance grows instead of shrinking. A debt is flagged when its minimum payment is lower than its monthly interest (balance × APR ÷ 12). Paying only the minimum would never clear it; you would need to raise the payment or send an extra amount to that debt first. Check the minimum printed on your latest statement."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "StayLedger",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Guides",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Debt Snowball vs. Avalanche Guide",
+      "item": "https://sin20261225-sudo.github.io/stayledger-calculator/guides/debt-snowball-vs-avalanche-guide.html"
+    }
+  ]
+}
+</script>
+<style>
+
+  :root {
+    --navy: #1e3a5f;
+    --navy-soft: #33587f;
+    --navy-muted: #2b3f55;
+    --gold: #e06d53;
+    --gold-soft: #fdebe6;
+    --gold-ink: #a8452e;
+    --teal: #274a73;
+    --teal-ink: #1e3a5f;
+    --teal-soft: #e9eff6;
+    --red: #c2503a;
+    --red-ink: #9a3a27;
+    --red-soft: #fdebe6;
+    --text: #2b3f55;
+    --muted: #66788b;
+    --line: #e1e7ef;
+    --bg: #ffffff;
+    --card: #ffffff;
+    --radius: 18px;
+    --shadow: 0 14px 34px rgba(30, 58, 95, .08), 0 2px 6px rgba(30, 58, 95, .05);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-display: Georgia, "Times New Roman", Times, serif;
+    --max: 1220px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font-sans); font-size: 16px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, svg { max-width: 100%; }
+  a { color: var(--teal-ink); }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 3px solid #274a73; outline-offset: 2px; }
+  .sr-only {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+  .skip-link {
+    position: absolute; left: 12px; top: -60px; z-index: 100;
+    background: var(--gold); color: var(--navy); font-weight: 800;
+    padding: 10px 14px; border-radius: 10px; text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip-link:focus { top: 12px; }
+
+  /* ---------- Header (same as calculator) ---------- */
+  .site-header { background: #ffffff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 50; }
+  .site-header .inner {
+    max-width: var(--max); margin: 0 auto; padding: 11px 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--navy); }
+  .brand svg { flex: none; display: block; }
+  .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; line-height: 1; }
+  .brand-sub {
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--teal-ink); background: var(--teal-soft); border: 1px solid #c6d4e4;
+    padding: 4px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .site-nav { display: flex; align-items: center; gap: 22px; font-size: 14px; font-weight: 700; }
+  .site-nav a { color: var(--navy-muted); text-decoration: none; white-space: nowrap; }
+  .site-nav a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .site-nav a[aria-current="page"] { color: var(--teal-ink); }
+  .site-nav a.nav-cta {
+    background: var(--navy); color: #ffffff; padding: 8px 13px; border-radius: 10px;
+  }
+  .site-nav a.nav-cta:hover { background: var(--navy-soft); text-decoration: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background:
+      radial-gradient(900px 420px at 88% -12%, rgba(224, 109, 83, .22), transparent 62%),
+      radial-gradient(720px 400px at -6% 112%, rgba(30, 58, 95, .24), transparent 62%),
+      linear-gradient(135deg, #1e3a5f 0%, #33587f 100%);
+    color: #ffffff; padding: 46px 24px 88px;
+  }
+  .hero-inner { max-width: 980px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    color: var(--gold); font-size: 12px; font-weight: 800;
+    letter-spacing: .14em; text-transform: uppercase; margin: 0 0 14px;
+  }
+  .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--gold); display: inline-block; }
+  .hero h1 {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 4.6vw, 50px); line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0 0 16px;
+  }
+  .hero h1 .accent { color: var(--gold); }
+  .hero-lead { font-size: clamp(16px, 2vw, 19px); color: #dce7f3; margin: 0 0 16px; max-width: 780px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; font-weight: 600; color: #aec3dc; margin: 0 0 18px; }
+  .sample-notice {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: rgba(224, 109, 83, .13); border: 1px solid rgba(224, 109, 83, .44);
+    border-radius: 14px; padding: 12px 15px;
+    color: #f5ebdc; font-size: 13.5px; line-height: 1.55;
+  }
+  .sample-notice .pill {
+    flex: none; display: inline-block; margin-top: 1px;
+    background: var(--gold); color: var(--navy);
+    font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+  }
+  .sample-notice p { margin: 0; }
+  .sample-notice strong { color: #ffffff; }
+
+  /* ---------- Article shell ---------- */
+  .article-wrap { max-width: 920px; margin: -44px auto 0; padding: 0 20px; position: relative; z-index: 2; }
+  .toc {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 16px;
+    padding: 16px 22px 14px; box-shadow: var(--shadow); margin: 0 0 16px;
+  }
+  .toc-title {
+    margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--teal-ink);
+  }
+  .toc ol { margin: 0; padding-left: 20px; columns: 2; column-gap: 30px; font-size: 14px; font-weight: 700; }
+  .toc li { margin: 4px 0; break-inside: avoid; }
+  .toc a { color: var(--navy); text-decoration: none; }
+  .toc a:hover { color: var(--teal-ink); text-decoration: underline; }
+  .article-card {
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: var(--shadow); padding: 34px 40px 38px;
+  }
+  .article-card h2 {
+    font-family: var(--font-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.22;
+    color: var(--navy); margin: 42px 0 12px; letter-spacing: -0.01em; scroll-margin-top: 78px;
+  }
+  .article-card h2:first-child { margin-top: 0; }
+  .hnum {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; margin-right: 10px; border-radius: 9px;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #c6d4e4;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 800; vertical-align: 3px;
+  }
+  .article-card h3 { font-size: 19px; color: var(--navy); margin: 26px 0 8px; line-height: 1.3; }
+  .article-card h4 { font-size: 15.5px; color: var(--navy); margin: 18px 0 6px; }
+  .article-card p, .article-card li { font-size: 16px; line-height: 1.72; }
+  .article-card p { margin: 0 0 14px; }
+  .article-card ul, .article-card ol { margin: 0 0 16px; padding-left: 22px; }
+  .article-card li { margin: 6px 0; }
+  .article-card strong { color: var(--navy); }
+  .article-card a { color: var(--teal-ink); font-weight: 600; }
+  .article-card code { overflow-wrap: anywhere; }
+  .lede { font-size: 17.5px !important; color: var(--navy-muted); }
+
+  /* Callouts */
+  .callout {
+    margin: 18px 0 22px; padding: 13px 16px; border-radius: 14px;
+    border-left: 4px solid var(--gold); background: var(--gold-soft); color: #7a3b2b;
+    font-size: 14.5px; line-height: 1.6;
+  }
+  .callout p { margin: 0 0 6px; font-size: 14.5px; }
+  .callout p:last-child { margin: 0; }
+  .callout .label {
+    display: block; margin-bottom: 3px; font-size: 11px; font-weight: 800;
+    letter-spacing: .08em; text-transform: uppercase; color: var(--gold-ink);
+  }
+  .callout.teal { border-left-color: var(--teal); background: var(--teal-soft); color: #24405f; }
+  .callout.teal .label { color: var(--teal-ink); }
+  .callout.red { border-left-color: var(--red); background: var(--red-soft); color: #7a3b2b; }
+  .callout.red .label { color: var(--red-ink); }
+  .callout.red strong, .callout.teal strong { color: inherit; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto; margin: 14px 0 22px; border: 1px solid var(--line);
+    border-radius: 14px; background: #ffffff;
+  }
+  table.data { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
+  table.data th {
+    background: #eef3f9; color: var(--navy); font-size: 11.5px; letter-spacing: .05em;
+    text-transform: uppercase; text-align: left; padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.data td { padding: 10px 12px; border-bottom: 1px solid #edf1f7; vertical-align: top; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data td.num, table.data th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  table.data th.num { text-align: right; }
+  table.data tr.total td { font-weight: 800; color: var(--navy); background: #f5f8fc; }
+  table.data td.cat { font-weight: 800; color: var(--navy); }
+  table.data td.pos { color: var(--teal-ink); font-weight: 800; }
+  table.data td.neg { color: var(--red-ink); font-weight: 800; }
+  .table-note { margin: -12px 0 22px; font-size: 12.5px; color: var(--muted); }
+
+  /* Numbered category list */
+  ol.cats { list-style: none; margin: 8px 0 20px; padding: 0; counter-reset: cat; }
+  ol.cats li {
+    position: relative; padding: 10px 0 10px 46px; margin: 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+    counter-increment: cat;
+  }
+  ol.cats li:last-child { border-bottom: none; }
+  ol.cats li::before {
+    content: counter(cat); position: absolute; left: 0; top: 11px;
+    width: 32px; height: 32px; border-radius: 10px;
+    background: var(--teal-soft); border: 1px solid #c6d4e4; color: var(--teal-ink);
+    font-weight: 800; font-size: 12.5px; display: flex; align-items: center; justify-content: center;
+    font-variant-numeric: tabular-nums;
+  }
+  ol.cats li.capital::before { background: var(--gold-soft); border-color: #f2c3b5; color: var(--gold-ink); }
+  ol.cats .cat-name { font-weight: 800; color: var(--navy); }
+  ol.cats .cat-doc { display: block; font-size: 13.5px; color: var(--muted); margin-top: 2px; line-height: 1.55; }
+
+  /* Metric formula cards */
+  .formula-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 14px 0 22px; }
+  .formula {
+    background: #f5f8fc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px;
+  }
+  .formula .f-label { font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--teal-ink); }
+  .formula .f-eq { display: block; margin: 6px 0 4px; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.35; }
+  .formula .f-val { font-size: 24px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .formula .f-note { font-size: 12px; color: var(--muted); }
+
+  /* Step / checklist list */
+  .check-list { list-style: none; padding: 0; margin: 8px 0 18px; }
+  .check-list li {
+    display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 9px 0;
+    border-bottom: 1px dashed var(--line); font-size: 15.5px; line-height: 1.55;
+  }
+  .check-list li:last-child { border-bottom: none; }
+  .check-box {
+    flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 5px;
+    border: 2px solid var(--teal); background: var(--teal-soft); display: inline-block;
+  }
+  .check-list strong { color: var(--navy); }
+
+  /* Month close grid */
+  .month-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+  .month-chip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px;
+    background: #f5f8fc; font-size: 13px; font-weight: 700; color: var(--navy);
+  }
+  .month-chip::after {
+    content: ""; flex: none; width: 14px; height: 14px; border-radius: 4px;
+    border: 2px solid var(--teal); background: var(--teal-soft);
+  }
+
+  /* Folder tree */
+  .folder-tree {
+    margin: 14px 0 22px; padding: 16px 18px; border-radius: 14px;
+    background: var(--navy); color: #dce7f3; overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; line-height: 1.7; white-space: pre;
+  }
+  .folder-tree .dir { color: var(--gold); font-weight: 700; }
+  .folder-tree .cmt { color: #9fb4ca; }
+
+  /* Two-up cards */
+  .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 22px; }
+  .mini-card { background: #f5f8fc; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .mini-card h4 { margin: 0 0 6px; }
+  .mini-card p, .mini-card li { font-size: 14px; line-height: 1.55; margin: 0 0 6px; }
+  .mini-card ul { padding-left: 18px; margin: 0; }
+
+  /* Guide cards on hub */
+  .guide-list { display: flex; flex-direction: column; gap: 16px; margin: 16px 0 8px; }
+  .guide-card {
+    position: relative; display: block; text-decoration: none; color: inherit;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 22px 24px; box-shadow: 0 6px 18px rgba(30, 58, 95, .05);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .guide-card:hover { transform: translateY(-2px); border-color: #a9bfd6; box-shadow: 0 14px 30px rgba(30, 58, 95, .10); }
+  .guide-card .g-tag {
+    display: inline-flex; margin-bottom: 10px; padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #c6d4e4;
+  }
+  .guide-card h2 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 23px; line-height: 1.22;
+    color: var(--navy);
+  }
+  .guide-card p { margin: 0 0 12px; font-size: 15px; line-height: 1.6; color: var(--text); }
+  .guide-card .g-meta { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+  .guide-card .g-more { color: var(--teal-ink); font-weight: 800; font-size: 14px; }
+  .guide-card .g-more::after { content: " →"; }
+
+  /* FAQ */
+  .faq-block { margin-top: 40px; padding-top: 26px; border-top: 1px solid var(--line); }
+  .faq-block h2 { margin-top: 0 !important; }
+  .faq-list { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .faq-item { background: #fcfdff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .faq-item summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 17px; cursor: pointer; list-style: none;
+    font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.35;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: "+"; flex: none; font-size: 22px; line-height: 1; font-weight: 700; color: var(--teal-ink); }
+  .faq-item[open] summary::after { content: "–"; }
+  .faq-a { padding: 0 17px 15px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
+  .faq-a p { margin: 0 0 8px; font-size: 14.5px; }
+  .faq-a p:last-child { margin-bottom: 0; }
+
+  .article-disclaimer {
+    margin-top: 34px; padding: 15px 17px; border-radius: 14px;
+    background: #eef3f9; border: 1px solid var(--line);
+    font-size: 13px; line-height: 1.65; color: var(--muted);
+  }
+  .article-disclaimer p { margin: 0 0 8px; font-size: 13px; line-height: 1.65; }
+  .article-disclaimer p:last-child { margin: 0; }
+
+  /* ---------- CTA / toolkit ---------- */
+  .toolkit-section { background: #ffffff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 48px; padding: 52px 24px; }
+  .cta-inner { max-width: 1040px; margin: 0 auto; }
+  .section-eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-ink); }
+  .toolkit-head { max-width: 760px; margin-bottom: 24px; }
+  .toolkit-head h2 {
+    margin: 0 0 10px; font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(26px, 3.2vw, 38px); line-height: 1.15; letter-spacing: -0.01em; color: var(--navy);
+  }
+  .toolkit-head p { margin: 0; font-size: 16px; color: var(--text); }
+  .toolkit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+  .tool-card {
+    position: relative; display: flex; flex-direction: column;
+    background: #ffffff; border: 1px solid var(--line); border-radius: 18px;
+    padding: 24px; box-shadow: 0 6px 18px rgba(30, 58, 95, .05);
+  }
+  .tool-card.featured {
+    background: linear-gradient(160deg, #1e3a5f 0%, #33587f 100%);
+    border-color: var(--navy); color: #ffffff;
+    box-shadow: 0 18px 40px rgba(30, 58, 95, .22);
+  }
+  .tool-tag {
+    display: inline-flex; align-self: flex-start; margin-bottom: 12px;
+    padding: 4px 9px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    background: var(--teal-soft); color: var(--teal-ink); border: 1px solid #c6d4e4;
+  }
+  .featured .tool-tag { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .tool-card h3 {
+    margin: 0 0 8px; font-family: var(--font-display); font-size: 22px; line-height: 1.2;
+    letter-spacing: -0.01em; color: var(--navy);
+  }
+  .featured h3 { color: #ffffff; }
+  .tool-desc { flex: 1; margin: 0 0 16px; font-size: 14px; line-height: 1.55; color: var(--text); }
+  .featured .tool-desc { color: #dce7f3; }
+  .tool-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+  .tool-price .amount { font-size: 30px; font-weight: 800; letter-spacing: -0.02em; color: var(--navy); line-height: 1; }
+  .featured .tool-price .amount { color: var(--gold); }
+  .tool-price .price-note { font-size: 12px; font-weight: 700; color: var(--muted); }
+  .featured .tool-price .price-note { color: #aec3dc; }
+  .promo-note {
+    display: block; margin: 0 0 14px; padding: 7px 10px; border-radius: 8px;
+    background: rgba(224, 109, 83, .16); border: 1px dashed rgba(224, 109, 83, .7);
+    color: #ffe9e2; font-size: 12.5px; font-weight: 700; line-height: 1.4;
+  }
+  .promo-note code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px; font-weight: 800; letter-spacing: .03em;
+    background: rgba(224, 109, 83, .26); color: var(--gold);
+    padding: 1px 6px; border-radius: 5px;
+  }
+  .btn-cta {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px 16px; border-radius: 12px;
+    font-size: 15px; font-weight: 800; line-height: 1.25; text-decoration: none;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .tool-card:not(.featured) .btn-cta { background: var(--navy); color: #ffffff; }
+  .tool-card:not(.featured) .btn-cta:hover { background: var(--navy-soft); box-shadow: 0 8px 18px rgba(30, 58, 95, .18); }
+  .featured .btn-cta { background: var(--gold); color: var(--navy); }
+  .featured .btn-cta:hover { background: #f6a693; box-shadow: 0 8px 20px rgba(224, 109, 83, .28); }
+  .tool-foot { margin: 10px 0 0; font-size: 11.5px; text-align: center; color: var(--muted); }
+  .featured .tool-foot { color: #aec3dc; }
+
+  /* ---------- Footer (same as calculator) ---------- */
+  .site-footer { background: var(--navy); color: #c1d1e2; padding: 34px 24px 40px; }
+  .footer-inner { max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+  .footer-brand { display: inline-flex; align-items: center; gap: 10px; color: #ffffff; font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .footer-links { display: flex; gap: 18px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+  .footer-links a { color: #dce7f3; text-decoration: none; }
+  .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+  .disclaimer {
+    margin: 0; padding: 14px 16px; border-left: 3px solid var(--gold); border-radius: 6px;
+    background: rgba(255, 255, 255, .05); color: #dce7f3; font-size: 13px; line-height: 1.6;
+  }
+  .footer-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 12px; color: #9fb4ca; }
+  .footer-meta p { margin: 0; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 820px) {
+    .toolkit-grid { grid-template-columns: 1fr; }
+    .formula-grid { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .toc ol { columns: 1; }
+    .two-col { grid-template-columns: 1fr; }
+    .month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .article-card { padding: 24px 18px 26px; }
+    .article-card p, .article-card li { font-size: 15.5px; }
+    .article-wrap { padding: 0 14px; margin-top: -40px; }
+    .toc { padding: 14px 16px 12px; }
+    table.stack { display: block; }
+    table.stack thead { display: none; }
+    table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { padding: 8px 12px 8px; border-bottom: 1px solid var(--line); }
+    table.stack tr:last-child { border-bottom: none; }
+    table.stack td {
+      border: none; padding: 3px 0; display: grid; grid-template-columns: 38% minmax(0, 1fr);
+      align-items: baseline; gap: 2px 12px; text-align: left; font-size: 13.5px; line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    table.stack td::before {
+      content: attr(data-label); text-align: left; font-weight: 800;
+      color: var(--navy); font-size: 12px; letter-spacing: .02em; overflow-wrap: normal;
+    }
+    table.stack td:first-child {
+      display: block; text-align: left; font-weight: 800; color: var(--navy);
+      font-size: 14.5px; padding-bottom: 5px;
+    }
+    table.stack td:first-child::before { display: none; }
+  }
+  @media (max-width: 560px) {
+    .site-header .inner { padding: 10px 14px; gap: 10px; }
+    .brand-name { font-size: 19px; }
+    .brand-sub { display: none; }
+    .brand svg { width: 30px; height: 30px; }
+    .site-nav { gap: 13px; font-size: 13px; }
+    .site-nav a.nav-cta { padding: 7px 10px; }
+    .hero { padding: 34px 16px 78px; }
+    .hero-lead { font-size: 16px; margin-bottom: 14px; }
+    .sample-notice { padding: 10px 11px; font-size: 12.5px; gap: 8px; }
+    .sample-notice .pill { font-size: 9.5px; padding: 3px 6px; }
+    .article-card h2 { margin-top: 34px; }
+    .hnum { width: 26px; height: 26px; font-size: 12.5px; margin-right: 8px; vertical-align: 2px; }
+    .toolkit-section { padding: 40px 16px; margin-top: 34px; }
+    .tool-card { padding: 20px; }
+    .guide-card { padding: 18px 16px; }
+    .guide-card h2 { font-size: 20px; }
+    .site-footer { padding: 28px 16px 34px; }
+    .folder-tree { font-size: 11.5px; padding: 12px; }
+  }
+  @media (max-width: 380px) {
+    .site-nav { gap: 10px; font-size: 12.5px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  /* ---------- Free Rental Tax & Deal Starter Kit CTA (added 2026-12-25) ---------- */
+  .starter-kit-cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px;
+    margin: 26px 0 0; padding: 20px 24px 20px 22px;
+    background: linear-gradient(180deg, #fbf5ea 0%, #f7ebd8 100%);
+    border: 1px solid #e2c28c; border-left: 6px solid #274a73;
+    border-radius: 16px;
+    box-shadow: 0 14px 30px rgba(30, 58, 95, .28);
+    color: #2b3f55; text-align: left;
+  }
+  .starter-kit-cta .sk-text { flex: 1 1 400px; min-width: 0; }
+  .starter-kit-cta .sk-badge {
+    display: inline-block; padding: 4px 11px; border-radius: 999px;
+    background: #1e3a5f; color: #e06d53;
+    font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    line-height: 1.5;
+  }
+  .starter-kit-cta .sk-title {
+    margin: 9px 0 4px; font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(21px, 2.5vw, 27px); font-weight: 700; line-height: 1.2;
+    color: #1e3a5f; letter-spacing: -0.01em;
+  }
+  .starter-kit-cta .sk-desc { margin: 0 0 6px; font-size: 14.5px; line-height: 1.55; color: #2b3f55; }
+  .starter-kit-cta .sk-note { margin: 0; font-size: 12px; line-height: 1.5; color: #7a5f35; }
+  .starter-kit-cta .sk-action { flex: 0 1 250px; display: flex; flex-direction: column; gap: 7px; }
+  .starter-kit-cta .sk-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 14px 22px; border-radius: 999px;
+    background: #1e3a5f; color: #ffffff; text-decoration: none;
+    font-size: 15.5px; font-weight: 800; line-height: 1.2; text-align: center;
+    box-shadow: 0 8px 18px rgba(30, 58, 95, .22);
+    transition: background .15s ease, transform .15s ease;
+  }
+  .starter-kit-cta .sk-btn:hover { background: #33587f; transform: translateY(-1px); text-decoration: none; }
+  .starter-kit-cta .sk-sub { text-align: center; font-size: 12px; font-weight: 600; color: #7a5f35; }
+  @media (max-width: 640px) {
+    .starter-kit-cta { padding: 16px; gap: 12px; }
+    .starter-kit-cta .sk-text, .starter-kit-cta .sk-action { flex: 1 1 100%; }
+    .starter-kit-cta .sk-btn { width: 100%; }
+  }
+  @media print { .starter-kit-cta { display: none !important; } }
+
+  /* ---------- Remodel guides extras (added 2026-12-25) ---------- */
+  .copy-box { position: relative; margin: 14px 0 22px; }
+  .copy-box pre { margin: 0; padding: 18px 18px 16px; border-radius: 14px; background: var(--navy); color: #dce7f3; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .copy-box .copy-btn { position: absolute; top: 10px; right: 10px; border: 0; border-radius: 8px; padding: 6px 10px; background: var(--gold); color: var(--navy); font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+  .copy-box .copy-btn:hover { background: #f6a693; }
+  .copy-box .copy-btn:focus-visible { outline: 3px solid #274a73; outline-offset: 2px; }
+  .cta-linklist { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .cta-linklist li { font-size: 13.5px; line-height: 1.45; }
+  .cta-linklist a { font-weight: 800; color: var(--teal-ink); }
+  @media (max-width: 560px) {
+    .copy-box pre { font-size: 11.5px; padding: 40px 14px 14px; }
+  }
+
+
+  .related-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0 8px; padding: 0; }
+  .related-list li { margin: 0; }
+  .related-list a { display: block; height: 100%; padding: 13px 15px; border-radius: 14px; border: 1px solid var(--line); background: #ffffff; text-decoration: none; font-weight: 800; line-height: 1.4; color: var(--navy); }
+  .related-list a:hover { border-color: var(--teal); text-decoration: none; }
+  .related-list span { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .cta-inline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; margin: 22px 0; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--line); border-left: 5px solid var(--teal); background: var(--teal-soft); }
+  .cta-inline p { margin: 0; font-size: 14.5px; line-height: 1.55; color: var(--navy-muted); max-width: 520px; }
+  .cta-inline strong { color: var(--navy); }
+  .cta-inline a.btn-inline { display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; background: var(--navy); color: #ffffff; font-size: 14px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .cta-inline a.btn-inline:hover { background: var(--navy-soft); }
+  @media (max-width: 640px) { .related-list { grid-template-columns: 1fr; } .cta-inline a.btn-inline { width: 100%; justify-content: center; } }
+  @media print { .cta-inline { display: none !important; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="inner">
+    <a class="brand" href="../" aria-label="StayLedger home">
+      <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="StayLedger mark"><rect width="40" height="40" rx="10" fill="#1e3a5f"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#f08b72" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#ffffff"></rect></svg>
+      <span class="brand-name">StayLedger</span>
+      <span class="brand-sub">Debt Guides</span>
+    </a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="../">Calculator</a>
+      <a href="../guides/" aria-current="page">Guides</a>
+      <a class="nav-cta" href="../#toolkit">Toolkit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">StayLedger Guides &middot; Debt Payoff</p>
+      <h1>Debt Snowball vs. Debt Avalanche: Which Payoff Method Saves More? (With a Worked Example)</h1>
+      <p class="hero-lead">Both methods pay the minimum on every debt and send all extra money to one focus debt. The difference is which debt gets attacked first — highest APR or smallest balance. Here is the math, a worked seven-debt example, and how to choose.</p>
+      <div class="hero-meta"><span>Updated Dec 31, 2026 &middot; 11 min read &middot; StayLedger Guides</span></div>
+      <div class="sample-notice" role="note">
+        <span class="pill">Not advice</span>
+        <p><strong>General informational guide &mdash; not financial, tax, or legal advice; confirm rules and figures with a qualified professional.</strong> All numbers shown are simplified fictional examples.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="article-wrap">
+  <nav class="toc" aria-label="On this page">
+    <p class="toc-title">On this page</p>
+    <ol>
+      <li><a href="#what">What the snowball and the avalanche have in common</a></li>
+      <li><a href="#difference">The one difference: which debt gets the extra money</a></li>
+      <li><a href="#worked-example">Worked example: $42,760 across seven debts</a></li>
+      <li><a href="#choose">How to choose between them</a></li>
+      <li><a href="#mistakes">Five mistakes that slow a payoff down</a></li>
+      <li><a href="#steps">Your first three steps this month</a></li>
+      <li><a href="#faq">Frequently asked questions</a></li>
+    </ol>
+  </nav>
+    <article class="article-card">
+      <p class="lede">Both methods pay the minimum on every debt, send all extra money to one focus debt, and roll that debt&rsquo;s payment onto the next one when it is paid off. The only difference is which debt you attack first — and that choice decides how much interest you pay and how quickly you see a win. This guide shows the math, works a fictional 7-debt example, and helps you pick.</p>
+
+      <div class="callout red">
+        <div>
+          <span class="label">Read this first — educational planning guide only</span>
+          <p><strong>Educational planning guide only — not financial, credit, legal, or debt-counseling advice.</strong> Interest rates, fees and minimum payments are set by your lenders. Confirm payoff figures with each lender before acting.</p>
+          <p>Every debt name, balance, rate and date on this page is fictional and simplified.</p>
+        </div>
+      </div>
+
+      <h2 id="what"><span class="hnum">1</span>What the snowball and the avalanche have in common</h2>
+      <p>Both methods use the same monthly loop. What changes is only the order of the list.</p>
+      <div class="formula-grid">
+        <div class="formula"><span class="f-label">1 &middot; Interest</span><span class="f-eq">balance &times; APR &divide; 12</span><span class="f-note">Charged on every active debt each month.</span></div>
+        <div class="formula"><span class="f-label">2 &middot; Minimums</span><span class="f-eq">every debt pays its minimum</span><span class="f-note">Never less than the minimum — or the full remaining balance, if smaller.</span></div>
+        <div class="formula"><span class="f-label">3 &middot; Focus debt</span><span class="f-eq">minimums + extra &rarr; one debt</span><span class="f-note">The whole extra amount goes to the first debt in that method&rsquo;s order.</span></div>
+        <div class="formula"><span class="f-label">4 &middot; Roll over</span><span class="f-eq">paid-off minimum joins the pool</span><span class="f-note">Your total monthly payment never goes down — it moves to the next debt.</span></div>
+        <div class="formula"><span class="f-label">5 &middot; Avalanche order</span><span class="f-eq">highest APR first</span><span class="f-note">Targets the most expensive interest rate.</span></div>
+        <div class="formula"><span class="f-label">6 &middot; Snowball order</span><span class="f-eq">smallest balance first</span><span class="f-note">Targets the quickest win to build momentum.</span></div>
+      </div>
+      <p>The roll-over step is what makes either method work. If you keep paying the same total every month — minimums plus extra — each debt you clear frees its minimum to attack the next one faster.</p>
+
+      <h2 id="difference"><span class="hnum">2</span>The one difference: which debt gets the extra money</h2>
+      <div class="two-col">
+        <div class="mini-card">
+          <h4>Debt Avalanche — highest APR first</h4>
+          <p><strong>Order:</strong> sort debts by interest rate, highest first.</p>
+          <p>Targets the most expensive money, so it usually pays the least total interest and can finish sooner. In the sample it clears the 26.99% store card first and finishes in 34 months with $7,347 of interest.</p>
+        </div>
+        <div class="mini-card">
+          <h4>Debt Snowball — smallest balance first</h4>
+          <p><strong>Order:</strong> sort debts by balance, smallest first.</p>
+          <p>Gives the fastest first win and removes a minimum payment quickly, which helps some people stay motivated. In the sample it clears the $1,040 medical bill in month 4 and finishes in 35 months with $7,684 of interest.</p>
+        </div>
+      </div>
+
+      <h2 id="worked-example"><span class="hnum">3</span>Worked example: $42,760 across seven debts</h2>
+      <p>This is the fictional sample in the <a href="../debt-payoff-calculator/">free StayLedger debt payoff calculator</a>: seven debts totaling <strong>$42,760</strong>, minimum payments of <strong>$1,230</strong> a month, and an extra <strong>$250</strong> a month — <strong>$1,480</strong> paid to debt every month, starting January 2027.</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Debt (fictional)</th><th class="num">Balance</th><th class="num">APR</th><th class="num">Minimum</th><th class="num">Monthly interest</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Everyday Rewards Card</td><td class="num" data-label="Balance">$6,850</td><td class="num" data-label="APR">24.99%</td><td class="num" data-label="Minimum">$205</td><td class="num" data-label="Monthly interest">$142.65</td></tr>
+            <tr><td>Furniture Store Card</td><td class="num" data-label="Balance">$2,800</td><td class="num" data-label="APR">26.99%</td><td class="num" data-label="Minimum">$70</td><td class="num" data-label="Monthly interest">$62.98</td></tr>
+            <tr><td>Gas &amp; Grocery Card</td><td class="num" data-label="Balance">$3,420</td><td class="num" data-label="APR">19.99%</td><td class="num" data-label="Minimum">$115</td><td class="num" data-label="Monthly interest">$56.97</td></tr>
+            <tr><td>Car Loan</td><td class="num" data-label="Balance">$11,800</td><td class="num" data-label="APR">6.49%</td><td class="num" data-label="Minimum">$365</td><td class="num" data-label="Monthly interest">$63.82</td></tr>
+            <tr><td>Student Loan</td><td class="num" data-label="Balance">$9,650</td><td class="num" data-label="APR">5.50%</td><td class="num" data-label="Minimum">$180</td><td class="num" data-label="Monthly interest">$44.23</td></tr>
+            <tr><td>Personal Loan</td><td class="num" data-label="Balance">$7,200</td><td class="num" data-label="APR">11.99%</td><td class="num" data-label="Minimum">$230</td><td class="num" data-label="Monthly interest">$71.94</td></tr>
+            <tr><td>Medical Bill (0% plan)</td><td class="num" data-label="Balance">$1,040</td><td class="num" data-label="APR">0.00%</td><td class="num" data-label="Minimum">$65</td><td class="num" data-label="Monthly interest">$0.00</td></tr>
+            <tr class="total"><td>Total — 7 debts</td><td class="num" data-label="Balance">$42,760</td><td class="num" data-label="APR">—</td><td class="num" data-label="Minimum">$1,230</td><td class="num" data-label="Monthly interest">$442.59</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Monthly interest = balance &times; APR &divide; 12. Every minimum covers its own debt&rsquo;s interest in this sample, so no balance grows at the minimum.</p>
+      <p>Now run the same $1,480 a month through the two orders — and compare both with paying only the minimums, with no extra and no roll-over:</p>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Strategy</th><th class="num">Months</th><th class="num">Debt-free</th><th class="num">Total interest</th><th class="num">First debt paid off</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Avalanche</strong> &middot; highest APR first</td><td class="num" data-label="Months">34</td><td class="num" data-label="Debt-free">Oct 2029</td><td class="num" data-label="Total interest">$7,347</td><td class="num" data-label="First debt paid off">Furniture Store Card &middot; month 10</td></tr>
+            <tr><td><strong>Snowball</strong> &middot; smallest balance first</td><td class="num" data-label="Months">35</td><td class="num" data-label="Debt-free">Nov 2029</td><td class="num" data-label="Total interest">$7,684</td><td class="num" data-label="First debt paid off">Medical Bill &middot; month 4</td></tr>
+            <tr><td>Minimums only &middot; no roll-over</td><td class="num" data-label="Months">104</td><td class="num" data-label="Debt-free">Aug 2035</td><td class="num" data-label="Total interest">$14,892</td><td class="num" data-label="First debt paid off">&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Read it like this: the <strong>Avalanche costs $338 less and finishes 1 month sooner</strong> than the Snowball, because it attacks the 26.99% store card first. The <strong>Snowball clears its first debt 6 months sooner</strong> (month 4 vs. month 10), because it starts with the $1,040 medical bill. And either order beats paying only the minimums by roughly <strong>$7,200&ndash;$7,500 and 69&ndash;70 months</strong>.</p>
+
+      <div class="callout teal">
+        <div>
+          <span class="label">The real lesson of the sample</span>
+          <p>The extra $250 a month did most of the work. Choosing the avalanche over the snowball saved $338 — less than one month of the extra payment. Choosing to pay extra at all saved more than $7,200. If you can only do one thing today, pick an extra amount you can afford every month.</p>
+        </div>
+      </div>
+
+      <div class="cta-inline">
+        <p><strong>Run your own debts.</strong> The free Debt Snowball vs. Avalanche Payoff Calculator compares both orders on up to 20 debts — months to debt-free, total interest, interest saved and a payoff curve.</p>
+        <a class="btn-inline" href="../debt-payoff-calculator/">Open the free payoff calculator <span aria-hidden="true">&rarr;</span></a>
+      </div>
+
+      <h2 id="choose"><span class="hnum">4</span>How to choose between them</h2>
+      <ul>
+        <li><strong>Choose the Avalanche</strong> when your APRs are very different (a 24% card next to a 5% loan), when the interest gap is meaningful, or when the math is what motivates you. It pays the least total interest.</li>
+        <li><strong>Choose the Snowball</strong> when you need quick wins to stay motivated, when several balances are small, or when your rates are similar — then the interest difference is small and momentum matters more.</li>
+        <li><strong>Check the gap first.</strong> Run both on the calculator. If the difference is a few hundred dollars, pick the one you will actually stick with: the best plan is the one you follow every month.</li>
+      </ul>
+      <div class="table-wrap">
+        <table class="data stack">
+          <thead>
+            <tr><th>Situation</th><th>Leans toward</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>One rate is much higher than the rest</td><td data-label="Leans toward">Avalanche</td><td data-label="Why">Attacking the expensive interest saves the most money.</td></tr>
+            <tr><td>Several small balances ($500&ndash;$1,000)</td><td data-label="Leans toward">Snowball</td><td data-label="Why">Quick payoffs free up minimums and build momentum.</td></tr>
+            <tr><td>All APRs are close together</td><td data-label="Leans toward">Either</td><td data-label="Why">The interest gap is small; pick the order you will keep.</td></tr>
+            <tr><td>You have stalled on a payoff plan before</td><td data-label="Leans toward">Snowball</td><td data-label="Why">Early wins make the habit easier to keep.</td></tr>
+            <tr><td>You are comfortable with delayed rewards</td><td data-label="Leans toward">Avalanche</td><td data-label="Why">Lowest total interest and a slightly earlier debt-free date.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mistakes"><span class="hnum">5</span>Five mistakes that slow a payoff down</h2>
+      <ol>
+        <li><strong>Paying only the minimums.</strong> Minimums are designed to keep the account open, not to clear it quickly — in the sample they take 104 months.</li>
+        <li><strong>Adding new charges.</strong> The plan assumes no new spending goes on these debts. New charges push the debt-free date out.</li>
+        <li><strong>Ignoring a minimum that is below the monthly interest.</strong> If your minimum is less than balance &times; APR &divide; 12, that balance grows every month. Fix that debt first.</li>
+        <li><strong>Forgetting a promotional rate ending.</strong> A 0% rate that jumps later changes the order — re-run the numbers when a promo period ends.</li>
+        <li><strong>Lowering the payment when a debt is paid off.</strong> The roll-over is the whole engine: keep the total the same and send the freed minimum to the next debt.</li>
+      </ol>
+
+      <h2 id="steps"><span class="hnum">6</span>Your first three steps this month</h2>
+      <ul class="check-list">
+        <li><span class="check-box" aria-hidden="true"></span><span><strong>List every debt</strong> with its current balance, APR and minimum payment from the latest statement.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span><strong>Pick an extra amount you can afford every month</strong> — even $50 or $100 — and send it to one focus debt right after payday.</span></li>
+        <li><span class="check-box" aria-hidden="true"></span><span><strong>When a debt hits $0, roll its minimum onto the next debt</strong> in your chosen order and keep your total payment the same.</span></li>
+      </ul>
+
+      <h2 id="faq"><span class="hnum">?</span>Frequently asked questions</h2>
+          <details class="faq-item" open>
+            <summary>What is the debt snowball method?</summary>
+            <div class="faq-a"><p>The debt snowball pays the minimum on every debt, then sends all extra money to the debt with the smallest balance. When that debt is paid off, its minimum payment rolls onto the next-smallest debt, so your total monthly payment stays the same and grows like a snowball. In the fictional sample, the snowball clears the $1,040 medical bill in month 4 and finishes all $42,760 of debt in 35 months with $7,684 of interest.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What is the debt avalanche method?</summary>
+            <div class="faq-a"><p>The debt avalanche pays the minimum on every debt, then sends all extra money to the debt with the highest APR. When it is paid off, its payment rolls onto the next-highest-rate debt. Because it attacks the most expensive interest first, it usually costs the least in total interest: in the sample, the avalanche finishes in 34 months with $7,347 of interest — $338 less than the snowball.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Is the debt snowball or the debt avalanche better?</summary>
+            <div class="faq-a"><p>Mathematically the avalanche usually costs less in interest because it targets the highest rate first. The snowball gives faster wins — in the sample the first debt is gone in month 4 instead of month 10 — which helps some people keep going. If the interest gap is small, the method you will actually stick with every month is the better one. Run both on your own debts and compare the gap before deciding.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How much does the avalanche save compared with the snowball?</summary>
+            <div class="faq-a"><p>It depends on how different your APRs are. In the fictional 7-debt sample, the avalanche saves $338 in interest and one month. The extra payment matters far more than the order: adding $250 a month to $1,230 of minimums took the payoff from 104 months (minimums only) to 34–35 months and cut total interest from $14,892 to about $7,300–$7,700.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Should I pay off debt or save at the same time?</summary>
+            <div class="faq-a"><p>Most planners suggest a small emergency fund first (enough to cover a basic surprise so you do not reach for a credit card), then put extra money toward debt while keeping any employer retirement match. The right balance depends on your rates, your job stability and your own situation — this is general information, not financial advice.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What if my minimum payment is less than the monthly interest?</summary>
+            <div class="faq-a"><p>Then the balance grows instead of shrinking. A debt is flagged when its minimum payment is lower than its monthly interest (balance × APR ÷ 12). Paying only the minimum would never clear it; you would need to raise the payment or send an extra amount to that debt first. Check the minimum printed on your latest statement.</p></div>
+          </details>
+
+      <h3 id="keep-reading">Keep reading</h3>
+      <ul class="related-list">
+        <li><a href="2027-monthly-budget-planner-guide.html">2027 monthly budget guide<span>The 50/30/20 rule, savings rate and a worked example</span></a></li>
+        <li><a href="../debt-payoff-calculator/">Free Debt Snowball vs. Avalanche Calculator<span>Compare both orders on your own debts</span></a></li>
+        <li><a href="../2027-budget-calculator/">Free 2027 Monthly Budget Calculator<span>50/30/20 bars, savings rate and annual projection</span></a></li>
+        <li><a href="index.html">All StayLedger guides<span>Rental, remodel, budget and debt guides</span></a></li>
+      </ul>
+
+      <div class="article-disclaimer">
+        <p><strong>For planning and educational use only; not financial, credit, legal, or debt-counseling advice.</strong> All sample numbers, names and dates are fictional and simplified. Results depend solely on the inputs you enter and assume constant APRs, constant payments and no new charges. Confirm payoff figures with each lender.</p>
+        <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any lender, credit bureau, bank, financial institution, software vendor, or government agency.</p>
+      </div>
+    </article>
+  </div>
+</main>
+
+  <section class="toolkit-section" id="toolkit" aria-labelledby="toolkit-title">
+    <div class="cta-inner">
+      <div class="toolkit-head">
+        <p class="section-eyebrow">StayLedger toolkit for debt payoff</p>
+        <h2 id="toolkit-title">Turn this comparison into a month-by-month payoff schedule you can follow.</h2>
+        <p>Start with the free debt payoff calculator, then pick what fits: the 6-tab Debt Payoff Calculator spreadsheet, the free 2027 budget calculator, or the rest of the StayLedger guides.</p>
+      </div>
+      <div class="toolkit-grid">
+        <article class="tool-card featured">
+          <span class="tool-tag">6-tab spreadsheet &middot; $7.99</span>
+          <h3>Debt Snowball &amp; Avalanche Payoff Calculator</h3>
+          <p class="tool-desc">A 6-tab spreadsheet for Microsoft Excel &amp; Google Sheets: Dashboard (Snowball vs. Avalanche cards and a payoff curve), Debt Input for up to 20 debts, a 120-month Snowball schedule, a 120-month Avalanche schedule, a monthly Payment Tracker and a Start Here tab &mdash; 18,600+ built-in formulas. Includes a fictional 7-debt sample workbook, a blank workbook and a 4-page Quick-Start Guide (PDF).</p>
+          <div class="tool-price"><span class="amount">$7.99</span><span class="price-note">$5.99 with code DEBT25</span></div>
+          <p class="promo-note">Launch offer: use code <code>DEBT25</code> at checkout for 25% off &mdash; $5.99 instead of $7.99 (first 10 buyers).</p>
+          <a class="btn-cta" href="https://stayledger.gumroad.com/l/debt-snowball-avalanche-payoff-calculator?code=DEBT25" target="_blank" rel="noopener noreferrer">Get the Debt Payoff Calculator <span aria-hidden="true">&rarr;</span></a>
+          <p class="tool-foot">Digital download fulfilled by Gumroad &middot; planning template only, not advice.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free tool</span>
+          <h3>Debt Snowball vs. Avalanche Payoff Calculator</h3>
+          <p class="tool-desc">Add up to 20 debts and an extra monthly payment to compare the Debt Snowball and Debt Avalanche side by side: months to debt-free, total interest, interest saved, per-debt payoff order and a payoff curve.<br>No sign-up.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free &middot; works in your browser</span></div>
+          <a class="btn-cta" href="../debt-payoff-calculator/">Open the free payoff calculator <span aria-hidden="true">&rarr;</span></a>
+          <p class="tool-foot">No tracking scripts, no external dependencies.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Free tool</span>
+          <h3>2027 Monthly Budget &amp; Savings Rate Calculator</h3>
+          <p class="tool-desc">Find the extra payment before you commit: enter take-home income, needs, wants and savings to see your 50/30/20 comparison, savings rate, left over cash flow and a 12-month annual projection.</p>
+          <div class="tool-price"><span class="amount">$0</span><span class="price-note">Free &middot; works in your browser</span></div>
+          <a class="btn-cta" href="../2027-budget-calculator/">Open the free budget calculator <span aria-hidden="true">&rarr;</span></a>
+          <p class="tool-foot">No tracking scripts, no external dependencies.</p>
+        </article>
+
+        <article class="tool-card">
+          <span class="tool-tag">Also on Etsy</span>
+          <h3>StayLedgerLabs on Etsy</h3>
+          <p class="tool-desc">The Debt Snowball &amp; Avalanche Payoff Calculator spreadsheet and the rest of the StayLedger spreadsheet templates (Excel &amp; Google Sheets) are also listed in our Etsy shop, StayLedgerLabs. Etsy checkout and Etsy&rsquo;s own order currency and tax rules apply there.</p>
+          <div class="tool-price"><span class="amount">Etsy</span><span class="price-note">StayLedgerLabs shop</span></div>
+          <a class="btn-cta" href="https://www.etsy.com/shop/StayLedgerLabs" target="_blank" rel="noopener noreferrer">Visit StayLedgerLabs on Etsy <span aria-hidden="true">&rarr;</span></a>
+          <p class="tool-foot">Opens the Etsy shop in a new tab.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <span class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#f08b72"></rect><path d="M9 26 L16 19 L21 23 L31 12" stroke="#1e3a5f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><rect x="9" y="29" width="22" height="3" rx="1.5" fill="#1e3a5f"></rect></svg>
+        StayLedger
+      </span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../guides/">Guides</a>
+        <a href="../debt-payoff-calculator/">Debt Payoff Calculator</a>
+        <a href="../2027-budget-calculator/">2027 Budget Calculator</a>
+        <a href="https://stayledger.gumroad.com/l/debt-snowball-avalanche-payoff-calculator?code=DEBT25" target="_blank" rel="noopener noreferrer">Debt Payoff Calculator ($7.99)</a>
+        <a href="../">Rental Deal Calculator</a>
+      </nav>
+    </div>
+    <p class="disclaimer">Educational planning guide only &mdash; not financial, credit, legal or debt-counseling advice. All sample numbers are simplified and fictional. Results depend solely on the inputs you enter and assume constant APRs, constant payments and no new charges.</p>
+    <div class="footer-meta">
+      <p>StayLedger is independent and is not affiliated with, endorsed by, or sponsored by any lender, credit bureau, bank, software vendor, financial institution, or government agency.</p>
+      <p>&copy; 2026 StayLedger. Free budget &amp; debt payoff guides.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
